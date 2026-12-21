@@ -1630,9 +1630,16 @@
       color: var(--text-muted);
     }
 
-    .wishlist-prio-btn.active-low {
-      background: var(--sky-soft);
-      color: var(--sky-strong);
+    .wishlist-prio-btn.active-none {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wishlist-prio-btn.active-medium {
+      background: var(--orange-soft);
+      color: var(--orange-strong);
+      box-shadow: 0 0 10px rgba(251, 146, 60, 0.22);
     }
 
     .wishlist-prio-btn.active-high {
@@ -1648,9 +1655,14 @@
       min-height: 22px;
     }
 
+    .wishlist-card.wish-medium {
+      border: 1.5px solid rgba(251, 146, 60, 0.52);
+      box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.12), 0 6px 16px rgba(251, 146, 60, 0.12);
+    }
+
     .wishlist-card.wish-high {
-      border: 1.5px solid rgba(244, 63, 94, 0.45);
-      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.12), 0 6px 18px rgba(244, 63, 94, 0.12);
+      border: 1.5px solid rgba(244, 63, 94, 0.52);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.14), 0 6px 18px rgba(244, 63, 94, 0.15);
     }
 
     .wish-prio-badge {
@@ -1669,9 +1681,16 @@
       border: 1px solid var(--red-border);
     }
 
-    .wish-prio-badge.low {
-      color: var(--sky-strong);
-      background: var(--sky-soft);
+    .wish-prio-badge.medium {
+      color: var(--orange-strong);
+      background: var(--orange-soft);
+      border: 1px solid rgba(251, 146, 60, 0.42);
+    }
+
+    .wish-prio-badge.none {
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
     }
 
     /* عدد آبی ساده و خوانا برای قیمت روی کارت‌های سبد دلخواه */
@@ -2370,8 +2389,9 @@
           </div>
           <div class="wishlist-priority-row">
             <div class="wishlist-prio-switch" id="newWishPrioSwitch" role="group" aria-label="سطح اولویت">
-              <button type="button" class="wishlist-prio-btn active-low" data-new-wish-prio="low">🌿 اولویت کم</button>
-              <button type="button" class="wishlist-prio-btn" data-new-wish-prio="high">🔥 اولویت زیاد</button>
+              <button type="button" class="wishlist-prio-btn active-none" data-new-wish-prio="none">⚪ عادی</button>
+              <button type="button" class="wishlist-prio-btn" data-new-wish-prio="medium">🟠 متوسط</button>
+              <button type="button" class="wishlist-prio-btn" data-new-wish-prio="high">🔥 بالا</button>
             </div>
             <span class="wishlist-live-price" id="wishlistLivePrice"></span>
           </div>
@@ -2508,8 +2528,9 @@
       <div class="field-group">
         <span class="field-label">سطح اولویت</span>
         <div class="wishlist-prio-switch" id="editWishPrioSwitch">
-          <button type="button" class="wishlist-prio-btn" data-edit-wish-prio="low">🌿 اولویت کم</button>
-          <button type="button" class="wishlist-prio-btn" data-edit-wish-prio="high">🔥 اولویت زیاد</button>
+          <button type="button" class="wishlist-prio-btn" data-edit-wish-prio="none">⚪ عادی</button>
+          <button type="button" class="wishlist-prio-btn" data-edit-wish-prio="medium">🟠 متوسط</button>
+          <button type="button" class="wishlist-prio-btn" data-edit-wish-prio="high">🔥 بالا</button>
         </div>
       </div>
       <div class="modal-actions">
@@ -2718,7 +2739,7 @@
         emoji: spec.emoji || (isSav ? '🏦' : '🛍️'),
         isSavings: isSav,
         fromWishlist: !!spec.fromWishlist,
-        wishlistPriority: spec.wishlistPriority || 'low',
+        wishlistPriority: normalizeWishPriority(spec.wishlistPriority),
         planned: 0,
         actual: 0,
         done: false,
@@ -2741,7 +2762,7 @@
        ۲. وضعیت برنامه (State) و ذخیره‌سازی امن در localStorage
        ===================================================================== */
     let state = {
-      version: 5,
+      version: 6,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -2759,8 +2780,14 @@
     let selectedEmoji = '🛍️';
     let selectedPresetIsSavings = false;
     let editingWishlistId = null;
-    let newWishlistPriority = 'low';
-    let editWishlistPriority = 'low';
+    let newWishlistPriority = 'none';
+    let editWishlistPriority = 'none';
+
+    function normalizeWishPriority(p) {
+      if (p === 'high') return 'high';
+      if (p === 'medium') return 'medium';
+      return 'none';
+    }
     let pendingConfirmAction = null;
     let toastTimer = null;
     let undoCallback = null;
@@ -2787,7 +2814,7 @@
           emoji: c.emoji || (isSav ? '🏦' : '🛍️'),
           isSavings: isSav,
           fromWishlist: !!c.fromWishlist,
-          wishlistPriority: c.wishlistPriority === 'high' ? 'high' : 'low',
+          wishlistPriority: normalizeWishPriority(c.wishlistPriority),
           planned: Number(c.planned) || 0,
           actual: Number(c.actual) || 0,
           done: !!c.done,
@@ -3527,17 +3554,19 @@
 
       container.innerHTML = state.wishlist.map(item => {
         const hasPrice = (Number(item.estimatedPrice) || 0) > 0;
-        const isHigh = item.priority === 'high';
+        const prio = normalizeWishPriority(item.priority);
+        const cardClass = prio === 'high' ? 'wish-high' : (prio === 'medium' ? 'wish-medium' : '');
+        const badgeLabel = prio === 'high' ? '🔥 اولویت بالا' : (prio === 'medium' ? '🟠 اولویت متوسط' : '⚪ عادی');
         return `
-          <article class="wishlist-card ${isHigh ? 'wish-high' : ''}" data-wish-id="${item.id}">
+          <article class="wishlist-card ${cardClass}" data-wish-id="${item.id}">
             <div class="wishlist-card-top">
               <div class="expense-main-info">
                 <div class="cat-emoji" aria-hidden="true">${item.emoji || '🎁'}</div>
                 <div class="cat-name-wrap">
                   <span class="cat-name">${escapeHtml(item.name)}</span>
                   <div class="cat-meta-badges">
-                    <button type="button" class="wish-prio-badge ${isHigh ? 'high' : 'low'}" data-action="toggle-wish-prio" title="تغییر اولویت کم/زیاد">
-                      ${isHigh ? '🔥 اولویت زیاد' : '🌿 اولویت کم'}
+                    <button type="button" class="wish-prio-badge ${prio}" data-action="toggle-wish-prio" title="تغییر سطح اولویت (عادی / متوسط / بالا)">
+                      ${badgeLabel}
                     </button>
                   </div>
                 </div>
@@ -3785,10 +3814,11 @@
     }
 
     function syncWishPrioButtons(selector, attrName, value) {
+      const norm = normalizeWishPriority(value);
       document.querySelectorAll(selector).forEach(btn => {
         const v = btn.getAttribute(attrName);
-        btn.classList.remove('active-low', 'active-high');
-        if (v === value) btn.classList.add(v === 'high' ? 'active-high' : 'active-low');
+        btn.classList.remove('active-none', 'active-medium', 'active-high');
+        if (v === norm) btn.classList.add(`active-${norm}`);
       });
     }
 
@@ -3796,7 +3826,7 @@
       const item = state.wishlist.find(w => w.id === wishId);
       if (!item) return;
       editingWishlistId = wishId;
-      editWishlistPriority = item.priority === 'high' ? 'high' : 'low';
+      editWishlistPriority = normalizeWishPriority(item.priority);
       document.getElementById('wishEditName').value = item.name;
       document.getElementById('wishEditPrice').value = item.estimatedPrice > 0 ? formatMoney(item.estimatedPrice) : '';
       syncWishPrioButtons('[data-edit-wish-prio]', 'data-edit-wish-prio', editWishlistPriority);
@@ -3828,7 +3858,7 @@
           emoji: c.emoji || '🛍️',
           isSavings: !!c.isSavings,
           fromWishlist: !!c.fromWishlist,
-          wishlistPriority: c.wishlistPriority === 'high' ? 'high' : 'low',
+          wishlistPriority: normalizeWishPriority(c.wishlistPriority),
           planned: Number(c.planned) || 0,
           actual: 0,
           done: false,
@@ -3888,7 +3918,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 5,
+        version: 6,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -4177,7 +4207,7 @@
             name: removed.name,
             emoji: removed.emoji || '🎁',
             estimatedPrice: Number(removed.planned) || 0,
-            priority: removed.wishlistPriority === 'high' ? 'high' : 'low'
+            priority: normalizeWishPriority(removed.wishlistPriority)
           };
           mData.categories.splice(idx, 1);
           state.wishlist.unshift(restoredWish);
@@ -4445,18 +4475,18 @@
         renderDateStrip();
       });
 
-      // سبد دلخواه (اولویت ۲ سطحی کم/زیاد + نمایش زنده قیمت به رنگ آبی)
+      // سبد دلخواه (اولویت ۳ حالتی: عادی / متوسط / بالا + نمایش زنده قیمت به رنگ آبی)
       document.getElementById('newWishPrioSwitch').addEventListener('click', e => {
         const btn = e.target.closest('[data-new-wish-prio]');
         if (!btn) return;
-        newWishlistPriority = btn.dataset.newWishPrio === 'high' ? 'high' : 'low';
+        newWishlistPriority = normalizeWishPriority(btn.dataset.newWishPrio);
         syncWishPrioButtons('[data-new-wish-prio]', 'data-new-wish-prio', newWishlistPriority);
       });
 
       document.getElementById('editWishPrioSwitch').addEventListener('click', e => {
         const btn = e.target.closest('[data-edit-wish-prio]');
         if (!btn) return;
-        editWishlistPriority = btn.dataset.editWishPrio === 'high' ? 'high' : 'low';
+        editWishlistPriority = normalizeWishPriority(btn.dataset.editWishPrio);
         syncWishPrioButtons('[data-edit-wish-prio]', 'data-edit-wish-prio', editWishlistPriority);
       });
 
@@ -4484,8 +4514,8 @@
         nameInp.value = '';
         priceInp.value = '';
         document.getElementById('wishlistLivePrice').textContent = '';
-        newWishlistPriority = 'low';
-        syncWishPrioButtons('[data-new-wish-prio]', 'data-new-wish-prio', 'low');
+        newWishlistPriority = 'none';
+        syncWishPrioButtons('[data-new-wish-prio]', 'data-new-wish-prio', 'none');
         saveState();
         renderWishlist();
         showToast(`«${name}» به سبد دلخواه اضافه شد 🧺`);
@@ -4508,7 +4538,8 @@
 
         if (action === 'toggle-wish-prio') {
           const item = state.wishlist[idx];
-          item.priority = item.priority === 'high' ? 'low' : 'high';
+          const cur = normalizeWishPriority(item.priority);
+          item.priority = cur === 'none' ? 'medium' : (cur === 'medium' ? 'high' : 'none');
           saveState();
           renderWishlist();
         } else if (action === 'move-to-month') {
@@ -4519,7 +4550,7 @@
             emoji: item.emoji || '🎁',
             isSavings: false,
             fromWishlist: true,
-            wishlistPriority: item.priority === 'high' ? 'high' : 'low'
+            wishlistPriority: normalizeWishPriority(item.priority)
           });
           newCat.planned = Number(item.estimatedPrice) || 0;
           mData.categories.push(newCat);
