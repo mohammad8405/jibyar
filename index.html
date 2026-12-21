@@ -1605,20 +1605,130 @@
       gap: 10px;
     }
 
-    .wishlist-price-badge {
-      font-size: 12.5px;
+    .wishlist-priority-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wishlist-prio-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .wishlist-prio-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .wishlist-prio-btn.active-low {
+      background: var(--sky-soft);
+      color: var(--sky-strong);
+    }
+
+    .wishlist-prio-btn.active-high {
+      background: var(--red-soft);
+      color: var(--red-text);
+      box-shadow: 0 0 10px rgba(244, 63, 94, 0.22);
+    }
+
+    .wishlist-live-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--sky-strong);
+      min-height: 22px;
+    }
+
+    .wishlist-card.wish-high {
+      border: 1.5px solid rgba(244, 63, 94, 0.45);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.12), 0 6px 18px rgba(244, 63, 94, 0.12);
+    }
+
+    .wish-prio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .wish-prio-badge.high {
+      color: var(--red-text);
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+    }
+
+    .wish-prio-badge.low {
+      color: var(--sky-strong);
+      background: var(--sky-soft);
+    }
+
+    /* عدد آبی ساده و خوانا برای قیمت روی کارت‌های سبد دلخواه */
+    .wishlist-blue-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin: 2px 0;
+      padding-right: 4px;
+    }
+
+    .wishlist-blue-num {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--sky-strong);
+      line-height: 1.2;
+    }
+
+    .wishlist-blue-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sky-strong);
+      opacity: 0.8;
+    }
+
+    .wishlist-blue-empty {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* دکمه برگشت به سبد دلخواه روی کارت‌های منتقل‌شده در بودجه ماه */
+    .return-wishlist-btn {
+      font-size: 12px;
       font-weight: 700;
       color: var(--sky-strong);
       background: var(--sky-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-top: 3px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .wishlist-price-badge.empty {
-      color: var(--text-muted);
-      background: var(--surface-soft);
+    .return-wishlist-btn:hover {
+      background: var(--sky);
+      color: #FFFFFF;
+    }
+
+    .from-wishlist-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--orange-strong);
+      background: var(--orange-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
     .wishlist-card-footer {
@@ -2258,6 +2368,13 @@
             </div>
             <button type="button" class="btn-primary" id="addWishlistBtn">+ افزودن</button>
           </div>
+          <div class="wishlist-priority-row">
+            <div class="wishlist-prio-switch" id="newWishPrioSwitch" role="group" aria-label="سطح اولویت">
+              <button type="button" class="wishlist-prio-btn active-low" data-new-wish-prio="low">🌿 اولویت کم</button>
+              <button type="button" class="wishlist-prio-btn" data-new-wish-prio="high">🔥 اولویت زیاد</button>
+            </div>
+            <span class="wishlist-live-price" id="wishlistLivePrice"></span>
+          </div>
         </div>
       </div>
 
@@ -2278,13 +2395,13 @@
   <!-- نوار ناوبری پایین صفحه (۴ تب اصلی) -->
   <nav class="bottom-nav" aria-label="منوی اصلی">
     <div class="bottom-nav-inner">
-      <button type="button" class="nav-tab" data-tab="bank">
-        <span class="nav-emoji">🏦</span>
-        <span>بانک من</span>
-      </button>
       <button type="button" class="nav-tab active" data-tab="budget">
         <span class="nav-emoji">💳</span>
         <span>بودجه ماه</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="bank">
+        <span class="nav-emoji">🏦</span>
+        <span>بانک من</span>
       </button>
       <button type="button" class="nav-tab" data-tab="wishlist">
         <span class="nav-emoji">🧺</span>
@@ -2381,11 +2498,18 @@
         <label class="field-label" for="wishEditName">عنوان</label>
         <input type="text" class="text-input" id="wishEditName" autocomplete="off" />
       </div>
-      <div class="field-group">
+      <div class="field-group" style="margin-bottom: 10px;">
         <label class="field-label" for="wishEditPrice">قیمت حدودی (تومان)</label>
         <div class="money-input-wrap">
           <input type="text" inputmode="numeric" class="money-input" id="wishEditPrice" placeholder="اختیاری" autocomplete="off" />
           <span class="input-unit">تومان</span>
+        </div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">سطح اولویت</span>
+        <div class="wishlist-prio-switch" id="editWishPrioSwitch">
+          <button type="button" class="wishlist-prio-btn" data-edit-wish-prio="low">🌿 اولویت کم</button>
+          <button type="button" class="wishlist-prio-btn" data-edit-wish-prio="high">🔥 اولویت زیاد</button>
         </div>
       </div>
       <div class="modal-actions">
@@ -2593,6 +2717,8 @@
         name: spec.name,
         emoji: spec.emoji || (isSav ? '🏦' : '🛍️'),
         isSavings: isSav,
+        fromWishlist: !!spec.fromWishlist,
+        wishlistPriority: spec.wishlistPriority || 'low',
         planned: 0,
         actual: 0,
         done: false,
@@ -2615,7 +2741,7 @@
        ۲. وضعیت برنامه (State) و ذخیره‌سازی امن در localStorage
        ===================================================================== */
     let state = {
-      version: 4,
+      version: 5,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -2633,6 +2759,8 @@
     let selectedEmoji = '🛍️';
     let selectedPresetIsSavings = false;
     let editingWishlistId = null;
+    let newWishlistPriority = 'low';
+    let editWishlistPriority = 'low';
     let pendingConfirmAction = null;
     let toastTimer = null;
     let undoCallback = null;
@@ -2658,6 +2786,8 @@
           name: c.name || 'بدون نام',
           emoji: c.emoji || (isSav ? '🏦' : '🛍️'),
           isSavings: isSav,
+          fromWishlist: !!c.fromWishlist,
+          wishlistPriority: c.wishlistPriority === 'high' ? 'high' : 'low',
           planned: Number(c.planned) || 0,
           actual: Number(c.actual) || 0,
           done: !!c.done,
@@ -3299,7 +3429,8 @@
                   <span class="cat-name">${escapeHtml(cat.name)}</span>
                   <div class="cat-meta-badges">
                     ${st.done ? '<span class="done-tag">پرداخت شد ✓</span>' : ''}
-                    ${st.hasItems ? `<span class="sub-count-tag">${toPersianDigits(st.doneSubCount)} از ${toPersianDigits(st.totalSubCount)} مورد</span>` : ''}
+                    ${cat.fromWishlist ? '<span class="from-wishlist-tag">🧺 از سبد دلخواه</span>' : ''}
+                    ${!cat.fromWishlist && st.hasItems ? `<span class="sub-count-tag">${toPersianDigits(st.doneSubCount)} از ${toPersianDigits(st.totalSubCount)} مورد</span>` : ''}
                   </div>
                 </div>
               </div>
@@ -3342,21 +3473,31 @@
               <span class="progress-pct ${pct > 100 ? 'over' : ''}" data-role="progress-pct">${toPersianDigits(pct)}٪</span>
             </div>
 
-            <div class="subitems-footer-bar">
-              ${st.hasItems
-                ? `<button type="button" class="subitems-toggle-btn" data-action="toggle-expand">
-                     <span>${cat.expanded ? '▲' : '▼'}</span>
-                     <span>${cat.expanded ? 'بستن جزئیات' : `مشاهده ${toPersianDigits(st.totalSubCount)} زیرمورد`}</span>
-                   </button>`
-                : `<span style="font-size: 11.5px; color: var(--text-muted);">می‌تونی این دسته رو ریزتر کنی:</span>`
-              }
-              <button type="button" class="subitems-add-trigger" data-action="open-add-sub">
-                <span>+</span>
-                <span>زیرمورد</span>
-              </button>
-            </div>
+            ${cat.fromWishlist ? `
+              <div class="subitems-footer-bar">
+                <span style="font-size: 11.5px; color: var(--text-muted);">اشتباهی اومد اینجا؟</span>
+                <button type="button" class="return-wishlist-btn" data-action="return-to-wishlist">
+                  <span>↩️</span>
+                  <span>برگشت به سبد دلخواه</span>
+                </button>
+              </div>
+            ` : `
+              <div class="subitems-footer-bar">
+                ${st.hasItems
+                  ? `<button type="button" class="subitems-toggle-btn" data-action="toggle-expand">
+                       <span>${cat.expanded ? '▲' : '▼'}</span>
+                       <span>${cat.expanded ? 'بستن جزئیات' : `مشاهده ${toPersianDigits(st.totalSubCount)} زیرمورد`}</span>
+                     </button>`
+                  : `<span style="font-size: 11.5px; color: var(--text-muted);">می‌تونی این دسته رو ریزتر کنی:</span>`
+                }
+                <button type="button" class="subitems-add-trigger" data-action="open-add-sub">
+                  <span>+</span>
+                  <span>زیرمورد</span>
+                </button>
+              </div>
 
-            ${subDrawerHtml}
+              ${subDrawerHtml}
+            `}
           </article>
         `;
       }).join('');
@@ -3386,16 +3527,19 @@
 
       container.innerHTML = state.wishlist.map(item => {
         const hasPrice = (Number(item.estimatedPrice) || 0) > 0;
+        const isHigh = item.priority === 'high';
         return `
-          <article class="wishlist-card" data-wish-id="${item.id}">
+          <article class="wishlist-card ${isHigh ? 'wish-high' : ''}" data-wish-id="${item.id}">
             <div class="wishlist-card-top">
               <div class="expense-main-info">
                 <div class="cat-emoji" aria-hidden="true">${item.emoji || '🎁'}</div>
                 <div class="cat-name-wrap">
                   <span class="cat-name">${escapeHtml(item.name)}</span>
-                  <span class="wishlist-price-badge ${hasPrice ? '' : 'empty'}">
-                    ${hasPrice ? formatMoney(item.estimatedPrice) + ' تومان' : 'قیمت حدودی ثبت نشده'}
-                  </span>
+                  <div class="cat-meta-badges">
+                    <button type="button" class="wish-prio-badge ${isHigh ? 'high' : 'low'}" data-action="toggle-wish-prio" title="تغییر اولویت کم/زیاد">
+                      ${isHigh ? '🔥 اولویت زیاد' : '🌿 اولویت کم'}
+                    </button>
+                  </div>
                 </div>
               </div>
               <div class="card-mini-actions">
@@ -3403,6 +3547,15 @@
                 <button type="button" class="mini-icon-btn danger" data-action="delete-wish" title="حذف">🗑️</button>
               </div>
             </div>
+
+            <!-- قیمت حدودی به رنگ آبی -->
+            <div class="wishlist-blue-amount">
+              ${hasPrice
+                ? `<span class="wishlist-blue-num">${formatMoney(item.estimatedPrice)}</span><span class="wishlist-blue-unit">تومان</span>`
+                : `<span class="wishlist-blue-empty">قیمت حدودی ثبت نشده</span>`
+              }
+            </div>
+
             <div class="wishlist-card-footer">
               <button type="button" class="move-month-btn" data-action="move-to-month">
                 <span>➕</span>
@@ -3631,12 +3784,22 @@
       openModal('withdrawModal');
     }
 
+    function syncWishPrioButtons(selector, attrName, value) {
+      document.querySelectorAll(selector).forEach(btn => {
+        const v = btn.getAttribute(attrName);
+        btn.classList.remove('active-low', 'active-high');
+        if (v === value) btn.classList.add(v === 'high' ? 'active-high' : 'active-low');
+      });
+    }
+
     function openWishlistEditModal(wishId) {
       const item = state.wishlist.find(w => w.id === wishId);
       if (!item) return;
       editingWishlistId = wishId;
+      editWishlistPriority = item.priority === 'high' ? 'high' : 'low';
       document.getElementById('wishEditName').value = item.name;
       document.getElementById('wishEditPrice').value = item.estimatedPrice > 0 ? formatMoney(item.estimatedPrice) : '';
+      syncWishPrioButtons('[data-edit-wish-prio]', 'data-edit-wish-prio', editWishlistPriority);
       openModal('wishlistEditModal');
     }
 
@@ -3664,6 +3827,8 @@
           name: c.name,
           emoji: c.emoji || '🛍️',
           isSavings: !!c.isSavings,
+          fromWishlist: !!c.fromWishlist,
+          wishlistPriority: c.wishlistPriority === 'high' ? 'high' : 'low',
           planned: Number(c.planned) || 0,
           actual: 0,
           done: false,
@@ -3723,7 +3888,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 4,
+        version: 5,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -4005,6 +4170,33 @@
           renderDateStrip();
         } else if (action === 'edit-cat') {
           openCategoryModal(catId);
+        } else if (action === 'return-to-wishlist') {
+          const removed = mData.categories[idx];
+          const restoredWish = {
+            id: makeId(),
+            name: removed.name,
+            emoji: removed.emoji || '🎁',
+            estimatedPrice: Number(removed.planned) || 0,
+            priority: removed.wishlistPriority === 'high' ? 'high' : 'low'
+          };
+          mData.categories.splice(idx, 1);
+          state.wishlist.unshift(restoredWish);
+          saveState();
+          renderBankSummary(false);
+          renderExpenseList();
+          renderWishlist();
+          renderDateStrip();
+          showToast(`«${removed.name}» به سبد دلخواه برگشت 🧺`, () => {
+            const wIdx = state.wishlist.findIndex(w => w.id === restoredWish.id);
+            if (wIdx !== -1) state.wishlist.splice(wIdx, 1);
+            mData.categories.splice(idx, 0, removed);
+            mData.categories = keepSavingsLast(mData.categories);
+            saveState();
+            renderBankSummary(false);
+            renderExpenseList();
+            renderWishlist();
+            renderDateStrip();
+          });
         } else if (action === 'delete-cat') {
           const removed = mData.categories[idx];
           mData.categories.splice(idx, 1);
@@ -4253,7 +4445,26 @@
         renderDateStrip();
       });
 
-      // سبد دلخواه
+      // سبد دلخواه (اولویت ۲ سطحی کم/زیاد + نمایش زنده قیمت به رنگ آبی)
+      document.getElementById('newWishPrioSwitch').addEventListener('click', e => {
+        const btn = e.target.closest('[data-new-wish-prio]');
+        if (!btn) return;
+        newWishlistPriority = btn.dataset.newWishPrio === 'high' ? 'high' : 'low';
+        syncWishPrioButtons('[data-new-wish-prio]', 'data-new-wish-prio', newWishlistPriority);
+      });
+
+      document.getElementById('editWishPrioSwitch').addEventListener('click', e => {
+        const btn = e.target.closest('[data-edit-wish-prio]');
+        if (!btn) return;
+        editWishlistPriority = btn.dataset.editWishPrio === 'high' ? 'high' : 'low';
+        syncWishPrioButtons('[data-edit-wish-prio]', 'data-edit-wish-prio', editWishlistPriority);
+      });
+
+      document.getElementById('wishlistPriceInput').addEventListener('input', e => {
+        const val = parseMoney(e.target.value);
+        document.getElementById('wishlistLivePrice').textContent = val > 0 ? `${formatMoney(val)} تومان` : '';
+      });
+
       function addWishlistItem() {
         const nameInp = document.getElementById('wishlistNameInput');
         const priceInp = document.getElementById('wishlistPriceInput');
@@ -4263,9 +4474,18 @@
           return;
         }
         const estimatedPrice = parseMoney(priceInp.value);
-        state.wishlist.unshift({ id: makeId(), name, emoji: '🎁', estimatedPrice });
+        state.wishlist.unshift({
+          id: makeId(),
+          name,
+          emoji: '🎁',
+          estimatedPrice,
+          priority: newWishlistPriority
+        });
         nameInp.value = '';
         priceInp.value = '';
+        document.getElementById('wishlistLivePrice').textContent = '';
+        newWishlistPriority = 'low';
+        syncWishPrioButtons('[data-new-wish-prio]', 'data-new-wish-prio', 'low');
         saveState();
         renderWishlist();
         showToast(`«${name}» به سبد دلخواه اضافه شد 🧺`);
@@ -4286,10 +4506,21 @@
         if (!btn) return;
         const action = btn.dataset.action;
 
-        if (action === 'move-to-month') {
+        if (action === 'toggle-wish-prio') {
+          const item = state.wishlist[idx];
+          item.priority = item.priority === 'high' ? 'low' : 'high';
+          saveState();
+          renderWishlist();
+        } else if (action === 'move-to-month') {
           const item = state.wishlist[idx];
           const mData = getCurrentMonthData();
-          const newCat = createCategoryObj({ name: item.name, emoji: item.emoji || '🎁', isSavings: false });
+          const newCat = createCategoryObj({
+            name: item.name,
+            emoji: item.emoji || '🎁',
+            isSavings: false,
+            fromWishlist: true,
+            wishlistPriority: item.priority === 'high' ? 'high' : 'low'
+          });
           newCat.planned = Number(item.estimatedPrice) || 0;
           mData.categories.push(newCat);
           mData.categories = keepSavingsLast(mData.categories);
@@ -4334,6 +4565,7 @@
         }
         item.name = name;
         item.estimatedPrice = parseMoney(document.getElementById('wishEditPrice').value);
+        item.priority = editWishlistPriority;
         saveState();
         closeModal('wishlistEditModal');
         renderWishlist();
