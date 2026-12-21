@@ -1,0 +1,3794 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#38BDF8" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="جیب‌یار" />
+  <title>جیب‌یار — برنامه‌ریزی ماهانه بودجه</title>
+
+  <!-- آیکون اپ (SVG داخلی آبی آسمانی و نارنجی پاستلی) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='100%25' stop-color='%230EA5E9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='48' fill='url(%23g)'/%3E%3Crect x='36' y='56' width='120' height='84' rx='22' fill='%23FFFFFF'/%3E%3Crect x='110' y='82' width='52' height='32' rx='16' fill='%23FB923C'/%3E%3Ccircle cx='126' cy='98' r='7' fill='%23FFFFFF'/%3E%3Ccircle cx='70' cy='46' r='16' fill='%23FDBA74'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='48' fill='%2338BDF8'/%3E%3Crect x='36' y='56' width='120' height='84' rx='22' fill='%23FFFFFF'/%3E%3Crect x='110' y='82' width='52' height='32' rx='16' fill='%23FB923C'/%3E%3Ccircle cx='126' cy='98' r='7' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <!-- فونت فارسی وزیرمتن (در صورت نبود اینترنت، فونت سیستمی جایگزین می‌شود) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       متغیرهای رنگی (تم روشن: آبی آسمانی ملایم + نارنجی پاستلی)
+       ===================================================================== */
+    :root {
+      --bg: #EEF7FC;
+      --bg-gradient: linear-gradient(180deg, #E3F3FD 0%, #F4F9FD 45%, #F8FBFE 100%);
+      --surface: #FFFFFF;
+      --surface-soft: #F3F9FD;
+      --surface-elevated: rgba(255, 255, 255, 0.94);
+      --border: #DCECF7;
+      --text: #162A3E;
+      --text-muted: #647E96;
+      --text-light: #8CA4B8;
+
+      --sky: #38BDF8;
+      --sky-strong: #0284C7;
+      --sky-soft: #E0F2FE;
+      --sky-glow: rgba(56, 189, 248, 0.22);
+
+      --orange: #FB923C;
+      --orange-strong: #EA580C;
+      --orange-soft: #FFEDD5;
+      --orange-glow: rgba(251, 146, 60, 0.24);
+
+      --green: #10B981;
+      --green-soft: #D1FAE5;
+      --green-text: #047857;
+      --red: #F43F5E;
+      --red-soft: #FFF1F2;
+      --red-border: #FECDD3;
+      --red-text: #BE123C;
+      --done-bg: #F1FBF7;
+      --done-border: #C6F0DF;
+
+      --shadow-sm: 0 4px 14px rgba(14, 116, 174, 0.06);
+      --shadow-md: 0 10px 28px rgba(14, 116, 174, 0.10);
+      --shadow-nav: 0 -6px 24px rgba(14, 116, 174, 0.09);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 13px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =====================================================================
+       متغیرهای تم تاریک (Dark Mode)
+       ===================================================================== */
+    [data-theme="dark"] {
+      --bg: #0D1726;
+      --bg-gradient: linear-gradient(180deg, #0B1422 0%, #0F1B2D 55%, #111F33 100%);
+      --surface: #162438;
+      --surface-soft: #1C2E47;
+      --surface-elevated: rgba(26, 43, 66, 0.94);
+      --border: #263B57;
+      --text: #EDF5FC;
+      --text-muted: #93ADC7;
+      --text-light: #6C86A1;
+
+      --sky: #38BDF8;
+      --sky-strong: #7DD3FC;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --sky-glow: rgba(56, 189, 248, 0.22);
+
+      --orange: #FB923C;
+      --orange-strong: #FDBA74;
+      --orange-soft: rgba(251, 146, 60, 0.18);
+      --orange-glow: rgba(251, 146, 60, 0.25);
+
+      --green: #34D399;
+      --green-soft: rgba(16, 185, 129, 0.18);
+      --green-text: #6EE7B7;
+      --red: #FB7185;
+      --red-soft: rgba(244, 63, 94, 0.13);
+      --red-border: rgba(251, 113, 133, 0.28);
+      --red-text: #FDA4AF;
+      --done-bg: rgba(16, 185, 129, 0.09);
+      --done-border: rgba(52, 211, 153, 0.28);
+
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.24);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.34);
+      --shadow-nav: 0 -6px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.14s ease, background var(--transition), opacity var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 14px 108px;
+      min-height: 100vh;
+    }
+
+    /* =====================================================================
+       هدر بالا
+       ===================================================================== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--sky), #0EA5E9);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 6px 16px var(--sky-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .icon-btn.square {
+      width: 40px;
+      padding: 0;
+      font-size: 17px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--sky);
+    }
+
+    /* =====================================================================
+       انتخابگر سال و ماه شمسی
+       ===================================================================== */
+    .date-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .year-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .year-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .year-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--sky-strong);
+      font-size: 18px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .year-label {
+      font-size: 16px;
+      font-weight: 800;
+      min-width: 56px;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .current-period-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange-strong);
+      background: var(--orange-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .months-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .months-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .month-pill {
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      position: relative;
+    }
+
+    .month-pill.has-data::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .month-pill.active {
+      background: linear-gradient(135deg, var(--sky), #0EA5E9);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px var(--sky-glow);
+    }
+
+    .month-pill.active.has-data::after {
+      background: #FFFFFF;
+    }
+
+    /* =====================================================================
+       نوار سریع «بانک من» بالای تب بودجه ماه (برای دید سریع بدون جابه‌جایی)
+       ===================================================================== */
+    .mini-bank-bar {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+    }
+
+    .mini-bank-bar:hover {
+      border-color: var(--sky);
+    }
+
+    .mini-bank-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .mini-bank-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--sky-soft);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .mini-bank-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: block;
+    }
+
+    .mini-bank-amount {
+      font-size: 16px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .mini-bank-amount.positive { color: var(--green-text); }
+    .mini-bank-amount.negative { color: var(--red-text); }
+    .mini-bank-amount.neutral { color: var(--sky-strong); }
+
+    .mini-bank-cta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sky-strong);
+      background: var(--sky-soft);
+      padding: 6px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       تب ۱: بانک من (کارت اصلی + درآمد + نمای سریع هزینه‌ها)
+       ===================================================================== */
+    .bank-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bank-card::before {
+      content: '';
+      position: absolute;
+      top: -45px;
+      left: -45px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sky-soft) 0%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .bank-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .bank-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .free-money-amount {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .free-money-amount.positive { color: var(--green-text); }
+    .free-money-amount.negative { color: var(--red-text); }
+    .free-money-amount.neutral { color: var(--sky-strong); }
+
+    .currency-unit {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    .bank-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .done-pill-badge {
+      background: var(--sky-soft);
+      color: var(--sky-strong);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .income-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .income-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .income-header span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .income-clear-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--red-text);
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .income-clear-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .income-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .money-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .money-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0 11px 0 42px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .money-input.compact {
+      height: 36px;
+      font-size: 13px;
+      padding: 0 9px 0 38px;
+      border-radius: 10px;
+    }
+
+    .money-input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px var(--sky-glow);
+    }
+
+    .money-input::placeholder {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .input-unit {
+      position: absolute;
+      left: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .summary-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .summary-chip-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .summary-chip-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .summary-chip-val.sky { color: var(--sky-strong); }
+    .summary-chip-val.orange { color: var(--orange-strong); }
+    .summary-chip-val.green { color: var(--green-text); }
+    .summary-chip-val.red { color: var(--red-text); }
+
+    /* کارت کیک بودجه و نمایشگر پول‌طور در تب بانک من */
+    .cake-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .cake-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cake-mode-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .cake-mode-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cake-mode-btn.active {
+      background: var(--surface);
+      color: var(--sky-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cake-body {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .cake-ring-wrap {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .cake-svg {
+      width: 126px;
+      height: 126px;
+      transform: rotate(-90deg);
+    }
+
+    .cake-track {
+      fill: none;
+      stroke: var(--surface-soft);
+      stroke-width: 14;
+    }
+
+    .cake-slice-spent {
+      fill: none;
+      stroke: var(--orange);
+      stroke-width: 14;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+    }
+
+    .cake-slice-spent.over {
+      stroke: var(--red);
+    }
+
+    .cake-slice-left {
+      fill: none;
+      stroke: var(--green);
+      stroke-width: 14;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cake-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .cake-center-pct {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--green-text);
+    }
+
+    .cake-center-pct.warn { color: var(--orange-strong); }
+    .cake-center-pct.over { color: var(--red-text); }
+    .cake-center-pct.neutral { color: var(--sky-strong); }
+
+    .cake-center-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cake-stats {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .cake-stat-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cake-stat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cake-stat-dot.green { background: var(--green); }
+    .cake-stat-dot.orange { background: var(--orange); }
+    .cake-stat-dot.red { background: var(--red); }
+
+    .cake-stat-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cake-stat-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* بخش پول‌طور (۱۰ اسکناس که با مصرف بودجه یکی‌یکی کم‌رنگ می‌شن) */
+    .money-meter-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 12px;
+    }
+
+    .money-meter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .money-bills-row {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+    }
+
+    .money-bill {
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease, background 0.25s ease;
+    }
+
+    .money-bill.spent {
+      background: var(--surface);
+      border-color: var(--border);
+      opacity: 0.34;
+      filter: grayscale(1);
+      transform: scale(0.9);
+    }
+
+    .money-bill.over {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      opacity: 0.9;
+    }
+
+    @media (max-width: 390px) {
+      .cake-body {
+        flex-direction: column;
+        text-align: center;
+      }
+      .cake-stats {
+        width: 100%;
+      }
+    }
+
+    /* کارت نمای سریع دسته‌ها در تب بانک من */
+    .bank-breakdown-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bank-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .bank-breakdown-row {
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+    }
+
+    .bank-breakdown-row:hover {
+      border-color: var(--sky);
+    }
+
+    .bank-breakdown-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .bank-breakdown-nums {
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .bank-breakdown-planned {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--red-text);
+    }
+
+    .bank-breakdown-actual {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       نوار ابزار بالای لیست هزینه‌ها
+       ===================================================================== */
+    .section-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolbar-btns {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--orange), #F97316);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px var(--orange-glow);
+    }
+
+    .btn-secondary {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--sky-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =====================================================================
+       کارت‌های دسته‌های هزینه + هدر عدد قرمز + زیرموردها
+       ===================================================================== */
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .expense-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: background var(--transition), border-color var(--transition);
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .expense-card.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .expense-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .expense-main-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .done-check {
+      width: 30px;
+      height: 30px;
+      border-radius: 11px;
+      border: 2px solid var(--sky);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 15px;
+      color: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .done-check.small {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .expense-card.is-done .done-check.parent-check,
+    .done-check.checked {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28);
+    }
+
+    .cat-emoji {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .cat-name-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cat-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .expense-card.is-done .cat-name {
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+
+    .cat-meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .done-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--green-text);
+      background: var(--green-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .sub-count-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--sky-strong);
+      background: var(--sky-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .card-mini-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+    }
+
+    .mini-icon-btn.danger:hover {
+      background: var(--red-soft);
+      color: var(--red-text);
+    }
+
+    /* باکس عدد قرمز بالای هر کارت دسته (مشابه بانک من ولی قرمز برای هزینه) */
+    .cat-red-banner {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cat-red-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .cat-red-col.left-align {
+      text-align: left;
+    }
+
+    .cat-red-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--red-text);
+      opacity: 0.8;
+    }
+
+    .cat-red-main {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--red-text);
+      line-height: 1.25;
+    }
+
+    .cat-red-sub {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--red-text);
+    }
+
+    .expense-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sky), #0EA5E9);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .progress-fill.warn {
+      background: linear-gradient(90deg, var(--orange), #F97316);
+    }
+
+    .progress-fill.over {
+      background: linear-gradient(90deg, var(--red), #E11D48);
+    }
+
+    .progress-pct {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 40px;
+      text-align: left;
+    }
+
+    .progress-pct.over {
+      color: var(--red-text);
+    }
+
+    /* بخش زیرموردهای هر دسته */
+    .subitems-footer-bar {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subitems-toggle-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky-strong);
+      background: var(--sky-soft);
+      padding: 6px 11px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .subitems-add-trigger {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange-strong);
+      background: var(--orange-soft);
+      padding: 6px 11px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .subitems-drawer {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subitem-row {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .subitem-row.sub-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .subitem-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .subitem-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .subitem-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .subitem-row.sub-done .subitem-name {
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+
+    .subitem-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    /* فرم سریع افزودن زیرمورد داخل کارت */
+    .subitem-quick-add {
+      background: var(--surface-soft);
+      border: 1.5px dashed var(--sky);
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .subitem-quick-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 0 12px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .text-input.compact {
+      height: 36px;
+      font-size: 13px;
+      background: var(--surface);
+      border-radius: 10px;
+    }
+
+    .text-input:focus {
+      border-color: var(--sky);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--sky-glow);
+    }
+
+    /* =====================================================================
+       تب ۳: سبد دلخواه
+       ===================================================================== */
+    .wishlist-add-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .wishlist-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .wishlist-row-2 {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .wishlist-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .wishlist-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wishlist-price-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sky-strong);
+      background: var(--sky-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    .wishlist-price-badge.empty {
+      color: var(--text-muted);
+      background: var(--surface-soft);
+    }
+
+    .wishlist-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .move-month-btn {
+      flex: 1;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--orange-soft);
+      color: var(--orange-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .move-month-btn:hover {
+      background: var(--orange);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       تب ۴: بایگانی
+       ===================================================================== */
+    .archive-year-block {
+      margin-bottom: 18px;
+    }
+
+    .archive-year-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .archive-year-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .archive-year-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .archive-month-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      box-shadow: var(--shadow-sm);
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .archive-month-card:hover {
+      border-color: var(--sky);
+      transform: translateY(-2px);
+    }
+
+    .archive-month-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .archive-month-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .archive-done-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky-strong);
+      background: var(--sky-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .archive-stat-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .archive-stat-line strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .archive-balance {
+      margin-top: 2px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* حالت خالی */
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* =====================================================================
+       نوار ناوبری پایین صفحه (۴ تب اصلی کاملاً ریسپانسیو)
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 516px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: var(--shadow-nav);
+      pointer-events: auto;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-tab {
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      position: relative;
+      padding: 0 2px;
+      white-space: nowrap;
+    }
+
+    .nav-tab .nav-emoji {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-tab.active {
+      background: var(--sky-soft);
+      color: var(--sky-strong);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      left: 12%;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    /* =====================================================================
+       مودال‌ها + انتخاب دسته‌های آماده (Preset Chips)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 42, 0.52);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      animation: slideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(28px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+    }
+
+    .preset-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 12px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .preset-chip {
+      padding: 6px 10px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .preset-chip.selected {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      color: var(--orange-strong);
+    }
+
+    .emoji-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 12px;
+    }
+
+    .emoji-opt {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1.5px solid transparent;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .emoji-opt.selected {
+      background: var(--sky-soft);
+      border-color: var(--sky);
+      transform: scale(1.06);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .modal-actions > button {
+      flex: 1;
+      height: 44px;
+    }
+
+    .backup-card-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+
+    .backup-card-btn:hover {
+      border-color: var(--sky);
+    }
+
+    .backup-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .backup-card-icon.sky { background: var(--sky-soft); }
+    .backup-card-icon.orange { background: var(--orange-soft); }
+
+    .backup-card-text strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .backup-card-text span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .last-backup-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    /* اعلان Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      width: calc(100% - 28px);
+      max-width: 460px;
+    }
+
+    .toast-wrap.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-box {
+      background: #162A3E;
+      color: #FFFFFF;
+      padding: 12px 15px;
+      border-radius: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .toast-box {
+      background: #274060;
+      border: 1px solid #3B5B82;
+    }
+
+    .toast-undo {
+      color: #FDBA74;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(251, 146, 60, 0.16);
+      white-space: nowrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* تنظیمات ریسپانسیو برای گوشی‌های خیلی کوچک (۳۲۰ تا ۳۸۰ پیکسل) */
+    @media (max-width: 390px) {
+      .app-shell {
+        padding: 10px 10px 104px;
+      }
+      .income-grid, .expense-inputs, .subitem-inputs, .archive-grid {
+        grid-template-columns: 1fr;
+      }
+      .free-money-amount {
+        font-size: 24px;
+      }
+      .nav-tab {
+        font-size: 10px;
+      }
+      .nav-tab .nav-emoji {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- هدر بالا -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">👛</div>
+        <div class="brand-text">
+          <h1>جیب‌یار</h1>
+          <span>برنامه‌ریزی آرام ماهانه</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="openBackupBtn" title="بکاپ و بازیابی">
+          <span>💾</span>
+          <span>بکاپ</span>
+        </button>
+        <button type="button" class="icon-btn square" id="themeToggleBtn" aria-label="تغییر تم روز و شب" title="تغییر حالت شب و روز">🌙</button>
+      </div>
+    </header>
+
+    <!-- انتخابگر سال و ماه شمسی -->
+    <section class="date-strip" aria-label="انتخاب سال و ماه">
+      <div class="year-row">
+        <div class="year-control">
+          <button type="button" class="year-btn" id="prevYearBtn" aria-label="سال قبل">−</button>
+          <span class="year-label" id="yearLabel">۱۴۰۵</span>
+          <button type="button" class="year-btn" id="nextYearBtn" aria-label="سال بعد">+</button>
+        </div>
+        <span class="current-period-badge" id="currentPeriodBadge">دی ۱۴۰۵</span>
+      </div>
+      <div class="months-scroll" id="monthsBar"></div>
+    </section>
+
+    <!-- =================================================================
+         تب ۱: بانک من (درآمد + پول آزاد + نمای سریع هزینه‌ها)
+         ================================================================= -->
+    <section id="tabBank" class="hidden" aria-label="بانک من">
+      <section class="bank-card" aria-label="بانک من و خلاصه ماه">
+        <div class="bank-top">
+          <div>
+            <div class="bank-title-row">
+              <span>🏦</span>
+              <span>بانک من (پول آزاد این ماه)</span>
+            </div>
+            <div class="free-money-amount neutral" id="freeMoneyValue">
+              <span>۰</span>
+              <span class="currency-unit">تومان</span>
+            </div>
+            <div class="bank-hint" id="bankHint">درآمد منهای مجموع هزینه‌های برنامه‌ریزی‌شده</div>
+          </div>
+          <div class="done-pill-badge" id="doneCountBadge">۰ از ۰ انجام شد</div>
+        </div>
+
+        <!-- بخش درآمد ماه -->
+        <div class="income-box">
+          <div class="income-header">
+            <span>💰 درآمد این ماه</span>
+            <button type="button" class="income-clear-btn" id="clearIncomeBtn">حذف درآمد ماه</button>
+          </div>
+          <div class="income-grid">
+            <div class="field-group">
+              <label class="field-label" for="estimatedIncomeInput">درآمد تخمینی</label>
+              <div class="money-input-wrap">
+                <input type="text" inputmode="numeric" class="money-input" id="estimatedIncomeInput" placeholder="مثلاً ۲۵٬۰۰۰٬۰۰۰" autocomplete="off" />
+                <span class="input-unit">تومان</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="actualIncomeInput">درآمد واقعی (اختیاری)</label>
+              <div class="money-input-wrap">
+                <input type="text" inputmode="numeric" class="money-input" id="actualIncomeInput" placeholder="اختیاری" autocomplete="off" />
+                <span class="input-unit">تومان</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- خلاصه سه شاخص -->
+        <div class="summary-strip">
+          <div class="summary-chip">
+            <div class="summary-chip-label">برنامه‌ریزی‌شده</div>
+            <div class="summary-chip-val sky" id="totalPlannedVal">۰</div>
+          </div>
+          <div class="summary-chip">
+            <div class="summary-chip-label">خرج واقعی</div>
+            <div class="summary-chip-val orange" id="totalActualVal">۰</div>
+          </div>
+          <div class="summary-chip">
+            <div class="summary-chip-label">مانده واقعی</div>
+            <div class="summary-chip-val" id="actualRemainingVal">۰</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- کارت کیک بودجه و نمایشگر پول‌طور -->
+      <section class="cake-card" aria-label="کیک بودجه‌ی این ماه">
+        <div class="cake-header">
+          <h2 class="section-title"><span>🍰</span> کیک بودجه‌ی این ماه</h2>
+          <div class="cake-mode-switch" role="tablist" aria-label="حالت محاسبه کیک بودجه">
+            <button type="button" class="cake-mode-btn active" data-cake-mode="planned">برنامه</button>
+            <button type="button" class="cake-mode-btn" data-cake-mode="actual">واقعی</button>
+          </div>
+        </div>
+
+        <div class="cake-body">
+          <div class="cake-ring-wrap">
+            <svg class="cake-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="cake-track" cx="60" cy="60" r="46"></circle>
+              <circle class="cake-slice-left" id="cakeLeftArc" cx="60" cy="60" r="46" stroke-dasharray="289.03" stroke-dashoffset="289.03"></circle>
+              <circle class="cake-slice-spent" id="cakeSpentArc" cx="60" cy="60" r="46" stroke-dasharray="289.03" stroke-dashoffset="289.03"></circle>
+            </svg>
+            <div class="cake-center">
+              <span class="cake-center-pct neutral" id="cakeCenterPct">۰٪</span>
+              <span class="cake-center-label" id="cakeCenterLabel">درآمد ثبت نشده</span>
+            </div>
+          </div>
+
+          <div class="cake-stats">
+            <div class="cake-stat-item">
+              <span class="cake-stat-title"><span class="cake-stat-dot green"></span>مانده از کیک</span>
+              <span class="cake-stat-val" id="cakeLeftAmount">۰ تومان</span>
+            </div>
+            <div class="cake-stat-item">
+              <span class="cake-stat-title"><span class="cake-stat-dot orange" id="cakeSpentDot"></span>مصرف‌شده</span>
+              <span class="cake-stat-val" id="cakeSpentAmount">۰ تومان</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="money-meter-box">
+          <div class="money-meter-top">
+            <span id="moneyMeterTitle">💵 وضعیت اسکناس‌های این ماه</span>
+            <span id="moneyMeterPct">۰٪ مصرف‌شده</span>
+          </div>
+          <div class="money-bills-row" id="moneyBillsRow"></div>
+        </div>
+      </section>
+
+      <!-- نمای سریع سهم هر دسته در این ماه -->
+      <section class="bank-breakdown-card" aria-label="نمای سریع دسته‌های این ماه">
+        <h2 class="section-title"><span>📊</span> نمای سریع دسته‌های این ماه</h2>
+        <div class="bank-breakdown-list" id="bankBreakdownList"></div>
+      </section>
+    </section>
+
+    <!-- =================================================================
+         تب ۲: بودجه ماه (نوار سریع بانک من + دسته‌های هزینه با زیرمورد)
+         ================================================================= -->
+    <main id="tabBudget" aria-label="بودجه ماه">
+      <!-- نوار سریع پول آزاد (با کلیک مستقیم وارد تب بانک من می‌شود) -->
+      <button type="button" class="mini-bank-bar" id="jumpToBankBtn">
+        <div class="mini-bank-left">
+          <div class="mini-bank-icon">🏦</div>
+          <div>
+            <span class="mini-bank-label">پول آزاد در بانک من</span>
+            <span class="mini-bank-amount neutral" id="miniBankAmount">۰ تومان</span>
+          </div>
+        </div>
+        <span class="mini-bank-cta">مدیریت درآمد ←</span>
+      </button>
+
+      <!-- نوار ابزار لیست هزینه‌ها -->
+      <div class="section-toolbar">
+        <h2 class="section-title"><span>📋</span> دسته‌های هزینه</h2>
+        <div class="toolbar-btns">
+          <button type="button" class="btn-secondary" id="copyPrevMonthBtn" title="کپی دسته‌ها از ماه قبل">📑 کپی از ماه قبل</button>
+          <button type="button" class="btn-primary" id="addCategoryBtn">+ دسته جدید</button>
+        </div>
+      </div>
+
+      <!-- لیست کارت‌های هزینه -->
+      <div class="expense-list" id="expenseList"></div>
+    </main>
+
+    <!-- =================================================================
+         تب ۳: سبد هزینه‌های دلخواه / بلندمدت
+         ================================================================= -->
+    <section id="tabWishlist" class="hidden" aria-label="سبد هزینه‌های دلخواه">
+      <div class="wishlist-add-card">
+        <h2 class="section-title"><span>🧺</span> سبد هزینه‌های دلخواه</h2>
+        <p style="margin: 4px 0 0; font-size: 12px; color: var(--text-muted);">
+          چیزهایی که دوست داری بعداً بخری اینجا بنویس؛ هر ماه خواستی با یک کلیک اضافه‌شون کن به هزینه‌های اون ماه.
+        </p>
+        <div class="wishlist-form-grid">
+          <input type="text" class="text-input" id="wishlistNameInput" placeholder="مثلاً هدفون، کتونی، سفر شمال..." autocomplete="off" />
+          <div class="wishlist-row-2">
+            <div class="money-input-wrap">
+              <input type="text" inputmode="numeric" class="money-input" id="wishlistPriceInput" placeholder="قیمت حدودی (اختیاری)" autocomplete="off" />
+              <span class="input-unit">تومان</span>
+            </div>
+            <button type="button" class="btn-primary" id="addWishlistBtn">+ افزودن</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="expense-list" id="wishlistContainer"></div>
+    </section>
+
+    <!-- =================================================================
+         تب ۴: بایگانی سال‌ها و ماه‌های قبل
+         ================================================================= -->
+    <section id="tabArchive" class="hidden" aria-label="بایگانی سال‌ها و ماه‌ها">
+      <div class="section-toolbar">
+        <h2 class="section-title"><span>🗂️</span> بایگانی ماه‌ها و سال‌ها</h2>
+      </div>
+      <div id="archiveContainer"></div>
+    </section>
+  </div>
+
+  <!-- نوار ناوبری پایین صفحه (۴ تب اصلی) -->
+  <nav class="bottom-nav" aria-label="منوی اصلی">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab" data-tab="bank">
+        <span class="nav-emoji">🏦</span>
+        <span>بانک من</span>
+      </button>
+      <button type="button" class="nav-tab active" data-tab="budget">
+        <span class="nav-emoji">💳</span>
+        <span>بودجه ماه</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="wishlist">
+        <span class="nav-emoji">🧺</span>
+        <span>سبد دلخواه</span>
+        <span class="nav-badge hidden" id="wishlistCountBadge">۰</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="archive">
+        <span class="nav-emoji">🗂️</span>
+        <span>بایگانی</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- مودال افزودن یا ویرایش دسته هزینه (همراه با لیست دسته‌های آماده) -->
+  <div class="modal-backdrop" id="categoryModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="catModalTitle">افزودن دسته جدید</h3>
+        <button type="button" class="modal-close" data-close-modal="categoryModal">✕</button>
+      </div>
+
+      <div id="presetSection">
+        <span class="field-label">انتخاب سریع از دسته‌های پیشنهادی:</span>
+        <div class="preset-chips-wrap" id="presetChipsWrap"></div>
+      </div>
+
+      <div class="field-group" style="margin-bottom: 10px;">
+        <label class="field-label" for="catNameInput">نام دسته (یا هر اسم دلخواه خودت)</label>
+        <input type="text" class="text-input" id="catNameInput" placeholder="مثلاً اقساط ماه، باشگاه، کافه..." autocomplete="off" />
+      </div>
+
+      <div class="field-group" style="margin-bottom: 6px;">
+        <span class="field-label">ایموجی دسته</span>
+        <div class="emoji-picker" id="emojiPicker"></div>
+      </div>
+
+      <div class="field-group" id="catPlannedFieldWrap">
+        <label class="field-label" for="catPlannedInput">مبلغ برنامه‌ریزی‌شده اولیه (اختیاری)</label>
+        <div class="money-input-wrap">
+          <input type="text" inputmode="numeric" class="money-input" id="catPlannedInput" placeholder="مثلاً ۱٬۵۰۰٬۰۰۰" autocomplete="off" />
+          <span class="input-unit">تومان</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close-modal="categoryModal">انصراف</button>
+        <button type="button" class="btn-primary" id="saveCategoryBtn">ذخیره</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال ویرایش آیتم سبد دلخواه -->
+  <div class="modal-backdrop" id="wishlistEditModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="wishEditTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="wishEditTitle">ویرایش آیتم سبد دلخواه</h3>
+        <button type="button" class="modal-close" data-close-modal="wishlistEditModal">✕</button>
+      </div>
+      <div class="field-group" style="margin-bottom: 10px;">
+        <label class="field-label" for="wishEditName">عنوان</label>
+        <input type="text" class="text-input" id="wishEditName" autocomplete="off" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="wishEditPrice">قیمت حدودی (تومان)</label>
+        <div class="money-input-wrap">
+          <input type="text" inputmode="numeric" class="money-input" id="wishEditPrice" placeholder="اختیاری" autocomplete="off" />
+          <span class="input-unit">تومان</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close-modal="wishlistEditModal">انصراف</button>
+        <button type="button" class="btn-primary" id="saveWishEditBtn">ذخیره تغییرات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال بکاپ و بازیابی -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="backupModalTitle">💾 بکاپ و بازیابی داده‌ها</h3>
+        <button type="button" class="modal-close" data-close-modal="backupModal">✕</button>
+      </div>
+      <p style="margin: 0 0 14px; font-size: 12.5px; color: var(--text-muted); line-height: 1.7;">
+        همه‌ی اطلاعاتت فقط روی گوشی خودت ذخیره می‌شه. هر چند وقت یک‌بار فایل بکاپ رو دانلود کن و جای امنی نگه دار تا اگه روزی حافظه مرورگر پاک شد، با یک کلیک همه‌چیز برگرده.
+      </p>
+
+      <button type="button" class="backup-card-btn" id="exportBackupBtn">
+        <div class="backup-card-icon sky">⬇️</div>
+        <div class="backup-card-text">
+          <strong>دانلود بکاپ کامل (jibyar-backup.json)</strong>
+          <span>شامل تمام سال‌ها، ماه‌ها، درآمدها، دسته‌ها، زیرموردها، تیک‌ها و سبد دلخواه</span>
+        </div>
+      </button>
+
+      <button type="button" class="backup-card-btn" id="importBackupBtn">
+        <div class="backup-card-icon orange">⬆️</div>
+        <div class="backup-card-text">
+          <strong>بازیابی از فایل بکاپ</strong>
+          <span>فایل jibyar-backup.json قبلی رو انتخاب کن تا همه‌چیز برگرده</span>
+        </div>
+      </button>
+      <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden" />
+
+      <div class="last-backup-note" id="lastBackupNote">هنوز بکاپی گرفته نشده است.</div>
+    </div>
+  </div>
+
+  <!-- مودال تأیید اقدامات حساس -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirmTitle">تأیید</h3>
+        <button type="button" class="modal-close" data-close-modal="confirmModal">✕</button>
+      </div>
+      <p id="confirmMessage" style="margin: 0; font-size: 13.5px; line-height: 1.75; color: var(--text-muted);"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close-modal="confirmModal">انصراف</button>
+        <button type="button" class="btn-primary" id="confirmOkBtn">بله، انجام بده</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- اعلان Toast -->
+  <div class="toast-wrap" id="toastWrap" role="status" aria-live="polite">
+    <div class="toast-box">
+      <span id="toastText"></span>
+      <button type="button" class="toast-undo hidden" id="toastUndoBtn">بازگردانی</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ۱. تنظیمات پایه، ماه‌های شمسی و لیست دسته‌های پیشنهادی
+       ===================================================================== */
+    const STORAGE_KEY = 'jibyar_budget_app_v1';
+    const BACKUP_FILENAME = 'jibyar-backup.json';
+
+    const PERSIAN_MONTHS = [
+      'فروردین', 'اردیبهشت', 'خرداد',
+      'تیر', 'مرداد', 'شهریور',
+      'مهر', 'آبان', 'آذر',
+      'دی', 'بهمن', 'اسفند'
+    ];
+
+    // دسته‌های اولیه که در ماه جدید به‌صورت پیش‌فرض ساخته می‌شوند
+    const DEFAULT_CATEGORIES = [
+      { name: 'مسکن و اجاره', emoji: '🏠' },
+      { name: 'خوراک و خرید روزانه', emoji: '🍽️' },
+      { name: 'قبض‌ها', emoji: '💡' },
+      { name: 'رفت‌وآمد', emoji: '🚕' },
+      { name: 'اقساط ماه', emoji: '💳' },
+      { name: 'پس‌انداز', emoji: '🏦' }
+    ];
+
+    // لیست کامل دسته‌های آماده برای انتخاب سریع هنگام افزودن دسته جدید
+    const PRESET_CATEGORIES = [
+      { name: 'مسکن و اجاره', emoji: '🏠' },
+      { name: 'خوراک و خرید روزانه', emoji: '🍽️' },
+      { name: 'رفت‌وآمد', emoji: '🚕' },
+      { name: 'قبض‌ها', emoji: '💡' },
+      { name: 'خودرو', emoji: '🚗' },
+      { name: 'اقساط ماه', emoji: '💳' },
+      { name: 'پس‌انداز', emoji: '🏦' },
+      { name: 'اینترنت و VPN', emoji: '🌐' },
+      { name: 'تفریح و سرگرمی', emoji: '🎬' },
+      { name: 'کافه و بیرون‌گردی', emoji: '☕' },
+      { name: 'هدایا', emoji: '🎁' },
+      { name: 'پول توجیبی', emoji: '💸' },
+      { name: 'باشگاه و ورزش', emoji: '🏋️' },
+      { name: 'لوازم‌التحریر', emoji: '✏️' },
+      { name: 'پوشاک', emoji: '👕' },
+      { name: 'لوازم بهداشتی', emoji: '🧴' },
+      { name: 'سلامت و درمان', emoji: '🩺' },
+      { name: 'کتاب و آموزش', emoji: '📚' },
+      { name: 'سفر و تعطیلات', emoji: '✈️' },
+      { name: 'متفرقه', emoji: '🛍️' }
+    ];
+
+    const EMOJI_CHOICES = [
+      '🏠', '🍽️', '💡', '🚕', '🚗', '💳',
+      '🏦', '🌐', '🎬', '☕', '🎁', '💸',
+      '🏋️', '✏️', '👕', '🧴', '🩺', '📚',
+      '✈️', '📱', '🎮', '🛠️', '🛍️', '✨'
+    ];
+
+    const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+    function toPersianDigits(val) {
+      return String(val).replace(/\d/g, d => FA_DIGITS[Number(d)]);
+    }
+
+    function toEnglishDigits(str) {
+      return String(str || '')
+        .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    }
+
+    function parseMoney(raw) {
+      const cleaned = toEnglishDigits(raw).replace(/[^0-9]/g, '');
+      if (!cleaned) return 0;
+      const num = parseInt(cleaned, 10);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function formatMoney(num) {
+      const n = Number(num) || 0;
+      const sign = n < 0 ? '−' : '';
+      const formatted = Math.abs(Math.round(n)).toLocaleString('en-US').replace(/,/g, '٬');
+      return sign + toPersianDigits(formatted);
+    }
+
+    function makeId() {
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function createDefaultMonthData() {
+      return {
+        estimatedIncome: 0,
+        actualIncome: 0,
+        categories: DEFAULT_CATEGORIES.map(c => ({
+          id: makeId(),
+          name: c.name,
+          emoji: c.emoji,
+          planned: 0,
+          actual: 0,
+          done: false,
+          expanded: false,
+          items: []
+        }))
+      };
+    }
+
+    /* =====================================================================
+       ۲. وضعیت برنامه (State) و ذخیره‌سازی امن در localStorage
+       ===================================================================== */
+    let state = {
+      version: 2,
+      currentYear: 1405,
+      currentMonth: 9, // دی ماه
+      activeTab: 'budget',
+      cakeMode: 'planned',
+      theme: 'light',
+      lastBackupAt: null,
+      years: {},
+      wishlist: []
+    };
+
+    let editingCategoryId = null;
+    let selectedEmoji = '🛍️';
+    let editingWishlistId = null;
+    let pendingConfirmAction = null;
+    let toastTimer = null;
+    let undoCallback = null;
+
+    // همسان‌سازی دسته‌ها برای سازگاری کامل با بکاپ‌های قدیمی
+    function normalizeCategories(cats) {
+      if (!Array.isArray(cats)) return [];
+      return cats.map(c => ({
+        id: c.id || makeId(),
+        name: c.name || 'بدون نام',
+        emoji: c.emoji || '🛍️',
+        planned: Number(c.planned) || 0,
+        actual: Number(c.actual) || 0,
+        done: !!c.done,
+        expanded: !!c.expanded,
+        items: Array.isArray(c.items)
+          ? c.items.map(it => ({
+              id: it.id || makeId(),
+              name: it.name || 'مورد جدید',
+              planned: Number(it.planned) || 0,
+              actual: Number(it.actual) || 0,
+              done: !!it.done
+            }))
+          : []
+      }));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = {
+              ...state,
+              ...parsed,
+              years: parsed.years && typeof parsed.years === 'object' ? parsed.years : {},
+              wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : []
+            };
+          }
+        }
+      } catch (e) {
+        // ادامه با حافظه موقت در محیط‌های محدود
+      }
+      ensureMonthExists(state.currentYear, state.currentMonth);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // نادیده گرفتن خطا در حالت محدود
+      }
+    }
+
+    function ensureMonthExists(year, monthIdx) {
+      const yKey = String(year);
+      const mKey = String(monthIdx);
+      if (!state.years[yKey]) state.years[yKey] = {};
+      if (!state.years[yKey][mKey]) {
+        state.years[yKey][mKey] = createDefaultMonthData();
+      } else {
+        state.years[yKey][mKey].categories = normalizeCategories(state.years[yKey][mKey].categories);
+      }
+      return state.years[yKey][mKey];
+    }
+
+    function getCurrentMonthData() {
+      return ensureMonthExists(state.currentYear, state.currentMonth);
+    }
+
+    // محاسبه مقادیر یک دسته (با پشتیبانی خودکار از زیرموردها و تیک خودکار کارت)
+    function getCategoryStats(cat) {
+      const items = Array.isArray(cat.items) ? cat.items : [];
+      if (items.length > 0) {
+        let planned = 0;
+        let actual = 0;
+        let doneSubCount = 0;
+        for (const it of items) {
+          planned += Number(it.planned) || 0;
+          actual += Number(it.actual) || 0;
+          if (it.done) doneSubCount += 1;
+        }
+        const allDone = doneSubCount === items.length;
+        cat.done = allDone;
+        return {
+          hasItems: true,
+          planned,
+          actual,
+          done: allDone,
+          doneSubCount,
+          totalSubCount: items.length
+        };
+      }
+      return {
+        hasItems: false,
+        planned: Number(cat.planned) || 0,
+        actual: Number(cat.actual) || 0,
+        done: !!cat.done,
+        doneSubCount: 0,
+        totalSubCount: 0
+      };
+    }
+
+    function monthHasMeaningfulData(mData) {
+      if (!mData) return false;
+      if ((mData.estimatedIncome || 0) > 0 || (mData.actualIncome || 0) > 0) return true;
+      return (mData.categories || []).some(c => {
+        const st = getCategoryStats(c);
+        return st.planned > 0 || st.actual > 0 || st.done || st.hasItems;
+      });
+    }
+
+    /* =====================================================================
+       ۳. راه‌اندازی PWA Manifest
+       ===================================================================== */
+    function setupInlineManifest() {
+      try {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%2338BDF8'/%3E%3Crect x='96' y='150' width='320' height='224' rx='56' fill='%23FFFFFF'/%3E%3Crect x='294' y='218' width='138' height='86' rx='43' fill='%23FB923C'/%3E%3Ccircle cx='336' cy='261' r='19' fill='%23FFFFFF'/%3E%3C/svg%3E";
+        const manifestObj = {
+          name: 'جیب‌یار — بودجه‌بندی ماهانه',
+          short_name: 'جیب‌یار',
+          description: 'برنامه‌ریزی شخصی و ماهانه‌ی مالی با تم آرام و پاستلی',
+          start_url: '.',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#EEF7FC',
+          theme_color: '#38BDF8',
+          dir: 'rtl',
+          lang: 'fa',
+          icons: [
+            { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+      } catch (e) {
+        // نادیده گرفتن در محیط‌های محدود
+      }
+    }
+
+    /* =====================================================================
+       ۴. محاسبات مالی ماه
+       ===================================================================== */
+    function computeMonthMetrics(mData) {
+      const estimatedIncome = Number(mData.estimatedIncome) || 0;
+      const actualIncome = Number(mData.actualIncome) || 0;
+      const effectiveIncome = actualIncome > 0 ? actualIncome : estimatedIncome;
+      const incomeBasis = actualIncome > 0 ? 'درآمد واقعی' : 'درآمد تخمینی';
+
+      const cats = mData.categories || [];
+      let totalPlanned = 0;
+      let totalActual = 0;
+      let doneCount = 0;
+
+      for (const c of cats) {
+        const st = getCategoryStats(c);
+        totalPlanned += st.planned;
+        totalActual += st.actual;
+        if (st.done) doneCount += 1;
+      }
+
+      // پول آزاد (بانک من) = درآمد منهای مجموع برنامه‌ریزی‌شده (تیک انجام شد تأثیری روی آن ندارد)
+      const freeMoney = effectiveIncome - totalPlanned;
+      const actualRemaining = effectiveIncome - totalActual;
+
+      return {
+        estimatedIncome,
+        actualIncome,
+        effectiveIncome,
+        incomeBasis,
+        totalPlanned,
+        totalActual,
+        freeMoney,
+        actualRemaining,
+        doneCount,
+        totalCount: cats.length
+      };
+    }
+
+    /* =====================================================================
+       ۵. رندر رابط کاربری
+       ===================================================================== */
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeToggleBtn').textContent = isDark ? '☀️' : '🌙';
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', isDark ? '#0D1726' : '#38BDF8');
+    }
+
+    function renderDateStrip() {
+      document.getElementById('yearLabel').textContent = toPersianDigits(state.currentYear);
+      document.getElementById('currentPeriodBadge').textContent =
+        `${PERSIAN_MONTHS[state.currentMonth]} ${toPersianDigits(state.currentYear)}`;
+
+      const bar = document.getElementById('monthsBar');
+      const yearObj = state.years[String(state.currentYear)] || {};
+      bar.innerHTML = PERSIAN_MONTHS.map((mName, idx) => {
+        const isActive = idx === state.currentMonth;
+        const hasData = monthHasMeaningfulData(yearObj[String(idx)]);
+        return `<button type="button" class="month-pill ${isActive ? 'active' : ''} ${hasData ? 'has-data' : ''}" data-month-idx="${idx}">${mName}</button>`;
+      }).join('');
+
+      const activeBtn = bar.querySelector('.month-pill.active');
+      if (activeBtn) {
+        const targetLeft = activeBtn.offsetLeft - (bar.clientWidth / 2) + (activeBtn.clientWidth / 2);
+        bar.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      }
+    }
+
+    function renderBankSummary(syncIncomeInputs = true) {
+      const mData = getCurrentMonthData();
+      const m = computeMonthMetrics(mData);
+
+      const stateClass = m.freeMoney > 0 ? 'positive' : (m.freeMoney < 0 ? 'negative' : 'neutral');
+
+      // مقدار بزرگ در تب بانک من
+      const freeEl = document.getElementById('freeMoneyValue');
+      freeEl.classList.remove('positive', 'negative', 'neutral');
+      freeEl.classList.add(stateClass);
+      freeEl.innerHTML = `<span>${formatMoney(m.freeMoney)}</span><span class="currency-unit">تومان</span>`;
+
+      // مقدار سریع بالای تب بودجه ماه
+      const miniEl = document.getElementById('miniBankAmount');
+      miniEl.classList.remove('positive', 'negative', 'neutral');
+      miniEl.classList.add(stateClass);
+      miniEl.textContent = `${formatMoney(m.freeMoney)} تومان`;
+
+      document.getElementById('bankHint').textContent =
+        m.effectiveIncome > 0
+          ? `بر اساس ${m.incomeBasis} منهای هزینه‌های برنامه‌ریزی‌شده`
+          : 'درآمد این ماه را وارد کن تا پول آزاد محاسبه شود';
+
+      document.getElementById('doneCountBadge').textContent =
+        `${toPersianDigits(m.doneCount)} از ${toPersianDigits(m.totalCount)} انجام شد`;
+
+      document.getElementById('totalPlannedVal').textContent = formatMoney(m.totalPlanned);
+      document.getElementById('totalActualVal').textContent = formatMoney(m.totalActual);
+
+      const actRemEl = document.getElementById('actualRemainingVal');
+      actRemEl.textContent = formatMoney(m.actualRemaining);
+      actRemEl.classList.remove('green', 'red');
+      if (m.actualRemaining > 0) actRemEl.classList.add('green');
+      else if (m.actualRemaining < 0) actRemEl.classList.add('red');
+
+      document.getElementById('clearIncomeBtn').disabled =
+        m.estimatedIncome === 0 && m.actualIncome === 0;
+
+      if (syncIncomeInputs) {
+        const estInp = document.getElementById('estimatedIncomeInput');
+        const actInp = document.getElementById('actualIncomeInput');
+        estInp.value = m.estimatedIncome > 0 ? formatMoney(m.estimatedIncome) : '';
+        actInp.value = m.actualIncome > 0 ? formatMoney(m.actualIncome) : '';
+      }
+
+      // رندر کیک بودجه و نمایشگر اسکناس‌های این ماه
+      renderBudgetCake(m);
+
+      // نمای سریع دسته‌ها داخل تب بانک من
+      const breakdownEl = document.getElementById('bankBreakdownList');
+      if (!mData.categories.length) {
+        breakdownEl.innerHTML = `<p style="margin:6px 0 0; font-size:12.5px; color:var(--text-muted);">هنوز دسته‌ای برای این ماه ثبت نشده است.</p>`;
+      } else {
+        breakdownEl.innerHTML = mData.categories.map(cat => {
+          const st = getCategoryStats(cat);
+          return `
+            <button type="button" class="bank-breakdown-row" data-jump-cat="${cat.id}">
+              <span class="bank-breakdown-name">
+                <span>${cat.emoji || '🛍️'}</span>
+                <span>${escapeHtml(cat.name)}</span>
+                ${st.done ? '<span class="done-tag">✓</span>' : ''}
+              </span>
+              <span class="bank-breakdown-nums">
+                <span class="bank-breakdown-planned">${formatMoney(st.planned)} تومان</span>
+                <span class="bank-breakdown-actual">واقعی: ${formatMoney(st.actual)}</span>
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderBudgetCake(m) {
+      const mode = state.cakeMode === 'actual' ? 'actual' : 'planned';
+      document.querySelectorAll('[data-cake-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cakeMode === mode);
+      });
+
+      const income = m.effectiveIncome;
+      const spent = mode === 'actual' ? m.totalActual : m.totalPlanned;
+      const left = income - spent;
+      const circ = 289.03; // 2 * PI * 46
+
+      const leftArc = document.getElementById('cakeLeftArc');
+      const spentArc = document.getElementById('cakeSpentArc');
+      const pctEl = document.getElementById('cakeCenterPct');
+      const lblEl = document.getElementById('cakeCenterLabel');
+      const spentDot = document.getElementById('cakeSpentDot');
+      const billsRow = document.getElementById('moneyBillsRow');
+
+      document.getElementById('cakeLeftAmount').textContent = `${formatMoney(left)} تومان`;
+      document.getElementById('cakeSpentAmount').textContent = `${formatMoney(spent)} تومان`;
+
+      pctEl.classList.remove('warn', 'over', 'neutral');
+      spentArc.classList.remove('over');
+      spentDot.classList.remove('red', 'orange');
+
+      if (income <= 0) {
+        leftArc.style.strokeDashoffset = String(circ);
+        spentArc.style.strokeDashoffset = String(circ);
+        pctEl.textContent = '۰٪';
+        pctEl.classList.add('neutral');
+        lblEl.textContent = 'درآمد ثبت نشده';
+        spentDot.classList.add('orange');
+        document.getElementById('moneyMeterTitle').textContent = '💵 وضعیت اسکناس‌های این ماه';
+        document.getElementById('moneyMeterPct').textContent = 'درآمد را وارد کن';
+        billsRow.innerHTML = Array.from({ length: 10 }, () =>
+          '<div class="money-bill spent" aria-hidden="true">💵</div>'
+        ).join('');
+        return;
+      }
+
+      const spentRatio = Math.max(0, spent / income);
+      const spentPct = Math.round(spentRatio * 100);
+      const leftPct = Math.max(0, 100 - spentPct);
+      const isOver = spent > income;
+
+      // کل حلقه اول سبز (مانده)، و روی آن سهم مصرف‌شده از شروع رسم می‌شود
+      const clampedSpent = Math.min(spentRatio, 1);
+      leftArc.style.strokeDashoffset = isOver ? String(circ) : '0';
+      spentArc.style.strokeDashoffset = String(circ * (1 - clampedSpent));
+
+      if (isOver) {
+        spentArc.classList.add('over');
+        spentDot.classList.add('red');
+        pctEl.textContent = `${toPersianDigits(spentPct)}٪`;
+        pctEl.classList.add('over');
+        lblEl.textContent = 'بیشتر از درآمد!';
+      } else {
+        spentDot.classList.add('orange');
+        pctEl.textContent = `${toPersianDigits(leftPct)}٪`;
+        if (leftPct <= 20) pctEl.classList.add('warn');
+        lblEl.textContent = 'از پولت مونده';
+      }
+
+      const remainingBills = isOver ? 0 : Math.max(0, Math.min(10, Math.round((left / income) * 10)));
+      document.getElementById('moneyMeterTitle').textContent = isOver
+        ? '🚨 کل اسکناس‌های این ماه تموم شد!'
+        : `💵 ${toPersianDigits(remainingBills)} از ۱۰ بخش پولت هنوز سالمه`;
+      document.getElementById('moneyMeterPct').textContent = `${toPersianDigits(spentPct)}٪ مصرف‌شده`;
+
+      billsRow.innerHTML = Array.from({ length: 10 }, (_, idx) => {
+        if (isOver) return '<div class="money-bill over" aria-hidden="true">💸</div>';
+        const isStillThere = idx < remainingBills;
+        return `<div class="money-bill ${isStillThere ? '' : 'spent'}" aria-hidden="true">${isStillThere ? '💵' : '💸'}</div>`;
+      }).join('');
+    }
+
+    function renderExpenseList() {
+      const mData = getCurrentMonthData();
+      const container = document.getElementById('expenseList');
+
+      if (!mData.categories.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🌤️</div>
+            <p>هنوز دسته‌ای برای ${PERSIAN_MONTHS[state.currentMonth]} ثبت نشده.<br/>می‌تونی دسته‌ی جدید بسازی یا از ماه قبل کپی کنی.</p>
+            <button type="button" class="btn-primary" id="emptyAddCatBtn">+ افزودن اولین دسته</button>
+          </div>
+        `;
+        const btn = document.getElementById('emptyAddCatBtn');
+        if (btn) btn.addEventListener('click', () => openCategoryModal(null));
+        return;
+      }
+
+      container.innerHTML = mData.categories.map(cat => {
+        const st = getCategoryStats(cat);
+        const pct = st.planned > 0 ? Math.round((st.actual / st.planned) * 100) : (st.actual > 0 ? 100 : 0);
+        const barWidth = Math.min(pct, 100);
+        const fillClass = pct > 100 ? 'over' : (pct >= 85 && st.actual > 0 ? 'warn' : '');
+
+        // رندر زیرموردها در صورت باز بودن کشو
+        let subDrawerHtml = '';
+        if (cat.expanded) {
+          const itemsHtml = (cat.items || []).map(it => `
+            <div class="subitem-row ${it.done ? 'sub-done' : ''}" data-sub-id="${it.id}">
+              <div class="subitem-head">
+                <div class="subitem-title-group">
+                  <button type="button" class="done-check small ${it.done ? 'checked' : ''}" data-action="toggle-sub-done" aria-label="تیک انجام شد برای ${escapeHtml(it.name)}">✓</button>
+                  <span class="subitem-name">${escapeHtml(it.name)}</span>
+                </div>
+                <button type="button" class="mini-icon-btn danger" data-action="delete-sub" title="حذف زیرمورد">✕</button>
+              </div>
+              <div class="subitem-inputs">
+                <div class="field-group">
+                  <label class="field-label">برنامه‌ریزی‌شده</label>
+                  <div class="money-input-wrap">
+                    <input type="text" inputmode="numeric" class="money-input compact" data-sub-field="planned" value="${it.planned > 0 ? formatMoney(it.planned) : ''}" placeholder="۰" autocomplete="off" />
+                    <span class="input-unit">تومان</span>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">مبلغ واقعی</label>
+                  <div class="money-input-wrap">
+                    <input type="text" inputmode="numeric" class="money-input compact" data-sub-field="actual" value="${it.actual > 0 ? formatMoney(it.actual) : ''}" placeholder="۰" autocomplete="off" />
+                    <span class="input-unit">تومان</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+
+          subDrawerHtml = `
+            <div class="subitems-drawer">
+              ${itemsHtml}
+              <div class="subitem-quick-add">
+                <input type="text" class="text-input compact" data-role="new-sub-name" placeholder="عنوان زیرمورد جدید (مثلاً قسط اول، بیمه...)" autocomplete="off" />
+                <div class="subitem-quick-row">
+                  <div class="money-input-wrap">
+                    <input type="text" inputmode="numeric" class="money-input compact" data-role="new-sub-planned" placeholder="مبلغ برنامه (اختیاری)" autocomplete="off" />
+                    <span class="input-unit">تومان</span>
+                  </div>
+                  <button type="button" class="btn-primary" style="height: 36px; padding: 0 12px; font-size: 12px;" data-action="add-sub-submit">+ افزودن</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="expense-card ${st.done ? 'is-done' : ''}" data-cat-id="${cat.id}">
+            <div class="expense-top">
+              <div class="expense-main-info">
+                <button type="button" class="done-check parent-check ${st.done ? 'checked' : ''}" data-action="toggle-done" aria-label="تیک انجام شد برای ${escapeHtml(cat.name)}" title="تیک انجام شد">
+                  ✓
+                </button>
+                <div class="cat-emoji" aria-hidden="true">${cat.emoji || '🛍️'}</div>
+                <div class="cat-name-wrap">
+                  <span class="cat-name">${escapeHtml(cat.name)}</span>
+                  <div class="cat-meta-badges">
+                    ${st.done ? '<span class="done-tag">پرداخت شد ✓</span>' : ''}
+                    ${st.hasItems ? `<span class="sub-count-tag">${toPersianDigits(st.doneSubCount)} از ${toPersianDigits(st.totalSubCount)} مورد</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="card-mini-actions">
+                <button type="button" class="mini-icon-btn" data-action="edit-cat" title="ویرایش نام و ایموجی">✏️</button>
+                <button type="button" class="mini-icon-btn danger" data-action="delete-cat" title="حذف دسته">🗑️</button>
+              </div>
+            </div>
+
+            <!-- باکس عدد قرمز بالای کارت دسته (برنامه‌ریزی‌شده و واقعی) -->
+            <div class="cat-red-banner">
+              <div class="cat-red-col">
+                <span class="cat-red-label">هزینه برنامه‌ریزی‌شده</span>
+                <span class="cat-red-main" data-role="cat-planned-readout">${formatMoney(st.planned)} تومان</span>
+              </div>
+              <div class="cat-red-col left-align">
+                <span class="cat-red-label">خرج واقعی</span>
+                <span class="cat-red-sub" data-role="cat-actual-readout">${formatMoney(st.actual)} تومان</span>
+              </div>
+            </div>
+
+            <!-- اگر زیرمورد ندارد، ورودی مستقیم روی خود کارت نمایش داده می‌شود -->
+            ${!st.hasItems ? `
+              <div class="expense-inputs">
+                <div class="field-group">
+                  <label class="field-label">برنامه‌ریزی‌شده</label>
+                  <div class="money-input-wrap">
+                    <input type="text" inputmode="numeric" class="money-input" data-field="planned" value="${st.planned > 0 ? formatMoney(st.planned) : ''}" placeholder="۰" autocomplete="off" />
+                    <span class="input-unit">تومان</span>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">مبلغ واقعی</label>
+                  <div class="money-input-wrap">
+                    <input type="text" inputmode="numeric" class="money-input" data-field="actual" value="${st.actual > 0 ? formatMoney(st.actual) : ''}" placeholder="۰" autocomplete="off" />
+                    <span class="input-unit">تومان</span>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- نوار پیشرفت دسته -->
+            <div class="progress-row">
+              <div class="progress-track">
+                <div class="progress-fill ${fillClass}" data-role="progress-fill" style="width: ${barWidth}%;"></div>
+              </div>
+              <span class="progress-pct ${pct > 100 ? 'over' : ''}" data-role="progress-pct">${toPersianDigits(pct)}٪</span>
+            </div>
+
+            <!-- نوار مدیریت زیرموردهای دسته -->
+            <div class="subitems-footer-bar">
+              ${st.hasItems
+                ? `<button type="button" class="subitems-toggle-btn" data-action="toggle-expand">
+                     <span>${cat.expanded ? '▲' : '▼'}</span>
+                     <span>${cat.expanded ? 'بستن جزئیات' : `مشاهده ${toPersianDigits(st.totalSubCount)} زیرمورد`}</span>
+                   </button>`
+                : `<span style="font-size: 11.5px; color: var(--text-muted);">می‌تونی این دسته رو ریزتر کنی:</span>`
+              }
+              <button type="button" class="subitems-add-trigger" data-action="open-add-sub">
+                <span>+</span>
+                <span>زیرمورد</span>
+              </button>
+            </div>
+
+            ${subDrawerHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderWishlist() {
+      const badge = document.getElementById('wishlistCountBadge');
+      if (state.wishlist.length > 0) {
+        badge.textContent = toPersianDigits(state.wishlist.length);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const container = document.getElementById('wishlistContainer');
+      const currentMonthLabel = `${PERSIAN_MONTHS[state.currentMonth]} ${toPersianDigits(state.currentYear)}`;
+
+      if (!state.wishlist.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">✨</div>
+            <p>سبد دلخواهت فعلاً خالیه.<br/>هر چیزی که دلت می‌خواد تو ماه‌های آینده بخری بالا اضافه کن.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(item => {
+        const hasPrice = (Number(item.estimatedPrice) || 0) > 0;
+        return `
+          <article class="wishlist-card" data-wish-id="${item.id}">
+            <div class="wishlist-card-top">
+              <div class="expense-main-info">
+                <div class="cat-emoji" aria-hidden="true">${item.emoji || '🎁'}</div>
+                <div class="cat-name-wrap">
+                  <span class="cat-name">${escapeHtml(item.name)}</span>
+                  <span class="wishlist-price-badge ${hasPrice ? '' : 'empty'}">
+                    ${hasPrice ? formatMoney(item.estimatedPrice) + ' تومان' : 'قیمت حدودی ثبت نشده'}
+                  </span>
+                </div>
+              </div>
+              <div class="card-mini-actions">
+                <button type="button" class="mini-icon-btn" data-action="edit-wish" title="ویرایش">✏️</button>
+                <button type="button" class="mini-icon-btn danger" data-action="delete-wish" title="حذف">🗑️</button>
+              </div>
+            </div>
+            <div class="wishlist-card-footer">
+              <button type="button" class="move-month-btn" data-action="move-to-month">
+                <span>➕</span>
+                <span>اضافه به بودجه ${currentMonthLabel}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderArchive() {
+      const container = document.getElementById('archiveContainer');
+      const yearKeys = Object.keys(state.years)
+        .map(Number)
+        .filter(Number.isFinite)
+        .sort((a, b) => b - a);
+
+      let html = '';
+
+      for (const yr of yearKeys) {
+        const monthsObj = state.years[String(yr)] || {};
+        const populatedMonths = Object.keys(monthsObj)
+          .map(Number)
+          .filter(mIdx => monthHasMeaningfulData(monthsObj[String(mIdx)]))
+          .sort((a, b) => b - a);
+
+        if (!populatedMonths.length) continue;
+
+        let yearActual = 0;
+
+        const cardsHtml = populatedMonths.map(mIdx => {
+          const m = computeMonthMetrics(monthsObj[String(mIdx)]);
+          yearActual += m.totalActual;
+          const balClass = m.freeMoney > 0 ? 'green' : (m.freeMoney < 0 ? 'red' : '');
+
+          return `
+            <button type="button" class="archive-month-card" data-open-year="${yr}" data-open-month="${mIdx}">
+              <div class="archive-month-top">
+                <span class="archive-month-name">${PERSIAN_MONTHS[mIdx]}</span>
+                <span class="archive-done-count">${toPersianDigits(m.doneCount)}/${toPersianDigits(m.totalCount)} ✓</span>
+              </div>
+              <div class="archive-stat-line">
+                <span>درآمد:</span>
+                <strong>${formatMoney(m.effectiveIncome)}</strong>
+              </div>
+              <div class="archive-stat-line">
+                <span>برنامه:</span>
+                <strong>${formatMoney(m.totalPlanned)}</strong>
+              </div>
+              <div class="archive-stat-line">
+                <span>واقعی:</span>
+                <strong>${formatMoney(m.totalActual)}</strong>
+              </div>
+              <div class="archive-balance">
+                <span>پول آزاد:</span>
+                <span class="summary-chip-val ${balClass}">${formatMoney(m.freeMoney)}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        html += `
+          <div class="archive-year-block">
+            <div class="archive-year-header">
+              <div class="archive-year-title"><span>📅</span> سال ${toPersianDigits(yr)}</div>
+              <div class="archive-year-meta">واقعی سال: ${formatMoney(yearActual)} تومان</div>
+            </div>
+            <div class="archive-grid">${cardsHtml}</div>
+          </div>
+        `;
+      }
+
+      if (!html) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🗂️</div>
+            <p>هنوز هیچ ماهی با عدد ثبت‌شده در بایگانی نداری.<br/>به محض اینکه درآمد یا هزینه‌ای برای هر ماه وارد کنی، اینجا نمایش داده می‌شه.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = html;
+      }
+    }
+
+    function renderActiveTab() {
+      const tabs = {
+        bank: document.getElementById('tabBank'),
+        budget: document.getElementById('tabBudget'),
+        wishlist: document.getElementById('tabWishlist'),
+        archive: document.getElementById('tabArchive')
+      };
+      if (!tabs[state.activeTab]) state.activeTab = 'budget';
+
+      Object.entries(tabs).forEach(([key, el]) => {
+        el.classList.toggle('hidden', key !== state.activeTab);
+      });
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+      if (state.activeTab === 'archive') renderArchive();
+      if (state.activeTab === 'wishlist') renderWishlist();
+      if (state.activeTab === 'bank') renderBankSummary(true);
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderDateStrip();
+      renderBankSummary(true);
+      renderExpenseList();
+      renderWishlist();
+      renderActiveTab();
+      updateLastBackupNote();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =====================================================================
+       ۶. اعلان Toast و مودال‌ها
+       ===================================================================== */
+    function showToast(message, onUndo = null) {
+      const wrap = document.getElementById('toastWrap');
+      const textEl = document.getElementById('toastText');
+      const undoBtn = document.getElementById('toastUndoBtn');
+
+      textEl.textContent = message;
+      undoCallback = onUndo;
+      undoBtn.classList.toggle('hidden', !onUndo);
+      wrap.classList.add('show');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        wrap.classList.remove('show');
+        undoCallback = null;
+      }, onUndo ? 4800 : 2800);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function askConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      pendingConfirmAction = onConfirm;
+      openModal('confirmModal');
+    }
+
+    function renderPresetChips(currentName) {
+      const wrap = document.getElementById('presetChipsWrap');
+      wrap.innerHTML = PRESET_CATEGORIES.map((p, i) => `
+        <button type="button" class="preset-chip ${p.name === currentName ? 'selected' : ''}" data-preset-idx="${i}">
+          <span>${p.emoji}</span>
+          <span>${p.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderEmojiPicker() {
+      const picker = document.getElementById('emojiPicker');
+      picker.innerHTML = EMOJI_CHOICES.map(em => `
+        <button type="button" class="emoji-opt ${em === selectedEmoji ? 'selected' : ''}" data-emoji="${em}">${em}</button>
+      `).join('');
+    }
+
+    function openCategoryModal(catId) {
+      const mData = getCurrentMonthData();
+      editingCategoryId = catId;
+      const titleEl = document.getElementById('catModalTitle');
+      const nameInp = document.getElementById('catNameInput');
+      const plannedInp = document.getElementById('catPlannedInput');
+      const plannedWrap = document.getElementById('catPlannedFieldWrap');
+      const presetSec = document.getElementById('presetSection');
+
+      if (catId) {
+        const cat = mData.categories.find(c => c.id === catId);
+        if (!cat) return;
+        const st = getCategoryStats(cat);
+        titleEl.textContent = 'ویرایش دسته';
+        nameInp.value = cat.name;
+        selectedEmoji = cat.emoji || '🛍️';
+        plannedInp.value = st.planned > 0 ? formatMoney(st.planned) : '';
+        plannedWrap.classList.toggle('hidden', st.hasItems);
+        presetSec.classList.add('hidden');
+      } else {
+        titleEl.textContent = 'افزودن دسته جدید';
+        nameInp.value = '';
+        selectedEmoji = '🛍️';
+        plannedInp.value = '';
+        plannedWrap.classList.remove('hidden');
+        presetSec.classList.remove('hidden');
+        renderPresetChips('');
+      }
+      renderEmojiPicker();
+      openModal('categoryModal');
+    }
+
+    function openWishlistEditModal(wishId) {
+      const item = state.wishlist.find(w => w.id === wishId);
+      if (!item) return;
+      editingWishlistId = wishId;
+      document.getElementById('wishEditName').value = item.name;
+      document.getElementById('wishEditPrice').value = item.estimatedPrice > 0 ? formatMoney(item.estimatedPrice) : '';
+      openModal('wishlistEditModal');
+    }
+
+    /* =====================================================================
+       ۷. کپی از ماه قبل (شامل دسته‌ها و تمام زیرموردها در بخش برنامه‌ریزی‌شده)
+       ===================================================================== */
+    function copyFromPreviousMonth() {
+      let prevYear = state.currentYear;
+      let prevMonth = state.currentMonth - 1;
+      if (prevMonth < 0) {
+        prevMonth = 11;
+        prevYear -= 1;
+      }
+
+      const prevData = state.years[String(prevYear)] && state.years[String(prevYear)][String(prevMonth)];
+      if (!prevData || !prevData.categories || !prevData.categories.length) {
+        showToast(`اطلاعاتی در ${PERSIAN_MONTHS[prevMonth]} ${toPersianDigits(prevYear)} پیدا نشد.`);
+        return;
+      }
+
+      const doCopy = () => {
+        const cur = getCurrentMonthData();
+        cur.categories = prevData.categories.map(c => ({
+          id: makeId(),
+          name: c.name,
+          emoji: c.emoji || '🛍️',
+          planned: Number(c.planned) || 0,
+          actual: 0,
+          done: false,
+          expanded: false,
+          items: Array.isArray(c.items)
+            ? c.items.map(it => ({
+                id: makeId(),
+                name: it.name,
+                planned: Number(it.planned) || 0,
+                actual: 0,
+                done: false
+              }))
+            : []
+        }));
+        saveState();
+        renderDateStrip();
+        renderBankSummary(true);
+        renderExpenseList();
+        showToast(`دسته‌ها و زیرموردها از ${PERSIAN_MONTHS[prevMonth]} ${toPersianDigits(prevYear)} کپی شدند ✓`);
+      };
+
+      const currentData = getCurrentMonthData();
+      if (monthHasMeaningfulData(currentData)) {
+        askConfirm(
+          'کپی از ماه قبل',
+          `تمام دسته‌ها، زیرموردها و مبالغ برنامه‌ریزی‌شده از ${PERSIAN_MONTHS[prevMonth]} ${toPersianDigits(prevYear)} جایگزین لیست فعلی می‌شن (تیک‌ها و مبالغ واقعی صفر می‌مونن). ادامه بدم؟`,
+          doCopy
+        );
+      } else {
+        doCopy();
+      }
+    }
+
+    /* =====================================================================
+       ۸. بکاپ کامل (JSON با نام ثابت) و بازیابی
+       ===================================================================== */
+    function updateLastBackupNote() {
+      const el = document.getElementById('lastBackupNote');
+      if (state.lastBackupAt) {
+        el.textContent = `آخرین بکاپ ثبت‌شده: ${state.lastBackupAt}`;
+      } else {
+        el.textContent = 'هنوز بکاپی گرفته نشده است.';
+      }
+    }
+
+    function exportBackup() {
+      const nowStr = new Date().toLocaleDateString('fa-IR', {
+        year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+      state.lastBackupAt = nowStr;
+      saveState();
+      updateLastBackupNote();
+
+      const payload = {
+        app: 'jibyar',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = BACKUP_FILENAME;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`فایل بکاپ (${BACKUP_FILENAME}) ذخیره شد 💾`);
+    }
+
+    function handleBackupFileImport(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const imported = parsed && parsed.data && parsed.data.years ? parsed.data : (parsed && parsed.years ? parsed : null);
+          if (!imported || typeof imported.years !== 'object') {
+            showToast('این فایل بکاپ معتبر جیب‌یار نیست.');
+            return;
+          }
+          state = {
+            ...state,
+            ...imported,
+            years: imported.years,
+            wishlist: Array.isArray(imported.wishlist) ? imported.wishlist : []
+          };
+          ensureMonthExists(state.currentYear, state.currentMonth);
+          saveState();
+          renderAll();
+          closeModal('backupModal');
+          showToast('همه‌ی اطلاعاتت با موفقیت بازیابی شد ✨');
+        } catch (err) {
+          showToast('خطا در خواندن فایل بکاپ. لطفاً فایل JSON درست انتخاب کن.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =====================================================================
+       ۹. به‌روزرسانی زنده کارت دسته هنگام تایپ عدد (بدون پرش کیبورد)
+       ===================================================================== */
+    function updateCardLiveReadouts(cardEl, cat) {
+      const st = getCategoryStats(cat);
+      const pct = st.planned > 0 ? Math.round((st.actual / st.planned) * 100) : (st.actual > 0 ? 100 : 0);
+
+      const plannedEl = cardEl.querySelector('[data-role="cat-planned-readout"]');
+      const actualEl = cardEl.querySelector('[data-role="cat-actual-readout"]');
+      const fillEl = cardEl.querySelector('[data-role="progress-fill"]');
+      const pctEl = cardEl.querySelector('[data-role="progress-pct"]');
+
+      if (plannedEl) plannedEl.textContent = `${formatMoney(st.planned)} تومان`;
+      if (actualEl) actualEl.textContent = `${formatMoney(st.actual)} تومان`;
+      if (fillEl) {
+        fillEl.style.width = `${Math.min(pct, 100)}%`;
+        fillEl.classList.remove('warn', 'over');
+        if (pct > 100) fillEl.classList.add('over');
+        else if (pct >= 85 && st.actual > 0) fillEl.classList.add('warn');
+      }
+      if (pctEl) {
+        pctEl.textContent = `${toPersianDigits(pct)}٪`;
+        pctEl.classList.toggle('over', pct > 100);
+      }
+    }
+
+    /* =====================================================================
+       ۱۰. اتصال رویدادها (Event Listeners)
+       ===================================================================== */
+    function bindEvents() {
+      // تغییر تم
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      // تغییر سال شمسی
+      document.getElementById('prevYearBtn').addEventListener('click', () => {
+        state.currentYear -= 1;
+        ensureMonthExists(state.currentYear, state.currentMonth);
+        saveState();
+        renderDateStrip();
+        renderBankSummary(true);
+        renderExpenseList();
+        renderWishlist();
+      });
+
+      document.getElementById('nextYearBtn').addEventListener('click', () => {
+        state.currentYear += 1;
+        ensureMonthExists(state.currentYear, state.currentMonth);
+        saveState();
+        renderDateStrip();
+        renderBankSummary(true);
+        renderExpenseList();
+        renderWishlist();
+      });
+
+      // انتخاب ماه شمسی
+      document.getElementById('monthsBar').addEventListener('click', e => {
+        const btn = e.target.closest('[data-month-idx]');
+        if (!btn) return;
+        state.currentMonth = Number(btn.dataset.monthIdx);
+        ensureMonthExists(state.currentYear, state.currentMonth);
+        saveState();
+        renderDateStrip();
+        renderBankSummary(true);
+        renderExpenseList();
+        renderWishlist();
+      });
+
+      // تغییر حالت کیک بودجه (بر اساس برنامه یا خرج واقعی)
+      document.querySelectorAll('[data-cake-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cakeMode = btn.dataset.cakeMode;
+          saveState();
+          renderBankSummary(false);
+        });
+      });
+
+      // پرش سریع از نوار بالای بودجه به تب بانک من
+      document.getElementById('jumpToBankBtn').addEventListener('click', () => {
+        state.activeTab = 'bank';
+        saveState();
+        renderActiveTab();
+      });
+
+      // کلیک روی ردیف‌های نمای سریع داخل تب بانک من -> پرش به تب بودجه
+      document.getElementById('bankBreakdownList').addEventListener('click', e => {
+        const row = e.target.closest('[data-jump-cat]');
+        if (!row) return;
+        state.activeTab = 'budget';
+        saveState();
+        renderActiveTab();
+        const target = document.querySelector(`.expense-card[data-cat-id="${row.dataset.jumpCat}"]`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // ورودی درآمد تخمینی و واقعی
+      function attachIncomeListener(inputId, fieldName) {
+        const el = document.getElementById(inputId);
+        el.addEventListener('input', () => {
+          const val = parseMoney(el.value);
+          const mData = getCurrentMonthData();
+          mData[fieldName] = val;
+          saveState();
+          renderBankSummary(false);
+          renderDateStrip();
+        });
+        el.addEventListener('blur', () => {
+          const val = parseMoney(el.value);
+          el.value = val > 0 ? formatMoney(val) : '';
+        });
+      }
+      attachIncomeListener('estimatedIncomeInput', 'estimatedIncome');
+      attachIncomeListener('actualIncomeInput', 'actualIncome');
+
+      // حذف کامل درآمد ماه
+      document.getElementById('clearIncomeBtn').addEventListener('click', () => {
+        const mData = getCurrentMonthData();
+        const prevEst = mData.estimatedIncome;
+        const prevAct = mData.actualIncome;
+        mData.estimatedIncome = 0;
+        mData.actualIncome = 0;
+        saveState();
+        renderBankSummary(true);
+        renderDateStrip();
+        showToast('درآمد این ماه حذف شد', () => {
+          mData.estimatedIncome = prevEst;
+          mData.actualIncome = prevAct;
+          saveState();
+          renderBankSummary(true);
+          renderDateStrip();
+        });
+      });
+
+      // افزودن دسته و کپی از ماه قبل
+      document.getElementById('addCategoryBtn').addEventListener('click', () => openCategoryModal(null));
+      document.getElementById('copyPrevMonthBtn').addEventListener('click', copyFromPreviousMonth);
+
+      // رویدادهای کارت‌های هزینه و زیرموردها
+      const expenseListEl = document.getElementById('expenseList');
+
+      expenseListEl.addEventListener('click', e => {
+        const card = e.target.closest('.expense-card');
+        if (!card) return;
+        const catId = card.dataset.catId;
+        const mData = getCurrentMonthData();
+        const idx = mData.categories.findIndex(c => c.id === catId);
+        if (idx === -1) return;
+        const cat = mData.categories[idx];
+
+        const actionBtn = e.target.closest('[data-action]');
+        if (!actionBtn) return;
+        const action = actionBtn.dataset.action;
+
+        if (action === 'toggle-done') {
+          if (cat.items && cat.items.length > 0) {
+            const st = getCategoryStats(cat);
+            const nextState = !st.done;
+            cat.items.forEach(it => { it.done = nextState; });
+            cat.done = nextState;
+          } else {
+            cat.done = !cat.done;
+          }
+          saveState();
+          renderBankSummary(false);
+          renderExpenseList();
+          renderDateStrip();
+        } else if (action === 'edit-cat') {
+          openCategoryModal(catId);
+        } else if (action === 'delete-cat') {
+          const removed = mData.categories[idx];
+          mData.categories.splice(idx, 1);
+          saveState();
+          renderBankSummary(false);
+          renderExpenseList();
+          renderDateStrip();
+          showToast(`دسته «${removed.name}» حذف شد و مبلغش به بانک من برگشت`, () => {
+            mData.categories.splice(idx, 0, removed);
+            saveState();
+            renderBankSummary(false);
+            renderExpenseList();
+            renderDateStrip();
+          });
+        } else if (action === 'toggle-expand') {
+          cat.expanded = !cat.expanded;
+          saveState();
+          renderExpenseList();
+        } else if (action === 'open-add-sub') {
+          cat.expanded = true;
+          saveState();
+          renderExpenseList();
+          const newCard = document.querySelector(`.expense-card[data-cat-id="${cat.id}"]`);
+          const nameInp = newCard && newCard.querySelector('[data-role="new-sub-name"]');
+          if (nameInp) nameInp.focus();
+        } else if (action === 'add-sub-submit') {
+          const nameInp = card.querySelector('[data-role="new-sub-name"]');
+          const plannedInp = card.querySelector('[data-role="new-sub-planned"]');
+          const subName = nameInp ? nameInp.value.trim() : '';
+          if (!subName) {
+            showToast('عنوان زیرمورد را بنویس.');
+            return;
+          }
+          const subPlanned = parseMoney(plannedInp ? plannedInp.value : '');
+          if (!Array.isArray(cat.items)) cat.items = [];
+          cat.items.push({
+            id: makeId(),
+            name: subName,
+            planned: subPlanned,
+            actual: 0,
+            done: false
+          });
+          cat.expanded = true;
+          saveState();
+          renderBankSummary(false);
+          renderExpenseList();
+          renderDateStrip();
+          showToast(`«${subName}» به ${cat.name} اضافه شد ✓`);
+        } else if (action === 'toggle-sub-done') {
+          const subRow = e.target.closest('.subitem-row');
+          if (!subRow) return;
+          const sub = (cat.items || []).find(it => it.id === subRow.dataset.subId);
+          if (!sub) return;
+          sub.done = !sub.done;
+          const st = getCategoryStats(cat);
+          saveState();
+          renderBankSummary(false);
+          renderExpenseList();
+          renderDateStrip();
+          if (st.done) {
+            showToast(`آفرین! تمام زیرموردهای «${cat.name}» انجام شد ✓`);
+          }
+        } else if (action === 'delete-sub') {
+          const subRow = e.target.closest('.subitem-row');
+          if (!subRow) return;
+          const sIdx = (cat.items || []).findIndex(it => it.id === subRow.dataset.subId);
+          if (sIdx === -1) return;
+          const removedSub = cat.items[sIdx];
+          cat.items.splice(sIdx, 1);
+          saveState();
+          renderBankSummary(false);
+          renderExpenseList();
+          renderDateStrip();
+          showToast(`«${removedSub.name}» حذف شد`, () => {
+            cat.items.splice(sIdx, 0, removedSub);
+            saveState();
+            renderBankSummary(false);
+            renderExpenseList();
+            renderDateStrip();
+          });
+        }
+      });
+
+      // ورودی‌های عددی روی کارت دسته و زیرموردها
+      expenseListEl.addEventListener('input', e => {
+        const card = e.target.closest('.expense-card');
+        if (!card) return;
+        const mData = getCurrentMonthData();
+        const cat = mData.categories.find(c => c.id === card.dataset.catId);
+        if (!cat) return;
+
+        // ورودی مستقیم دسته (وقتی زیرمورد ندارد)
+        const directInp = e.target.closest('input[data-field]');
+        if (directInp) {
+          cat[directInp.dataset.field] = parseMoney(directInp.value);
+          saveState();
+          renderBankSummary(false);
+          renderDateStrip();
+          updateCardLiveReadouts(card, cat);
+          return;
+        }
+
+        // ورودی زیرمورد داخل دسته
+        const subInp = e.target.closest('input[data-sub-field]');
+        if (subInp) {
+          const subRow = subInp.closest('.subitem-row');
+          if (!subRow) return;
+          const sub = (cat.items || []).find(it => it.id === subRow.dataset.subId);
+          if (!sub) return;
+          sub[subInp.dataset.subField] = parseMoney(subInp.value);
+          saveState();
+          renderBankSummary(false);
+          renderDateStrip();
+          updateCardLiveReadouts(card, cat);
+        }
+      });
+
+      // فرمت خودکار عدد هنگام خروج از فیلدهای عددی داخل لیست هزینه‌ها
+      expenseListEl.addEventListener('blur', e => {
+        const inp = e.target.closest('input.money-input');
+        if (!inp) return;
+        const val = parseMoney(inp.value);
+        inp.value = val > 0 ? formatMoney(val) : '';
+      }, true);
+
+      // زدن Enter در فیلد زیرمورد جدید
+      expenseListEl.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        if (e.target.matches('[data-role="new-sub-name"], [data-role="new-sub-planned"]')) {
+          const card = e.target.closest('.expense-card');
+          const submitBtn = card && card.querySelector('[data-action="add-sub-submit"]');
+          if (submitBtn) submitBtn.click();
+        }
+      });
+
+      // انتخاب سریع از دسته‌های پیشنهادی در مودال دسته جدید
+      document.getElementById('presetChipsWrap').addEventListener('click', e => {
+        const chip = e.target.closest('[data-preset-idx]');
+        if (!chip) return;
+        const preset = PRESET_CATEGORIES[Number(chip.dataset.presetIdx)];
+        if (!preset) return;
+        document.getElementById('catNameInput').value = preset.name;
+        selectedEmoji = preset.emoji;
+        renderPresetChips(preset.name);
+        renderEmojiPicker();
+      });
+
+      // انتخاب ایموجی در مودال دسته
+      document.getElementById('emojiPicker').addEventListener('click', e => {
+        const opt = e.target.closest('[data-emoji]');
+        if (!opt) return;
+        selectedEmoji = opt.dataset.emoji;
+        renderEmojiPicker();
+      });
+
+      // فرمت عدد در مودال‌ها
+      ['catPlannedInput', 'wishlistPriceInput', 'wishEditPrice'].forEach(id => {
+        const inp = document.getElementById(id);
+        inp.addEventListener('blur', () => {
+          const val = parseMoney(inp.value);
+          inp.value = val > 0 ? formatMoney(val) : '';
+        });
+      });
+
+      // ذخیره دسته جدید یا ویرایش‌شده
+      document.getElementById('saveCategoryBtn').addEventListener('click', () => {
+        const name = document.getElementById('catNameInput').value.trim();
+        if (!name) {
+          showToast('لطفاً یک نام برای دسته بنویس یا از لیست بالا انتخاب کن.');
+          return;
+        }
+        const planned = parseMoney(document.getElementById('catPlannedInput').value);
+        const mData = getCurrentMonthData();
+
+        if (editingCategoryId) {
+          const cat = mData.categories.find(c => c.id === editingCategoryId);
+          if (cat) {
+            cat.name = name;
+            cat.emoji = selectedEmoji;
+            if (!cat.items || !cat.items.length) {
+              cat.planned = planned;
+            }
+          }
+          showToast('تغییرات دسته ذخیره شد ✓');
+        } else {
+          mData.categories.push({
+            id: makeId(),
+            name,
+            emoji: selectedEmoji,
+            planned,
+            actual: 0,
+            done: false,
+            expanded: false,
+            items: []
+          });
+          showToast(`دسته «${name}» اضافه شد ✓`);
+        }
+
+        saveState();
+        closeModal('categoryModal');
+        renderBankSummary(false);
+        renderExpenseList();
+        renderDateStrip();
+      });
+
+      // افزودن آیتم به سبد دلخواه
+      function addWishlistItem() {
+        const nameInp = document.getElementById('wishlistNameInput');
+        const priceInp = document.getElementById('wishlistPriceInput');
+        const name = nameInp.value.trim();
+        if (!name) {
+          showToast('اسم چیزی که می‌خوای بخری رو بنویس.');
+          return;
+        }
+        const estimatedPrice = parseMoney(priceInp.value);
+        state.wishlist.unshift({
+          id: makeId(),
+          name,
+          emoji: '🎁',
+          estimatedPrice
+        });
+        nameInp.value = '';
+        priceInp.value = '';
+        saveState();
+        renderWishlist();
+        showToast(`«${name}» به سبد دلخواه اضافه شد 🧺`);
+      }
+
+      document.getElementById('addWishlistBtn').addEventListener('click', addWishlistItem);
+      document.getElementById('wishlistNameInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') addWishlistItem();
+      });
+
+      // رویدادهای سبد دلخواه
+      document.getElementById('wishlistContainer').addEventListener('click', e => {
+        const card = e.target.closest('.wishlist-card');
+        if (!card) return;
+        const wishId = card.dataset.wishId;
+        const idx = state.wishlist.findIndex(w => w.id === wishId);
+        if (idx === -1) return;
+
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+
+        if (action === 'move-to-month') {
+          const item = state.wishlist[idx];
+          const mData = getCurrentMonthData();
+          const newCat = {
+            id: makeId(),
+            name: item.name,
+            emoji: item.emoji || '🎁',
+            planned: Number(item.estimatedPrice) || 0,
+            actual: 0,
+            done: false,
+            expanded: false,
+            items: []
+          };
+          mData.categories.push(newCat);
+          state.wishlist.splice(idx, 1);
+          saveState();
+          renderBankSummary(false);
+          renderExpenseList();
+          renderWishlist();
+          renderDateStrip();
+          showToast(`«${item.name}» به ${PERSIAN_MONTHS[state.currentMonth]} اضافه شد ✓`, () => {
+            const cIdx = mData.categories.findIndex(c => c.id === newCat.id);
+            if (cIdx !== -1) mData.categories.splice(cIdx, 1);
+            state.wishlist.splice(idx, 0, item);
+            saveState();
+            renderBankSummary(false);
+            renderExpenseList();
+            renderWishlist();
+            renderDateStrip();
+          });
+        } else if (action === 'edit-wish') {
+          openWishlistEditModal(wishId);
+        } else if (action === 'delete-wish') {
+          const removed = state.wishlist[idx];
+          state.wishlist.splice(idx, 1);
+          saveState();
+          renderWishlist();
+          showToast(`«${removed.name}» از سبد حذف شد`, () => {
+            state.wishlist.splice(idx, 0, removed);
+            saveState();
+            renderWishlist();
+          });
+        }
+      });
+
+      // ذخیره ویرایش آیتم سبد دلخواه
+      document.getElementById('saveWishEditBtn').addEventListener('click', () => {
+        const item = state.wishlist.find(w => w.id === editingWishlistId);
+        if (!item) return;
+        const name = document.getElementById('wishEditName').value.trim();
+        if (!name) {
+          showToast('عنوان نمی‌تونه خالی باشه.');
+          return;
+        }
+        item.name = name;
+        item.estimatedPrice = parseMoney(document.getElementById('wishEditPrice').value);
+        saveState();
+        closeModal('wishlistEditModal');
+        renderWishlist();
+        showToast('آیتم سبد ویرایش شد ✓');
+      });
+
+      // کلیک روی ماه‌ها در بایگانی
+      document.getElementById('archiveContainer').addEventListener('click', e => {
+        const card = e.target.closest('[data-open-year]');
+        if (!card) return;
+        state.currentYear = Number(card.dataset.openYear);
+        state.currentMonth = Number(card.dataset.openMonth);
+        state.activeTab = 'budget';
+        ensureMonthExists(state.currentYear, state.currentMonth);
+        saveState();
+        renderAll();
+      });
+
+      // تعویض تب‌های پایین صفحه
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderActiveTab();
+        });
+      });
+
+      // بکاپ و بازیابی
+      document.getElementById('openBackupBtn').addEventListener('click', () => {
+        updateLastBackupNote();
+        openModal('backupModal');
+      });
+      document.getElementById('exportBackupBtn').addEventListener('click', exportBackup);
+      document.getElementById('importBackupBtn').addEventListener('click', () => {
+        document.getElementById('backupFileInput').click();
+      });
+      document.getElementById('backupFileInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        handleBackupFileImport(file);
+        e.target.value = '';
+      });
+
+      // بستن مودال‌ها
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', e => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      // تأیید مودال confirm
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        const fn = pendingConfirmAction;
+        pendingConfirmAction = null;
+        closeModal('confirmModal');
+        if (typeof fn === 'function') fn();
+      });
+
+      // بازگردانی در Toast
+      document.getElementById('toastUndoBtn').addEventListener('click', () => {
+        if (typeof undoCallback === 'function') {
+          const fn = undoCallback;
+          undoCallback = null;
+          document.getElementById('toastWrap').classList.remove('show');
+          fn();
+        }
+      });
+    }
+
+    /* =====================================================================
+       ۱۱. شروع برنامه
+       ===================================================================== */
+    setupInlineManifest();
+    loadState();
+    bindEvents();
+    renderAll();
+  </script>
+</body>
+</html>
