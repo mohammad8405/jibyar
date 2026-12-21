@@ -987,6 +987,7 @@
       border-radius: var(--radius-lg);
       padding: 15px;
       box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
     }
 
     .bank-breakdown-list {
@@ -1427,9 +1428,29 @@
       transition: background var(--transition), border-color var(--transition);
     }
 
+    .subitem-row.sub-priority {
+      border: 1.5px solid rgba(244, 63, 94, 0.52);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.14), 0 5px 16px rgba(244, 63, 94, 0.16);
+    }
+
     .subitem-row.sub-done {
       background: var(--done-bg);
       border-color: var(--done-border);
+      box-shadow: none;
+    }
+
+    .priority-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--red-text);
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .subitem-head {
@@ -1471,16 +1492,45 @@
       border: 1.5px dashed var(--sky);
       border-radius: 13px;
       padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 104px;
+      gap: 7px;
+      align-items: stretch;
+    }
+
+    .subitem-quick-col {
       display: flex;
       flex-direction: column;
       gap: 7px;
+      min-width: 0;
     }
 
-    .subitem-quick-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 7px;
+    .priority-toggle-btn {
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+
+    .priority-toggle-btn.active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red-text);
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.24);
+    }
+
+    .mini-icon-btn.prio-active {
+      background: var(--red-soft);
+      color: var(--red-text);
     }
 
     .text-input, .select-input {
@@ -2098,21 +2148,6 @@
         </div>
       </section>
 
-      <!-- باکس گاوصندوق پس‌انداز (تجمیعی در همه‌ی ماه‌ها و سال‌ها) -->
-      <section class="safe-card" aria-label="گاوصندوق پس‌انداز">
-        <div class="safe-header">
-          <div class="safe-title-wrap">
-            <div class="safe-vault-icon" aria-hidden="true">🔐</div>
-            <div>
-              <h2>گاوصندوق پس‌انداز</h2>
-              <span>تجمیع واقعی تمام ماه‌ها</span>
-            </div>
-          </div>
-          <button type="button" class="safe-withdraw-btn" id="openWithdrawBtn">📤 برداشت به این ماه</button>
-        </div>
-        <div class="safe-assets-grid" id="safeAssetsGrid"></div>
-      </section>
-
       <!-- کارت کیک بودجه و نمایشگر پول‌طور -->
       <section class="cake-card" aria-label="کیک بودجه‌ی این ماه">
         <div class="cake-header">
@@ -2161,6 +2196,21 @@
       <section class="bank-breakdown-card" aria-label="نمای سریع دسته‌های این ماه">
         <h2 class="section-title"><span>📊</span> نمای سریع دسته‌های این ماه</h2>
         <div class="bank-breakdown-list" id="bankBreakdownList"></div>
+      </section>
+
+      <!-- باکس گاوصندوق پس‌انداز (تجمیعی در همه‌ی ماه‌ها و سال‌ها — پایین‌ترین بخش بانک من) -->
+      <section class="safe-card" aria-label="گاوصندوق پس‌انداز" style="margin-bottom: 0;">
+        <div class="safe-header">
+          <div class="safe-title-wrap">
+            <div class="safe-vault-icon" aria-hidden="true">🔐</div>
+            <div>
+              <h2>گاوصندوق پس‌انداز</h2>
+              <span>تجمیع واقعی تمام ماه‌ها</span>
+            </div>
+          </div>
+          <button type="button" class="safe-withdraw-btn" id="openWithdrawBtn">📤 برداشت به این ماه</button>
+        </div>
+        <div class="safe-assets-grid" id="safeAssetsGrid"></div>
       </section>
     </section>
 
@@ -2565,7 +2615,7 @@
        ۲. وضعیت برنامه (State) و ذخیره‌سازی امن در localStorage
        ===================================================================== */
     let state = {
-      version: 3,
+      version: 4,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -2618,13 +2668,22 @@
                 name: it.name || 'مورد جدید',
                 planned: Number(it.planned) || 0,
                 actual: Number(it.actual) || 0,
-                done: !!it.done
+                done: !!it.done,
+                priority: !!it.priority
               }))
             : [],
           savingsPlanned: normalizeSavingsBag(c.savingsPlanned, isSav ? c.planned : 0),
           savingsActual: normalizeSavingsBag(c.savingsActual, isSav ? c.actual : 0)
         };
       });
+    }
+
+    // تضمین قرار گرفتن همیشگی کارت پس‌انداز در انتهای لیست دسته‌ها
+    function keepSavingsLast(cats) {
+      if (!Array.isArray(cats)) return [];
+      const normal = cats.filter(c => !c.isSavings);
+      const savings = cats.filter(c => c.isSavings);
+      return [...normal, ...savings];
     }
 
     function loadState() {
@@ -2672,7 +2731,7 @@
       if (!state.years[yKey][mKey]) {
         state.years[yKey][mKey] = createDefaultMonthData();
       } else {
-        state.years[yKey][mKey].categories = normalizeCategories(state.years[yKey][mKey].categories);
+        state.years[yKey][mKey].categories = keepSavingsLast(normalizeCategories(state.years[yKey][mKey].categories));
       }
       return state.years[yKey][mKey];
     }
@@ -3177,13 +3236,17 @@
         let subDrawerHtml = '';
         if (cat.expanded) {
           const itemsHtml = (cat.items || []).map(it => `
-            <div class="subitem-row ${it.done ? 'sub-done' : ''}" data-sub-id="${it.id}">
+            <div class="subitem-row ${it.priority && !it.done ? 'sub-priority' : ''} ${it.done ? 'sub-done' : ''}" data-sub-id="${it.id}">
               <div class="subitem-head">
                 <div class="subitem-title-group">
                   <button type="button" class="done-check small ${it.done ? 'checked' : ''}" data-action="toggle-sub-done" aria-label="تیک انجام شد برای ${escapeHtml(it.name)}">✓</button>
                   <span class="subitem-name">${escapeHtml(it.name)}</span>
+                  ${it.priority && !it.done ? '<span class="priority-tag">🔥 اولویت‌دار</span>' : ''}
                 </div>
-                <button type="button" class="mini-icon-btn danger" data-action="delete-sub" title="حذف زیرمورد">✕</button>
+                <div class="card-mini-actions">
+                  <button type="button" class="mini-icon-btn ${it.priority ? 'prio-active' : ''}" data-action="toggle-sub-priority" title="تغییر وضعیت اولویت‌دار">🔥</button>
+                  <button type="button" class="mini-icon-btn danger" data-action="delete-sub" title="حذف زیرمورد">✕</button>
+                </div>
               </div>
               <div class="subitem-inputs">
                 <div class="field-group">
@@ -3208,13 +3271,16 @@
             <div class="subitems-drawer">
               ${itemsHtml}
               <div class="subitem-quick-add">
-                <input type="text" class="text-input compact" data-role="new-sub-name" placeholder="عنوان زیرمورد جدید (مثلاً قسط اول، بیمه...)" autocomplete="off" />
-                <div class="subitem-quick-row">
+                <div class="subitem-quick-col">
+                  <input type="text" class="text-input compact" data-role="new-sub-name" placeholder="عنوان زیرمورد (مثلاً قسط اول)" autocomplete="off" />
                   <div class="money-input-wrap">
                     <input type="text" inputmode="numeric" class="money-input compact" data-role="new-sub-planned" placeholder="مبلغ برنامه (اختیاری)" autocomplete="off" />
                     <span class="input-unit">تومان</span>
                   </div>
-                  <button type="button" class="btn-primary" style="height: 36px; padding: 0 12px; font-size: 12px;" data-action="add-sub-submit">+ افزودن</button>
+                </div>
+                <div class="subitem-quick-col">
+                  <button type="button" class="priority-toggle-btn" data-action="toggle-new-sub-priority" data-priority="false">🔥 اولویت‌دار</button>
+                  <button type="button" class="btn-primary" style="height: 36px; padding: 0 10px; font-size: 12px; width: 100%;" data-action="add-sub-submit">+ افزودن</button>
                 </div>
               </div>
             </div>
@@ -3608,12 +3674,14 @@
                 name: it.name,
                 planned: Number(it.planned) || 0,
                 actual: 0,
-                done: false
+                done: false,
+                priority: !!it.priority
               }))
             : [],
           savingsPlanned: normalizeSavingsBag(c.savingsPlanned),
           savingsActual: createEmptySavingsBag()
         }));
+        cur.categories = keepSavingsLast(cur.categories);
         saveState();
         renderDateStrip();
         renderBankSummary(true);
@@ -3655,7 +3723,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 3,
+        version: 4,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -3962,29 +4030,44 @@
           const newCard = document.querySelector(`.expense-card[data-cat-id="${cat.id}"]`);
           const nameInp = newCard && newCard.querySelector('[data-role="new-sub-name"]');
           if (nameInp) nameInp.focus();
+        } else if (action === 'toggle-new-sub-priority') {
+          const isNext = actionBtn.dataset.priority !== 'true';
+          actionBtn.dataset.priority = isNext ? 'true' : 'false';
+          actionBtn.classList.toggle('active', isNext);
+        } else if (action === 'toggle-sub-priority') {
+          const subRow = e.target.closest('.subitem-row');
+          if (!subRow) return;
+          const sub = (cat.items || []).find(it => it.id === subRow.dataset.subId);
+          if (!sub) return;
+          sub.priority = !sub.priority;
+          saveState();
+          renderExpenseList();
         } else if (action === 'add-sub-submit') {
           const nameInp = card.querySelector('[data-role="new-sub-name"]');
           const plannedInp = card.querySelector('[data-role="new-sub-planned"]');
+          const prioBtn = card.querySelector('[data-action="toggle-new-sub-priority"]');
           const subName = nameInp ? nameInp.value.trim() : '';
           if (!subName) {
             showToast('عنوان زیرمورد را بنویس.');
             return;
           }
           const subPlanned = parseMoney(plannedInp ? plannedInp.value : '');
+          const isPriority = prioBtn && prioBtn.dataset.priority === 'true';
           if (!Array.isArray(cat.items)) cat.items = [];
           cat.items.push({
             id: makeId(),
             name: subName,
             planned: subPlanned,
             actual: 0,
-            done: false
+            done: false,
+            priority: !!isPriority
           });
           cat.expanded = true;
           saveState();
           renderBankSummary(false);
           renderExpenseList();
           renderDateStrip();
-          showToast(`«${subName}» به ${cat.name} اضافه شد ✓`);
+          showToast(`«${subName}»${isPriority ? ' (اولویت‌دار)' : ''} به ${cat.name} اضافه شد ✓`);
         } else if (action === 'toggle-sub-done') {
           const subRow = e.target.closest('.subitem-row');
           if (!subRow) return;
@@ -4159,6 +4242,7 @@
           const newCat = createCategoryObj({ name, emoji: selectedEmoji, isSavings: isSav });
           if (!isSav) newCat.planned = planned;
           mData.categories.push(newCat);
+          mData.categories = keepSavingsLast(mData.categories);
           showToast(`دسته «${name}» اضافه شد ✓`);
         }
 
@@ -4208,6 +4292,7 @@
           const newCat = createCategoryObj({ name: item.name, emoji: item.emoji || '🎁', isSavings: false });
           newCat.planned = Number(item.estimatedPrice) || 0;
           mData.categories.push(newCat);
+          mData.categories = keepSavingsLast(mData.categories);
           state.wishlist.splice(idx, 1);
           saveState();
           renderBankSummary(false);
