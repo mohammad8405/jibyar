@@ -2762,7 +2762,7 @@
        ۲. وضعیت برنامه (State) و ذخیره‌سازی امن در localStorage
        ===================================================================== */
     let state = {
-      version: 6,
+      version: 7,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -3055,7 +3055,8 @@
 
       for (const c of cats) {
         const st = getCategoryStats(c);
-        totalPlanned += st.planned;
+        // قانون مهم: آیتم‌های منتقل‌شده از سبد دلخواه فقط وقتی مبلغ واقعی براشون ثبت شه از بانک من کم می‌شن
+        totalPlanned += c.fromWishlist ? st.actual : st.planned;
         totalActual += st.actual;
         if (st.done) doneCount += 1;
       }
@@ -3477,14 +3478,14 @@
             ${!st.hasItems ? `
               <div class="expense-inputs">
                 <div class="field-group">
-                  <label class="field-label">برنامه‌ریزی‌شده</label>
+                  <label class="field-label">${cat.fromWishlist ? 'قیمت حدودی' : 'برنامه‌ریزی‌شده'}</label>
                   <div class="money-input-wrap">
                     <input type="text" inputmode="numeric" class="money-input" data-field="planned" value="${st.planned > 0 ? formatMoney(st.planned) : ''}" placeholder="۰" autocomplete="off" />
                     <span class="input-unit">تومان</span>
                   </div>
                 </div>
                 <div class="field-group">
-                  <label class="field-label">مبلغ واقعی</label>
+                  <label class="field-label">${cat.fromWishlist ? 'مبلغ واقعی (کسر از بانک)' : 'مبلغ واقعی'}</label>
                   <div class="money-input-wrap">
                     <input type="text" inputmode="numeric" class="money-input" data-field="actual" value="${st.actual > 0 ? formatMoney(st.actual) : ''}" placeholder="۰" autocomplete="off" />
                     <span class="input-unit">تومان</span>
@@ -3918,7 +3919,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 6,
+        version: 7,
         exportedAt: new Date().toISOString(),
         data: state
       };
