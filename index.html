@@ -522,10 +522,282 @@
       pointer-events: none;
     }
 
-    .income-grid {
+    /* باکس مانده بعد از اولویت‌دارها در بانک من */
+    .priority-bank-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      position: relative;
+    }
+
+    .priority-bank-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .priority-bank-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--red-text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .priority-bank-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .priority-bank-val {
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .priority-bank-val.positive { color: var(--green-text); }
+    .priority-bank-val.negative { color: var(--red-text); }
+    .priority-bank-val.neutral { color: var(--sky-strong); }
+
+    .priority-bank-val .unit {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    /* کارت دسته اولویت‌دار (وقتی زیرمورد ندارد) */
+    .expense-card.cat-priority:not(.is-done) {
+      border-color: var(--red-border);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12), var(--shadow-sm);
+    }
+
+    /* سبد درآمد این ماه */
+    .income-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .income-total-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--sky-strong);
+      background: var(--sky-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .income-add-form {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      margin-bottom: 10px;
+    }
+
+    .income-add-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .income-add-row-note {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .income-add-btn {
+      height: 36px;
+      padding: 0 13px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .income-list {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
+    }
+
+    .income-empty-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 8px 4px;
+      margin: 0;
+    }
+
+    .income-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s, opacity 0.2s, background 0.2s;
+    }
+
+    .income-item.status-received {
+      border-color: var(--green-border, rgba(34, 197, 94, 0.35));
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.05), var(--surface));
+    }
+
+    .income-item.status-cancelled {
+      opacity: 0.66;
+      border-style: dashed;
+      border-color: var(--red-border);
+    }
+
+    .income-item.status-custom {
+      border-color: var(--sky);
+    }
+
+    .income-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .income-item-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .income-item-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .income-item-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .income-item.status-cancelled .income-item-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .income-item-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .income-status-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .income-status-badge.pending {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .income-status-badge.received {
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--green-text);
+    }
+
+    .income-status-badge.cancelled {
+      background: var(--red-soft);
+      color: var(--red-text);
+    }
+
+    .income-status-badge.custom {
+      background: var(--sky-soft);
+      color: var(--sky-strong);
+    }
+
+    .income-item-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .income-item-effective {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--sky-strong);
+      white-space: nowrap;
+    }
+
+    .income-item.status-received .income-item-effective {
+      color: var(--green-text);
+    }
+
+    .income-item.status-cancelled .income-item-effective {
+      color: var(--red-text);
+    }
+
+    .income-item-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .income-item-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .income-status-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+
+    .income-status-btn.received.active {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: var(--green-text);
+    }
+
+    .income-status-btn.cancelled.active {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red-text);
     }
 
     /* تگ‌های برداشت‌شده از پس‌انداز به درآمد این ماه */
@@ -2234,28 +2506,45 @@
           <div class="done-pill-badge" id="doneCountBadge">۰ از ۰ انجام شد</div>
         </div>
 
-        <!-- بخش درآمد ماه -->
+        <!-- مانده بعد از کسر فقط هزینه‌های اولویت‌دار -->
+        <div class="priority-bank-strip" id="priorityBankStrip">
+          <div class="priority-bank-info">
+            <div class="priority-bank-title"><span>🔥</span><span>مانده بعد از اولویت‌دارها</span></div>
+            <div class="priority-bank-sub" id="priorityBankSub">هنوز هزینه اولویت‌داری انتخاب نشده</div>
+          </div>
+          <div class="priority-bank-val neutral" id="freeAfterPriorityValue">
+            <span>۰</span><span class="unit">تومان</span>
+          </div>
+        </div>
+
+        <!-- بخش سبد درآمد این ماه -->
         <div class="income-box">
           <div class="income-header">
-            <span>💰 درآمد این ماه</span>
-            <button type="button" class="income-clear-btn" id="clearIncomeBtn">حذف درآمد ماه</button>
+            <div class="income-header-right">
+              <span>💰 سبد درآمد این ماه</span>
+              <span class="income-total-pill" id="incomeTotalPill">۰ تومان</span>
+            </div>
+            <button type="button" class="income-clear-btn" id="clearIncomeBtn">حذف همه</button>
           </div>
-          <div class="income-grid">
-            <div class="field-group">
-              <label class="field-label" for="estimatedIncomeInput">درآمد تخمینی</label>
+
+          <!-- فرم افزودن منبع درآمد جدید -->
+          <div class="income-add-form">
+            <div class="income-add-row">
+              <input type="text" class="text-input compact" id="newIncomeTitleInput" placeholder="عنوان (مثلاً حقوق، وام، طلب...)" autocomplete="off" />
               <div class="money-input-wrap">
-                <input type="text" inputmode="numeric" class="money-input" id="estimatedIncomeInput" placeholder="مثلاً ۲۵٬۰۰۰٬۰۰۰" autocomplete="off" />
+                <input type="text" inputmode="numeric" class="money-input compact" id="newIncomePlannedInput" placeholder="مبلغ برنامه" autocomplete="off" />
                 <span class="input-unit">تومان</span>
               </div>
             </div>
-            <div class="field-group">
-              <label class="field-label" for="actualIncomeInput">درآمد واقعی (اختیاری)</label>
-              <div class="money-input-wrap">
-                <input type="text" inputmode="numeric" class="money-input" id="actualIncomeInput" placeholder="اختیاری" autocomplete="off" />
-                <span class="input-unit">تومان</span>
-              </div>
+            <div class="income-add-row-note">
+              <input type="text" class="text-input compact" id="newIncomeNoteInput" placeholder="توضیحات اختیاری (مثلاً قرض از علی)" autocomplete="off" />
+              <button type="button" class="btn-primary income-add-btn" id="addIncomeBtn">+ افزودن</button>
             </div>
           </div>
+
+          <!-- لیست منابع درآمد ماه -->
+          <div class="income-list" id="incomeList"></div>
+
           <!-- نمایش برداشت‌های انجام‌شده از پس‌انداز به درآمد این ماه -->
           <div class="income-withdrawals-wrap hidden" id="monthWithdrawalsWrap"></div>
         </div>
@@ -2752,6 +3041,7 @@
 
     function createDefaultMonthData() {
       return {
+        incomes: [],
         estimatedIncome: 0,
         actualIncome: 0,
         categories: DEFAULT_CATEGORIES.map(createCategoryObj)
@@ -2762,7 +3052,7 @@
        ۲. وضعیت برنامه (State) و ذخیره‌سازی امن در localStorage
        ===================================================================== */
     let state = {
-      version: 7,
+      version: 8,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -2818,6 +3108,7 @@
           planned: Number(c.planned) || 0,
           actual: Number(c.actual) || 0,
           done: !!c.done,
+          priority: !!c.priority,
           expanded: !!c.expanded,
           items: Array.isArray(c.items)
             ? c.items.map(it => ({
@@ -2843,6 +3134,60 @@
       return [...normal, ...savings];
     }
 
+    // همسان‌سازی سبد درآمد ماه و مهاجرت خودکار از نسخه‌های ۱ تا ۷ بدون از دست رفتن داده
+    function normalizeIncomes(mData) {
+      if (!mData || typeof mData !== 'object') return [];
+      if (Array.isArray(mData.incomes)) {
+        return mData.incomes.map(inc => {
+          const planned = Number(inc.planned) || 0;
+          const actual = Number(inc.actual) || 0;
+          let status = inc.status;
+          if (!['pending', 'received', 'cancelled', 'custom'].includes(status)) {
+            status = 'pending';
+          }
+          return {
+            id: inc.id || makeId(),
+            title: String(inc.title || 'درآمد').trim() || 'درآمد',
+            note: String(inc.note || '').trim(),
+            planned,
+            actual,
+            status
+          };
+        });
+      }
+      const legacyEst = Number(mData.estimatedIncome) || 0;
+      const legacyAct = Number(mData.actualIncome) || 0;
+      if (legacyEst > 0 || legacyAct > 0) {
+        const planned = legacyEst > 0 ? legacyEst : legacyAct;
+        let status = 'pending';
+        let actual = 0;
+        if (legacyAct > 0 && legacyAct === planned) {
+          status = 'received';
+          actual = legacyAct;
+        } else if (legacyAct > 0) {
+          status = 'custom';
+          actual = legacyAct;
+        }
+        return [{
+          id: makeId(),
+          title: 'درآمد ماه',
+          note: '',
+          planned,
+          actual,
+          status
+        }];
+      }
+      return [];
+    }
+
+    function getIncomeItemEffective(inc) {
+      if (!inc) return 0;
+      if (inc.status === 'cancelled') return 0;
+      if (inc.status === 'received') return Number(inc.planned) || 0;
+      if (inc.status === 'custom') return Number(inc.actual) || 0;
+      return Number(inc.planned) || 0;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2866,7 +3211,10 @@
         const yr = state.years[yKey];
         if (yr && typeof yr === 'object') {
           Object.keys(yr).forEach(mKey => {
-            if (yr[mKey]) yr[mKey].categories = normalizeCategories(yr[mKey].categories);
+            if (yr[mKey]) {
+              yr[mKey].categories = normalizeCategories(yr[mKey].categories);
+              yr[mKey].incomes = normalizeIncomes(yr[mKey]);
+            }
           });
         }
       });
@@ -2889,6 +3237,7 @@
         state.years[yKey][mKey] = createDefaultMonthData();
       } else {
         state.years[yKey][mKey].categories = keepSavingsLast(normalizeCategories(state.years[yKey][mKey].categories));
+        state.years[yKey][mKey].incomes = normalizeIncomes(state.years[yKey][mKey]);
       }
       return state.years[yKey][mKey];
     }
@@ -2990,6 +3339,7 @@
 
     function monthHasMeaningfulData(mData, year, monthIdx) {
       if (!mData) return false;
+      if (Array.isArray(mData.incomes) && mData.incomes.length > 0) return true;
       if ((mData.estimatedIncome || 0) > 0 || (mData.actualIncome || 0) > 0) return true;
       if (year !== undefined && monthIdx !== undefined && getWithdrawalsForMonth(year, monthIdx).length > 0) return true;
       return (mData.categories || []).some(c => {
@@ -3035,8 +3385,11 @@
        ۴. محاسبات مالی ماه
        ===================================================================== */
     function computeMonthMetrics(mData, year = state.currentYear, monthIdx = state.currentMonth) {
-      const estimatedIncome = Number(mData.estimatedIncome) || 0;
-      const actualIncome = Number(mData.actualIncome) || 0;
+      const incomes = normalizeIncomes(mData);
+      const baseIncome = incomes.reduce((sum, inc) => sum + getIncomeItemEffective(inc), 0);
+      const plannedIncomeTotal = incomes.reduce((sum, inc) => sum + (Number(inc.planned) || 0), 0);
+      const receivedIncomeCount = incomes.filter(inc => inc.status === 'received' || inc.status === 'custom').length;
+      const cancelledIncomeCount = incomes.filter(inc => inc.status === 'cancelled').length;
 
       // برداشت‌های تومانی از پس‌انداز به درآمد این ماه هم به درآمد مؤثر اضافه می‌شوند
       const withdrawals = getWithdrawalsForMonth(year, monthIdx);
@@ -3044,13 +3397,13 @@
         .filter(w => w.assetKey === 'toman')
         .reduce((sum, w) => sum + (Number(w.amount) || 0), 0);
 
-      const baseIncome = actualIncome > 0 ? actualIncome : estimatedIncome;
       const effectiveIncome = baseIncome + withdrawnToman;
-      const incomeBasis = actualIncome > 0 ? 'درآمد واقعی' : 'درآمد تخمینی';
 
       const cats = mData.categories || [];
       let totalPlanned = 0;
       let totalActual = 0;
+      let priorityPlanned = 0;
+      let priorityCount = 0;
       let doneCount = 0;
 
       for (const c of cats) {
@@ -3059,22 +3412,44 @@
         totalPlanned += c.fromWishlist ? st.actual : st.planned;
         totalActual += st.actual;
         if (st.done) doneCount += 1;
+
+        // محاسبه‌ی جداگانه‌ی هزینه‌های اولویت‌دار (زیرموردهای اولویت‌دار + دسته‌های مستقل اولویت‌دار)
+        if (!c.isSavings && !c.fromWishlist) {
+          if (st.hasItems) {
+            for (const it of (c.items || [])) {
+              if (it.priority) {
+                priorityPlanned += Number(it.planned) || 0;
+                priorityCount += 1;
+              }
+            }
+          } else if (c.priority) {
+            priorityPlanned += st.planned;
+            priorityCount += 1;
+          }
+        }
       }
 
-      // پول آزاد (بانک من) = درآمد منهای مجموع برنامه‌ریزی‌شده (تیک انجام شد تأثیری روی آن ندارد)
+      // پول آزاد (بانک من) = درآمد مؤثر منهای مجموع هزینه‌ها (تیک انجام شد تأثیری روی آن ندارد)
       const freeMoney = effectiveIncome - totalPlanned;
+      // مانده بعد از کسر فقط هزینه‌های اولویت‌دار
+      const freeAfterPriority = effectiveIncome - priorityPlanned;
       const actualRemaining = effectiveIncome - totalActual;
 
       return {
-        estimatedIncome,
-        actualIncome,
+        incomes,
+        baseIncome,
+        plannedIncomeTotal,
+        receivedIncomeCount,
+        cancelledIncomeCount,
         withdrawnToman,
         withdrawals,
         effectiveIncome,
-        incomeBasis,
         totalPlanned,
         totalActual,
+        priorityPlanned,
+        priorityCount,
         freeMoney,
+        freeAfterPriority,
         actualRemaining,
         doneCount,
         totalCount: cats.length
@@ -3136,6 +3511,69 @@
       `;
     }
 
+    function getIncomeStatusMeta(status) {
+      if (status === 'received') return { cls: 'received', label: '✅ وصول شد' };
+      if (status === 'cancelled') return { cls: 'cancelled', label: '❌ کنسل شد' };
+      if (status === 'custom') return { cls: 'custom', label: '✏️ مبلغ متفاوت' };
+      return { cls: 'pending', label: '⏳ در انتظار' };
+    }
+
+    function renderIncomeList(incomes) {
+      const listEl = document.getElementById('incomeList');
+      if (!incomes || !incomes.length) {
+        listEl.innerHTML = `<p class="income-empty-note">هنوز درآمدی برای این ماه ثبت نشده؛ از کادر بالا حقوق، وام یا طلب‌هات رو اضافه کن.</p>`;
+        return;
+      }
+      listEl.innerHTML = incomes.map(inc => {
+        const eff = getIncomeItemEffective(inc);
+        const stMeta = getIncomeStatusMeta(inc.status);
+        const actualValText = inc.status === 'received'
+          ? (inc.planned > 0 ? formatMoney(inc.planned) : '')
+          : (inc.status === 'custom' && inc.actual > 0 ? formatMoney(inc.actual) : (inc.status === 'custom' && inc.actual === 0 ? '۰' : ''));
+        return `
+          <div class="income-item status-${inc.status}" data-income-id="${inc.id}">
+            <div class="income-item-head">
+              <div class="income-item-title-wrap">
+                <div class="income-item-title-line">
+                  <span class="income-item-title">${escapeHtml(inc.title)}</span>
+                  <span class="income-status-badge ${stMeta.cls}" data-role="inc-badge">${stMeta.label}</span>
+                </div>
+                ${inc.note ? `<span class="income-item-note">${escapeHtml(inc.note)}</span>` : ''}
+              </div>
+              <div class="income-item-right">
+                <span class="income-item-effective" data-role="inc-eff">${formatMoney(eff)} تومان</span>
+                <button type="button" class="mini-icon-btn danger" data-inc-action="delete" title="حذف این درآمد">✕</button>
+              </div>
+            </div>
+            <div class="income-item-inputs">
+              <div class="field-group">
+                <label class="field-label">برنامه‌ریزی‌شده</label>
+                <div class="money-input-wrap">
+                  <input type="text" inputmode="numeric" class="money-input compact" data-inc-field="planned" value="${inc.planned > 0 ? formatMoney(inc.planned) : ''}" placeholder="۰" autocomplete="off" />
+                  <span class="input-unit">تومان</span>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">درآمد واقعی (مبلغ متفاوت)</label>
+                <div class="money-input-wrap">
+                  <input type="text" inputmode="numeric" class="money-input compact" data-inc-field="actual" value="${actualValText}" placeholder="اختیاری" autocomplete="off" />
+                  <span class="input-unit">تومان</span>
+                </div>
+              </div>
+            </div>
+            <div class="income-item-actions">
+              <button type="button" class="income-status-btn received ${inc.status === 'received' ? 'active' : ''}" data-inc-action="received">
+                <span>✅</span><span>همین مبلغ وصول شد</span>
+              </button>
+              <button type="button" class="income-status-btn cancelled ${inc.status === 'cancelled' ? 'active' : ''}" data-inc-action="cancelled">
+                <span>❌</span><span>نرسید / کنسل</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderBankSummary(syncIncomeInputs = true) {
       const mData = getCurrentMonthData();
       const m = computeMonthMetrics(mData, state.currentYear, state.currentMonth);
@@ -3153,8 +3591,19 @@
 
       document.getElementById('bankHint').textContent =
         m.effectiveIncome > 0
-          ? `بر اساس ${m.incomeBasis}${m.withdrawnToman > 0 ? ' + برداشت پس‌انداز' : ''} منهای هزینه‌های برنامه‌ریزی‌شده`
-          : 'درآمد این ماه را وارد کن تا پول آزاد محاسبه شود';
+          ? `بر اساس سبد درآمد (${formatMoney(m.baseIncome)} تومان)${m.withdrawnToman > 0 ? ' + برداشت پس‌انداز' : ''} منهای کل هزینه‌ها`
+          : 'منابع درآمد این ماه را اضافه کن تا پول آزاد محاسبه شود';
+
+      // به‌روزرسانی باکس مانده بعد از اولویت‌دارها
+      const prioStateClass = m.freeAfterPriority > 0 ? 'positive' : (m.freeAfterPriority < 0 ? 'negative' : 'neutral');
+      const prioValEl = document.getElementById('freeAfterPriorityValue');
+      prioValEl.classList.remove('positive', 'negative', 'neutral');
+      prioValEl.classList.add(prioStateClass);
+      prioValEl.innerHTML = `<span>${formatMoney(m.freeAfterPriority)}</span><span class="unit">تومان</span>`;
+      document.getElementById('priorityBankSub').textContent =
+        m.priorityCount > 0
+          ? `مجموع ${toPersianDigits(m.priorityCount)} مورد اولویت‌دار: ${formatMoney(m.priorityPlanned)} تومان`
+          : 'هنوز هزینه اولویت‌داری در بودجه انتخاب نشده';
 
       document.getElementById('doneCountBadge').textContent =
         `${toPersianDigits(m.doneCount)} از ${toPersianDigits(m.totalCount)} انجام شد`;
@@ -3168,14 +3617,11 @@
       if (m.actualRemaining > 0) actRemEl.classList.add('green');
       else if (m.actualRemaining < 0) actRemEl.classList.add('red');
 
-      document.getElementById('clearIncomeBtn').disabled =
-        m.estimatedIncome === 0 && m.actualIncome === 0;
+      document.getElementById('incomeTotalPill').textContent = `${formatMoney(m.baseIncome)} تومان`;
+      document.getElementById('clearIncomeBtn').disabled = m.incomes.length === 0;
 
       if (syncIncomeInputs) {
-        const estInp = document.getElementById('estimatedIncomeInput');
-        const actInp = document.getElementById('actualIncomeInput');
-        estInp.value = m.estimatedIncome > 0 ? formatMoney(m.estimatedIncome) : '';
-        actInp.value = m.actualIncome > 0 ? formatMoney(m.actualIncome) : '';
+        renderIncomeList(m.incomes);
       }
 
       // نمایش برداشت‌های پس‌انداز به درآمد این ماه
@@ -3445,8 +3891,9 @@
           `;
         }
 
+        const isStandalonePriority = !cat.fromWishlist && !st.hasItems && !!cat.priority;
         return `
-          <article class="expense-card ${st.done ? 'is-done' : ''}" data-cat-id="${cat.id}">
+          <article class="expense-card ${isStandalonePriority ? 'cat-priority' : ''} ${st.done ? 'is-done' : ''}" data-cat-id="${cat.id}">
             <div class="expense-top">
               <div class="expense-main-info">
                 <button type="button" class="done-check parent-check ${st.done ? 'checked' : ''}" data-action="toggle-done" aria-label="تیک انجام شد برای ${escapeHtml(cat.name)}" title="تیک انجام شد">
@@ -3457,12 +3904,14 @@
                   <span class="cat-name">${escapeHtml(cat.name)}</span>
                   <div class="cat-meta-badges">
                     ${st.done ? '<span class="done-tag">پرداخت شد ✓</span>' : ''}
+                    ${isStandalonePriority && !st.done ? '<span class="priority-tag">🔥 اولویت‌دار</span>' : ''}
                     ${cat.fromWishlist ? '<span class="from-wishlist-tag">🧺 از سبد دلخواه</span>' : ''}
                     ${!cat.fromWishlist && st.hasItems ? `<span class="sub-count-tag">${toPersianDigits(st.doneSubCount)} از ${toPersianDigits(st.totalSubCount)} مورد</span>` : ''}
                   </div>
                 </div>
               </div>
               <div class="card-mini-actions">
+                ${!cat.fromWishlist && !st.hasItems ? `<button type="button" class="mini-icon-btn ${cat.priority ? 'prio-active' : ''}" data-action="toggle-cat-priority" title="تغییر وضعیت اولویت‌دار">🔥</button>` : ''}
                 <button type="button" class="mini-icon-btn" data-action="edit-cat" title="ویرایش نام و ایموجی">✏️</button>
                 <button type="button" class="mini-icon-btn danger" data-action="delete-cat" title="حذف دسته">🗑️</button>
               </div>
@@ -3863,6 +4312,7 @@
           planned: Number(c.planned) || 0,
           actual: 0,
           done: false,
+          priority: !!c.priority,
           expanded: false,
           items: Array.isArray(c.items)
             ? c.items.map(it => ({
@@ -3919,7 +4369,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 7,
+        version: 8,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -3959,7 +4409,10 @@
             const yr = state.years[yKey];
             if (yr && typeof yr === 'object') {
               Object.keys(yr).forEach(mKey => {
-                if (yr[mKey]) yr[mKey].categories = normalizeCategories(yr[mKey].categories);
+                if (yr[mKey]) {
+                  yr[mKey].categories = normalizeCategories(yr[mKey].categories);
+                  yr[mKey].incomes = normalizeIncomes(yr[mKey]);
+                }
               });
             }
           });
@@ -4075,38 +4528,180 @@
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
 
-      // ورودی درآمد تخمینی و واقعی
-      function attachIncomeListener(inputId, fieldName) {
-        const el = document.getElementById(inputId);
-        el.addEventListener('input', () => {
-          const val = parseMoney(el.value);
-          const mData = getCurrentMonthData();
-          mData[fieldName] = val;
-          saveState();
-          renderBankSummary(false);
-          renderDateStrip();
-        });
-        el.addEventListener('blur', () => {
-          const val = parseMoney(el.value);
-          el.value = val > 0 ? formatMoney(val) : '';
-        });
-      }
-      attachIncomeListener('estimatedIncomeInput', 'estimatedIncome');
-      attachIncomeListener('actualIncomeInput', 'actualIncome');
+      // سبد درآمد ماه: افزودن منبع درآمد جدید
+      const newIncTitleEl = document.getElementById('newIncomeTitleInput');
+      const newIncPlannedEl = document.getElementById('newIncomePlannedInput');
+      const newIncNoteEl = document.getElementById('newIncomeNoteInput');
 
-      // حذف درآمد ماه
+      newIncPlannedEl.addEventListener('blur', () => {
+        const val = parseMoney(newIncPlannedEl.value);
+        newIncPlannedEl.value = val > 0 ? formatMoney(val) : '';
+      });
+
+      function submitNewIncome() {
+        const title = newIncTitleEl.value.trim();
+        const planned = parseMoney(newIncPlannedEl.value);
+        const note = newIncNoteEl.value.trim();
+        if (!title) {
+          showToast('عنوان درآمد را بنویس (مثلاً حقوق یا وام).');
+          newIncTitleEl.focus();
+          return;
+        }
+        const mData = getCurrentMonthData();
+        if (!Array.isArray(mData.incomes)) mData.incomes = [];
+        mData.incomes.push({
+          id: makeId(),
+          title,
+          note,
+          planned,
+          actual: 0,
+          status: 'pending'
+        });
+        newIncTitleEl.value = '';
+        newIncPlannedEl.value = '';
+        newIncNoteEl.value = '';
+        saveState();
+        renderBankSummary(true);
+        renderDateStrip();
+        showToast(`«${title}» به سبد درآمد اضافه شد 💰`);
+      }
+
+      document.getElementById('addIncomeBtn').addEventListener('click', submitNewIncome);
+      [newIncTitleEl, newIncPlannedEl, newIncNoteEl].forEach(inp => {
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            submitNewIncome();
+          }
+        });
+      });
+
+      // رویدادهای لیست منابع درآمد (کلیک روی وصول شد / کنسل / حذف)
+      const incomeListEl = document.getElementById('incomeList');
+      incomeListEl.addEventListener('click', e => {
+        const itemEl = e.target.closest('.income-item');
+        if (!itemEl) return;
+        const btn = e.target.closest('[data-inc-action]');
+        if (!btn) return;
+        const action = btn.dataset.incAction;
+        const incId = itemEl.dataset.incomeId;
+        const mData = getCurrentMonthData();
+        const idx = (mData.incomes || []).findIndex(x => x.id === incId);
+        if (idx === -1) return;
+        const inc = mData.incomes[idx];
+
+        if (action === 'received') {
+          if (inc.status === 'received') {
+            inc.status = 'pending';
+            inc.actual = 0;
+          } else {
+            inc.status = 'received';
+            inc.actual = Number(inc.planned) || 0;
+          }
+          saveState();
+          renderBankSummary(true);
+          renderDateStrip();
+        } else if (action === 'cancelled') {
+          if (inc.status === 'cancelled') {
+            inc.status = 'pending';
+          } else {
+            inc.status = 'cancelled';
+            inc.actual = 0;
+          }
+          saveState();
+          renderBankSummary(true);
+          renderDateStrip();
+        } else if (action === 'delete') {
+          const removed = mData.incomes.splice(idx, 1)[0];
+          saveState();
+          renderBankSummary(true);
+          renderDateStrip();
+          showToast(`«${removed.title}» از درآمد حذف شد`, () => {
+            mData.incomes.splice(idx, 0, removed);
+            saveState();
+            renderBankSummary(true);
+            renderDateStrip();
+          });
+        }
+      });
+
+      // ویرایش زنده مبلغ برنامه‌ریزی‌شده و درآمد واقعی هر منبع درآمد
+      incomeListEl.addEventListener('input', e => {
+        const inp = e.target.closest('[data-inc-field]');
+        if (!inp) return;
+        const itemEl = inp.closest('.income-item');
+        if (!itemEl) return;
+        const mData = getCurrentMonthData();
+        const inc = (mData.incomes || []).find(x => x.id === itemEl.dataset.incomeId);
+        if (!inc) return;
+
+        const field = inp.dataset.incField;
+        const rawTrim = inp.value.trim();
+        const val = parseMoney(inp.value);
+
+        if (field === 'planned') {
+          inc.planned = val;
+          if (inc.status === 'received') {
+            inc.actual = val;
+            const actInput = itemEl.querySelector('[data-inc-field="actual"]');
+            if (actInput) actInput.value = val > 0 ? formatMoney(val) : '';
+          }
+        } else if (field === 'actual') {
+          if (rawTrim === '') {
+            inc.actual = 0;
+            if (inc.status === 'custom' || inc.status === 'received') inc.status = 'pending';
+          } else {
+            inc.actual = val;
+            if (val === inc.planned && val > 0) {
+              inc.status = 'received';
+            } else {
+              inc.status = 'custom';
+            }
+          }
+        }
+
+        // به‌روزرسانی زنده ظاهر همان کارت بدون گرفتن فوکوس کاربر
+        itemEl.classList.remove('status-pending', 'status-received', 'status-cancelled', 'status-custom');
+        itemEl.classList.add(`status-${inc.status}`);
+        const stMeta = getIncomeStatusMeta(inc.status);
+        const badgeEl = itemEl.querySelector('[data-role="inc-badge"]');
+        if (badgeEl) {
+          badgeEl.className = `income-status-badge ${stMeta.cls}`;
+          badgeEl.textContent = stMeta.label;
+        }
+        const effEl = itemEl.querySelector('[data-role="inc-eff"]');
+        if (effEl) effEl.textContent = `${formatMoney(getIncomeItemEffective(inc))} تومان`;
+        const recBtn = itemEl.querySelector('[data-inc-action="received"]');
+        const canBtn = itemEl.querySelector('[data-inc-action="cancelled"]');
+        if (recBtn) recBtn.classList.toggle('active', inc.status === 'received');
+        if (canBtn) canBtn.classList.toggle('active', inc.status === 'cancelled');
+
+        saveState();
+        renderBankSummary(false);
+        renderDateStrip();
+      });
+
+      incomeListEl.addEventListener('focusout', e => {
+        const inp = e.target.closest('[data-inc-field]');
+        if (!inp) return;
+        const rawTrim = inp.value.trim();
+        if (rawTrim === '') return;
+        const val = parseMoney(inp.value);
+        inp.value = val > 0 ? formatMoney(val) : (inp.dataset.incField === 'actual' ? '۰' : '');
+      });
+
+      // حذف همه منابع درآمد ماه
       document.getElementById('clearIncomeBtn').addEventListener('click', () => {
         const mData = getCurrentMonthData();
-        const prevEst = mData.estimatedIncome;
-        const prevAct = mData.actualIncome;
+        const prevIncomes = (mData.incomes || []).map(x => ({ ...x }));
+        mData.incomes = [];
         mData.estimatedIncome = 0;
         mData.actualIncome = 0;
         saveState();
         renderBankSummary(true);
         renderDateStrip();
-        showToast('درآمد این ماه حذف شد', () => {
-          mData.estimatedIncome = prevEst;
-          mData.actualIncome = prevAct;
+        showToast('همه‌ی درآمدهای این ماه حذف شدند', () => {
+          mData.incomes = prevIncomes;
           saveState();
           renderBankSummary(true);
           renderDateStrip();
@@ -4257,6 +4852,11 @@
           const isNext = actionBtn.dataset.priority !== 'true';
           actionBtn.dataset.priority = isNext ? 'true' : 'false';
           actionBtn.classList.toggle('active', isNext);
+        } else if (action === 'toggle-cat-priority') {
+          cat.priority = !cat.priority;
+          saveState();
+          renderBankSummary(false);
+          renderExpenseList();
         } else if (action === 'toggle-sub-priority') {
           const subRow = e.target.closest('.subitem-row');
           if (!subRow) return;
@@ -4264,6 +4864,7 @@
           if (!sub) return;
           sub.priority = !sub.priority;
           saveState();
+          renderBankSummary(false);
           renderExpenseList();
         } else if (action === 'add-sub-submit') {
           const nameInp = card.querySelector('[data-role="new-sub-name"]');
