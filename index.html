@@ -872,6 +872,86 @@
       font-size: 11px;
     }
 
+    /* سوییچ ۳ آیکونی اولویت روی هر کارت سبد دلخواه */
+    .wish-prio-label-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .wish-prio-label-text.high { color: var(--red-text); }
+    .wish-prio-label-text.medium { color: var(--orange-strong); }
+
+    .wish-card-prio-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+    }
+
+    .wish-prio-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      opacity: 0.48;
+      transition: all 0.16s ease;
+    }
+
+    .wish-prio-icon-btn.active {
+      opacity: 1;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wish-prio-icon-btn.active.prio-high {
+      background: var(--red-soft);
+      box-shadow: inset 0 0 0 1px var(--red-border);
+    }
+
+    .wish-prio-icon-btn.active.prio-medium {
+      background: var(--orange-soft);
+      box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.45);
+    }
+
+    /* ویرایش خطی عنوان درآمد */
+    .income-title-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .income-title-edit-input {
+      flex: 1;
+      min-width: 0;
+      height: 32px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1.5px solid var(--sky);
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .income-title-save-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: var(--sky-strong);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
     /* کارت دسته اولویت‌دار (وقتی زیرمورد ندارد) */
     .expense-card.cat-priority:not(.is-done) {
       border-color: var(--red-border);
@@ -3374,7 +3454,7 @@
        ۲. وضعیت برنامه (State) و ذخیره‌سازی امن در localStorage
        ===================================================================== */
     let state = {
-      version: 9,
+      version: 10,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -3400,6 +3480,8 @@
     let editingWishlistId = null;
     let newWishlistPriority = 'none';
     let editWishlistPriority = 'none';
+    let activeAddSubCatId = null;
+    let editingIncomeId = null;
 
     function normalizeWishPriority(p) {
       if (p === 'high') return 'high';
@@ -3864,17 +3946,27 @@
         return `
           <div class="income-item status-${inc.status}" data-income-id="${inc.id}">
             <div class="income-item-head">
-              <div class="income-item-title-wrap">
-                <div class="income-item-title-line">
-                  <span class="income-item-title">${escapeHtml(inc.title)}</span>
-                  <span class="income-status-badge ${stMeta.cls}" data-role="inc-badge">${stMeta.label}</span>
-                </div>
+              <div class="income-item-title-wrap" style="${editingIncomeId === inc.id ? 'flex:1;' : ''}">
+                ${editingIncomeId === inc.id ? `
+                  <div class="income-title-edit-row">
+                    <input type="text" class="income-title-edit-input" data-role="edit-income-title" value="${escapeHtml(inc.title)}" placeholder="عنوان جدید درآمد" autocomplete="off" />
+                    <button type="button" class="income-title-save-btn" data-inc-action="save-title">✓ ثبت</button>
+                  </div>
+                ` : `
+                  <div class="income-item-title-line">
+                    <span class="income-item-title">${escapeHtml(inc.title)}</span>
+                    <span class="income-status-badge ${stMeta.cls}" data-role="inc-badge">${stMeta.label}</span>
+                  </div>
+                `}
                 ${inc.note ? `<span class="income-item-note">${escapeHtml(inc.note)}</span>` : ''}
               </div>
-              <div class="income-item-right">
-                <span class="income-item-effective" data-role="inc-eff">${formatMoney(eff)} تومان</span>
-                <button type="button" class="mini-icon-btn danger" data-inc-action="delete" title="حذف این درآمد">✕</button>
-              </div>
+              ${editingIncomeId === inc.id ? '' : `
+                <div class="income-item-right">
+                  <span class="income-item-effective" data-role="inc-eff">${formatMoney(eff)} تومان</span>
+                  <button type="button" class="mini-icon-btn" data-inc-action="edit-title" title="ویرایش عنوان درآمد">✏️</button>
+                  <button type="button" class="mini-icon-btn danger" data-inc-action="delete" title="حذف این درآمد">✕</button>
+                </div>
+              `}
             </div>
             <div class="income-item-inputs">
               <div class="field-group">
@@ -4311,8 +4403,9 @@
         const headlineNum = hl.num;
         const headlineTag = hl.tag;
 
+        const showQuickAdd = activeAddSubCatId === cat.id;
         let subDrawerHtml = '';
-        if (cat.expanded) {
+        if (cat.expanded || showQuickAdd) {
           const itemsHtml = (cat.items || []).map(it => {
             const isDimmed = (activeFilter === 'priority' && !it.priority) || (activeFilter === 'non_priority' && !!it.priority);
             return `
@@ -4352,19 +4445,21 @@
           subDrawerHtml = `
             <div class="subitems-drawer">
               ${itemsHtml}
-              <div class="subitem-quick-add">
-                <div class="subitem-quick-col">
-                  <input type="text" class="text-input compact" data-role="new-sub-name" placeholder="عنوان زیرمورد (مثلاً قسط اول)" autocomplete="off" />
-                  <div class="money-input-wrap">
-                    <input type="text" inputmode="numeric" class="money-input compact" data-role="new-sub-planned" placeholder="مبلغ برنامه (اختیاری)" autocomplete="off" />
-                    <span class="input-unit">تومان</span>
+              ${showQuickAdd ? `
+                <div class="subitem-quick-add">
+                  <div class="subitem-quick-col">
+                    <input type="text" class="text-input compact" data-role="new-sub-name" placeholder="عنوان زیرمورد (مثلاً قسط اول)" autocomplete="off" />
+                    <div class="money-input-wrap">
+                      <input type="text" inputmode="numeric" class="money-input compact" data-role="new-sub-planned" placeholder="مبلغ برنامه (اختیاری)" autocomplete="off" />
+                      <span class="input-unit">تومان</span>
+                    </div>
+                  </div>
+                  <div class="subitem-quick-col">
+                    <button type="button" class="priority-toggle-btn" data-action="toggle-new-sub-priority" data-priority="false">🔥 اولویت‌دار</button>
+                    <button type="button" class="btn-primary" style="height: 36px; padding: 0 10px; font-size: 12px; width: 100%;" data-action="add-sub-submit">+ افزودن</button>
                   </div>
                 </div>
-                <div class="subitem-quick-col">
-                  <button type="button" class="priority-toggle-btn" data-action="toggle-new-sub-priority" data-priority="false">🔥 اولویت‌دار</button>
-                  <button type="button" class="btn-primary" style="height: 36px; padding: 0 10px; font-size: 12px; width: 100%;" data-action="add-sub-submit">+ افزودن</button>
-                </div>
-              </div>
+              ` : ''}
             </div>
           `;
         }
@@ -4568,11 +4663,25 @@
         return;
       }
 
-      container.innerHTML = state.wishlist.map(item => {
+      const prioRank = { high: 0, medium: 1, none: 2 };
+      const sortedWishlist = [...state.wishlist].sort((a, b) => {
+        const pa = prioRank[normalizeWishPriority(a.priority)];
+        const pb = prioRank[normalizeWishPriority(b.priority)];
+        if (pa !== pb) return pa - pb;
+        const priceA = Number(a.estimatedPrice) || 0;
+        const priceB = Number(b.estimatedPrice) || 0;
+        const hasA = priceA > 0;
+        const hasB = priceB > 0;
+        if (hasA && hasB) return priceA - priceB;
+        if (hasA !== hasB) return hasA ? -1 : 1;
+        return 0;
+      });
+
+      container.innerHTML = sortedWishlist.map(item => {
         const hasPrice = (Number(item.estimatedPrice) || 0) > 0;
         const prio = normalizeWishPriority(item.priority);
         const cardClass = prio === 'high' ? 'wish-high' : (prio === 'medium' ? 'wish-medium' : '');
-        const badgeLabel = prio === 'high' ? '🔥 اولویت بالا' : (prio === 'medium' ? '🟠 اولویت متوسط' : '⚪ عادی');
+        const prioText = prio === 'high' ? 'اولویت بالا' : (prio === 'medium' ? 'اولویت متوسط' : 'اولویت عادی');
         return `
           <article class="wishlist-card ${cardClass}" data-wish-id="${item.id}">
             <div class="wishlist-card-top">
@@ -4580,11 +4689,7 @@
                 <div class="cat-emoji" aria-hidden="true">${item.emoji || '🎁'}</div>
                 <div class="cat-name-wrap">
                   <span class="cat-name">${escapeHtml(item.name)}</span>
-                  <div class="cat-meta-badges">
-                    <button type="button" class="wish-prio-badge ${prio}" data-action="toggle-wish-prio" title="تغییر سطح اولویت (عادی / متوسط / بالا)">
-                      ${badgeLabel}
-                    </button>
-                  </div>
+                  <span class="wish-prio-label-text ${prio}">${prioText}</span>
                 </div>
               </div>
               <div class="card-mini-actions">
@@ -4593,12 +4698,19 @@
               </div>
             </div>
 
-            <!-- قیمت حدودی به رنگ آبی -->
-            <div class="wishlist-blue-amount">
-              ${hasPrice
-                ? `<span class="wishlist-blue-num">${formatMoney(item.estimatedPrice)}</span><span class="wishlist-blue-unit">تومان</span>`
-                : `<span class="wishlist-blue-empty">قیمت حدودی ثبت نشده</span>`
-              }
+            <!-- قیمت حدودی به رنگ آبی + سوییچ ۳ آیکونی اولویت -->
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div class="wishlist-blue-amount" style="margin:0;">
+                ${hasPrice
+                  ? `<span class="wishlist-blue-num">${formatMoney(item.estimatedPrice)}</span><span class="wishlist-blue-unit">تومان</span>`
+                  : `<span class="wishlist-blue-empty">قیمت حدودی ثبت نشده</span>`
+                }
+              </div>
+              <div class="wish-card-prio-icons" role="group" aria-label="انتخاب اولویت">
+                <button type="button" class="wish-prio-icon-btn prio-high ${prio === 'high' ? 'active' : ''}" data-action="set-wish-prio" data-prio="high" title="اولویت بالا">🔥</button>
+                <button type="button" class="wish-prio-icon-btn prio-medium ${prio === 'medium' ? 'active' : ''}" data-action="set-wish-prio" data-prio="medium" title="اولویت متوسط">🟠</button>
+                <button type="button" class="wish-prio-icon-btn prio-none ${prio === 'none' ? 'active' : ''}" data-action="set-wish-prio" data-prio="none" title="اولویت عادی">⚪</button>
+              </div>
             </div>
 
             <div class="wishlist-card-footer">
@@ -4635,7 +4747,7 @@
         const cardsHtml = populatedMonths.map(mIdx => {
           const m = computeMonthMetrics(monthsObj[String(mIdx)], yr, mIdx);
           yearActual += m.totalActual;
-          const balClass = m.freeMoney > 0 ? 'green' : (m.freeMoney < 0 ? 'red' : '');
+          const balClass = m.actualRemaining > 0 ? 'green' : (m.actualRemaining < 0 ? 'red' : '');
 
           return `
             <button type="button" class="archive-month-card" data-open-year="${yr}" data-open-month="${mIdx}">
@@ -4644,20 +4756,16 @@
                 <span class="archive-done-count">${toPersianDigits(m.doneCount)}/${toPersianDigits(m.totalCount)} ✓</span>
               </div>
               <div class="archive-stat-line">
-                <span>درآمد:</span>
+                <span>درآمد واقعی:</span>
                 <strong>${formatMoney(m.effectiveIncome)}</strong>
               </div>
               <div class="archive-stat-line">
-                <span>برنامه:</span>
-                <strong>${formatMoney(m.totalPlanned)}</strong>
-              </div>
-              <div class="archive-stat-line">
-                <span>واقعی:</span>
+                <span>خرج واقعی:</span>
                 <strong>${formatMoney(m.totalActual)}</strong>
               </div>
               <div class="archive-balance">
-                <span>پول آزاد:</span>
-                <span class="summary-chip-val ${balClass}">${formatMoney(m.freeMoney)}</span>
+                <span>مانده برای خرج:</span>
+                <span class="summary-chip-val ${balClass}">${formatMoney(m.actualRemaining)}</span>
               </div>
             </button>
           `;
@@ -4935,7 +5043,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 9,
+        version: 10,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -5288,7 +5396,29 @@
           saveState();
           renderBankSummary(true);
           renderDateStrip();
+        } else if (action === 'edit-title') {
+          editingIncomeId = inc.id;
+          renderBankSummary(true);
+          const editInp = incomeListEl.querySelector(`.income-item[data-income-id="${inc.id}"] [data-role="edit-income-title"]`);
+          if (editInp) {
+            editInp.focus();
+            editInp.select();
+          }
+        } else if (action === 'save-title') {
+          const editInp = itemEl.querySelector('[data-role="edit-income-title"]');
+          const nextTitle = editInp ? editInp.value.trim() : '';
+          if (!nextTitle) {
+            showToast('عنوان درآمد نمی‌تونه خالی باشه.');
+            if (editInp) editInp.focus();
+            return;
+          }
+          inc.title = nextTitle;
+          editingIncomeId = null;
+          saveState();
+          renderBankSummary(true);
+          showToast('عنوان درآمد ویرایش شد ✓');
         } else if (action === 'delete') {
+          if (editingIncomeId === inc.id) editingIncomeId = null;
           const removed = mData.incomes.splice(idx, 1)[0];
           saveState();
           renderBankSummary(true);
@@ -5356,6 +5486,19 @@
         saveState();
         renderBankSummary(false);
         renderDateStrip();
+      });
+
+      incomeListEl.addEventListener('keydown', e => {
+        const editInp = e.target.closest('[data-role="edit-income-title"]');
+        if (!editInp) return;
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const saveBtn = editInp.closest('.income-item')?.querySelector('[data-inc-action="save-title"]');
+          if (saveBtn) saveBtn.click();
+        } else if (e.key === 'Escape') {
+          editingIncomeId = null;
+          renderBankSummary(true);
+        }
       });
 
       incomeListEl.addEventListener('focusout', e => {
@@ -5501,24 +5644,36 @@
             renderDateStrip();
           });
         } else if (action === 'delete-cat') {
-          const removed = mData.categories[idx];
-          mData.categories.splice(idx, 1);
-          saveState();
-          renderBankSummary(false);
-          renderExpenseList();
-          renderDateStrip();
-          showToast(`دسته «${removed.name}» حذف شد`, () => {
-            mData.categories.splice(idx, 0, removed);
-            saveState();
-            renderBankSummary(false);
-            renderExpenseList();
-            renderDateStrip();
-          });
+          const targetCat = mData.categories[idx];
+          askConfirm(
+            'حذف کارت هزینه',
+            `واقعاً می‌خوای کارت «${targetCat.name}» رو حذف کنی؟`,
+            () => {
+              const curData = getCurrentMonthData();
+              const curIdx = curData.categories.findIndex(c => c.id === targetCat.id);
+              if (curIdx === -1) return;
+              const removed = curData.categories.splice(curIdx, 1)[0];
+              if (activeAddSubCatId === removed.id) activeAddSubCatId = null;
+              saveState();
+              renderBankSummary(false);
+              renderExpenseList();
+              renderDateStrip();
+              showToast(`دسته «${removed.name}» حذف شد`, () => {
+                curData.categories.splice(curIdx, 0, removed);
+                saveState();
+                renderBankSummary(false);
+                renderExpenseList();
+                renderDateStrip();
+              });
+            }
+          );
         } else if (action === 'toggle-expand') {
+          activeAddSubCatId = null;
           cat.expanded = !cat.expanded;
           saveState();
           renderExpenseList();
         } else if (action === 'open-add-sub') {
+          activeAddSubCatId = cat.id;
           cat.expanded = true;
           saveState();
           renderExpenseList();
@@ -5597,6 +5752,7 @@
             priority: !!isPriority
           });
           cat.expanded = true;
+          activeAddSubCatId = null;
           saveState();
           renderBankSummary(false);
           renderExpenseList();
@@ -5848,10 +6004,9 @@
         if (!btn) return;
         const action = btn.dataset.action;
 
-        if (action === 'toggle-wish-prio') {
+        if (action === 'set-wish-prio') {
           const item = state.wishlist[idx];
-          const cur = normalizeWishPriority(item.priority);
-          item.priority = cur === 'none' ? 'medium' : (cur === 'medium' ? 'high' : 'none');
+          item.priority = normalizeWishPriority(btn.dataset.prio);
           saveState();
           renderWishlist();
         } else if (action === 'move-to-month') {
@@ -5959,6 +6114,19 @@
         backdrop.addEventListener('click', e => {
           if (e.target === backdrop) backdrop.classList.remove('open');
         });
+      });
+
+      // بستن خودکار فرم افزودن زیرمورد وقتی کاربر جای دیگری کلیک می‌کند
+      document.addEventListener('click', e => {
+        if (!activeAddSubCatId) return;
+        if (e.target.closest('.subitem-quick-add') || e.target.closest('[data-action="open-add-sub"]')) return;
+        const mData = getCurrentMonthData();
+        const openCat = (mData.categories || []).find(c => c.id === activeAddSubCatId);
+        if (openCat && (!openCat.items || openCat.items.length === 0)) {
+          openCat.expanded = false;
+        }
+        activeAddSubCatId = null;
+        renderExpenseList();
       });
 
       document.getElementById('confirmOkBtn').addEventListener('click', () => {
