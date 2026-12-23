@@ -522,59 +522,354 @@
       pointer-events: none;
     }
 
-    /* باکس مانده بعد از اولویت‌دارها در بانک من */
-    .priority-bank-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 13px;
-      margin-bottom: 12px;
-      border-radius: var(--radius-md);
-      background: var(--red-soft);
-      border: 1px solid var(--red-border);
+    /* سوییچ دوتایی بانک من (کل هزینه‌ها / فقط اولویت‌دارها) */
+    .bank-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 14px;
       position: relative;
     }
 
-    .priority-bank-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+    .bank-mode-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s ease;
     }
 
-    .priority-bank-title {
-      font-size: 12px;
-      font-weight: 800;
+    .bank-mode-btn.active {
+      background: var(--surface);
+      color: var(--sky-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bank-mode-btn.active.prio-mode {
       color: var(--red-text);
+      background: var(--red-soft);
+      box-shadow: inset 0 0 0 1px var(--red-border);
+    }
+
+    /* کارت مستقل سبد درآمد این ماه */
+    .income-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .income-live-preview-row {
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 22px;
     }
 
-    .priority-bank-sub {
+    .income-live-price {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--sky-strong);
+    }
+
+    .income-live-hint {
       font-size: 11px;
       color: var(--text-muted);
     }
 
-    .priority-bank-val {
-      font-size: 16px;
-      font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
+    /* جزئیات سهم دسته‌ها در کیک بودجه */
+    .cake-mode-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .cake-breakdown-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
       display: flex;
-      align-items: baseline;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cake-breakdown-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .cake-cat-row {
+      display: flex;
+      flex-direction: column;
       gap: 4px;
     }
 
-    .priority-bank-val.positive { color: var(--green-text); }
-    .priority-bank-val.negative { color: var(--red-text); }
-    .priority-bank-val.neutral { color: var(--sky-strong); }
+    .cake-cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
 
-    .priority-bank-val .unit {
+    .cake-cat-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .cake-cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cake-cat-vals {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .cake-cat-amount {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .cake-cat-pct {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--sky-strong);
+      background: var(--sky-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .cake-cat-pct.green {
+      color: var(--green-text);
+      background: rgba(34, 197, 94, 0.14);
+    }
+
+    .cake-cat-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .cake-cat-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* فیلتر ۳ حالتی نمایشی در تب بودجه ماه */
+    .budget-filter-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .budget-filter-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 7px 6px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.18s ease;
+    }
+
+    .budget-filter-btn.active {
+      background: var(--sky-soft);
+      color: var(--sky-strong);
+    }
+
+    .budget-filter-btn.active.filter-prio {
+      background: var(--red-soft);
+      color: var(--red-text);
+    }
+
+    .budget-filter-btn.active.filter-nonprio {
+      background: var(--orange-soft);
+      color: var(--orange-strong);
+    }
+
+    .subitem-row.sub-dimmed {
+      opacity: 0.42;
+    }
+
+    .mini-icon-btn.defer-btn {
+      color: var(--sky-strong);
+      background: var(--sky-soft);
+    }
+
+    /* سوییچ دوتایی تب سبد دلخواه و کارت‌های موکول‌شده از بودجه */
+    .wishlist-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 5px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wishlist-subtab-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 9px 8px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .wishlist-subtab-btn.active {
+      background: var(--sky-soft);
+      color: var(--sky-strong);
+    }
+
+    .subtab-count {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: inherit;
+    }
+
+    .deferred-group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .deferred-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .deferred-group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .deferred-group-sum {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--sky-strong);
+      background: var(--sky-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .deferred-item-row {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .deferred-item-row.is-prio {
+      border-color: var(--red-border);
+      background: linear-gradient(180deg, var(--red-soft), var(--surface-soft));
+    }
+
+    .deferred-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .deferred-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .deferred-item-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .deferred-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+
+    .deferred-item-price {
+      font-weight: 800;
+      color: var(--sky-strong);
+    }
+
+    .deferred-item-origin {
+      color: var(--text-muted);
       font-size: 11px;
-      font-weight: 600;
-      opacity: 0.8;
     }
 
     /* کارت دسته اولویت‌دار (وقتی زیرمورد ندارد) */
@@ -2491,11 +2786,16 @@
          ================================================================= -->
     <section id="tabBank" class="hidden" aria-label="بانک من">
       <section class="bank-card" aria-label="بانک من و خلاصه ماه">
+        <div class="bank-mode-switch" id="bankModeSwitch" role="tablist" aria-label="مبنای محاسبه بانک من">
+          <button type="button" class="bank-mode-btn active" data-bank-mode="all">📋 کل هزینه‌ها</button>
+          <button type="button" class="bank-mode-btn prio-mode" data-bank-mode="priority">🔥 فقط اولویت‌دارها</button>
+        </div>
+
         <div class="bank-top">
           <div>
             <div class="bank-title-row">
               <span>🏦</span>
-              <span>بانک من (پول آزاد این ماه)</span>
+              <span id="bankTitleText">بانک من (پول آزاد این ماه)</span>
             </div>
             <div class="free-money-amount neutral" id="freeMoneyValue">
               <span>۰</span>
@@ -2506,64 +2806,56 @@
           <div class="done-pill-badge" id="doneCountBadge">۰ از ۰ انجام شد</div>
         </div>
 
-        <!-- مانده بعد از کسر فقط هزینه‌های اولویت‌دار -->
-        <div class="priority-bank-strip" id="priorityBankStrip">
-          <div class="priority-bank-info">
-            <div class="priority-bank-title"><span>🔥</span><span>مانده بعد از اولویت‌دارها</span></div>
-            <div class="priority-bank-sub" id="priorityBankSub">هنوز هزینه اولویت‌داری انتخاب نشده</div>
-          </div>
-          <div class="priority-bank-val neutral" id="freeAfterPriorityValue">
-            <span>۰</span><span class="unit">تومان</span>
-          </div>
-        </div>
-
-        <!-- بخش سبد درآمد این ماه -->
-        <div class="income-box">
-          <div class="income-header">
-            <div class="income-header-right">
-              <span>💰 سبد درآمد این ماه</span>
-              <span class="income-total-pill" id="incomeTotalPill">۰ تومان</span>
-            </div>
-            <button type="button" class="income-clear-btn" id="clearIncomeBtn">حذف همه</button>
-          </div>
-
-          <!-- فرم افزودن منبع درآمد جدید -->
-          <div class="income-add-form">
-            <div class="income-add-row">
-              <input type="text" class="text-input compact" id="newIncomeTitleInput" placeholder="عنوان (مثلاً حقوق، وام، طلب...)" autocomplete="off" />
-              <div class="money-input-wrap">
-                <input type="text" inputmode="numeric" class="money-input compact" id="newIncomePlannedInput" placeholder="مبلغ برنامه" autocomplete="off" />
-                <span class="input-unit">تومان</span>
-              </div>
-            </div>
-            <div class="income-add-row-note">
-              <input type="text" class="text-input compact" id="newIncomeNoteInput" placeholder="توضیحات اختیاری (مثلاً قرض از علی)" autocomplete="off" />
-              <button type="button" class="btn-primary income-add-btn" id="addIncomeBtn">+ افزودن</button>
-            </div>
-          </div>
-
-          <!-- لیست منابع درآمد ماه -->
-          <div class="income-list" id="incomeList"></div>
-
-          <!-- نمایش برداشت‌های انجام‌شده از پس‌انداز به درآمد این ماه -->
-          <div class="income-withdrawals-wrap hidden" id="monthWithdrawalsWrap"></div>
-        </div>
-
         <!-- خلاصه سه شاخص -->
         <div class="summary-strip">
           <div class="summary-chip">
-            <div class="summary-chip-label">برنامه‌ریزی‌شده</div>
+            <div class="summary-chip-label" id="sumLabel1">برنامه‌ریزی‌شده</div>
             <div class="summary-chip-val sky" id="totalPlannedVal">۰</div>
           </div>
           <div class="summary-chip">
-            <div class="summary-chip-label">خرج واقعی</div>
+            <div class="summary-chip-label" id="sumLabel2">خرج واقعی</div>
             <div class="summary-chip-val orange" id="totalActualVal">۰</div>
           </div>
           <div class="summary-chip">
-            <div class="summary-chip-label">مانده واقعی</div>
+            <div class="summary-chip-label" id="sumLabel3">مانده واقعی</div>
             <div class="summary-chip-val" id="actualRemainingVal">۰</div>
           </div>
         </div>
+      </section>
+
+      <!-- کارت مستقل سبد درآمد این ماه -->
+      <section class="income-card" aria-label="سبد درآمد این ماه">
+        <div class="income-header">
+          <div class="income-header-right">
+            <span>💰 سبد درآمد این ماه</span>
+            <span class="income-total-pill" id="incomeTotalPill">۰ تومان</span>
+          </div>
+          <button type="button" class="income-clear-btn" id="clearIncomeBtn">حذف همه</button>
+        </div>
+
+        <!-- فرم افزودن منبع درآمد جدید (بدون توضیحات، با پیش‌نمایش زنده عدد) -->
+        <div class="income-add-form">
+          <div class="income-add-row">
+            <input type="text" class="text-input compact" id="newIncomeTitleInput" placeholder="عنوان (مثلاً حقوق، وام، طلب...)" autocomplete="off" />
+            <div class="money-input-wrap">
+              <input type="text" inputmode="numeric" class="money-input compact" id="newIncomePlannedInput" placeholder="مبلغ برنامه" autocomplete="off" />
+              <span class="input-unit">تومان</span>
+            </div>
+          </div>
+          <div class="income-add-row-note">
+            <div class="income-live-preview-row">
+              <span class="income-live-price" id="newIncomeLivePrice"></span>
+              <span class="income-live-hint" id="newIncomeLiveHint">مبلغ را وارد کن تا خوانا نمایش داده شود</span>
+            </div>
+            <button type="button" class="btn-primary income-add-btn" id="addIncomeBtn">+ افزودن</button>
+          </div>
+        </div>
+
+        <!-- لیست منابع درآمد ماه -->
+        <div class="income-list" id="incomeList"></div>
+
+        <!-- نمایش برداشت‌های انجام‌شده از پس‌انداز به درآمد این ماه -->
+        <div class="income-withdrawals-wrap hidden" id="monthWithdrawalsWrap"></div>
       </section>
 
       <!-- کارت کیک بودجه و نمایشگر پول‌طور -->
@@ -2608,6 +2900,11 @@
           </div>
           <div class="money-bills-row" id="moneyBillsRow"></div>
         </div>
+
+        <div class="cake-breakdown-box" id="cakeBreakdownBox">
+          <div class="cake-breakdown-title" id="cakeBreakdownTitle">📊 سهم دسته‌ها از درآمد این ماه</div>
+          <div id="cakeCategoryBars"></div>
+        </div>
       </section>
 
       <!-- نمای سریع سهم هر دسته در این ماه -->
@@ -2640,7 +2937,7 @@
         <div class="mini-bank-left">
           <div class="mini-bank-icon">🏦</div>
           <div>
-            <span class="mini-bank-label">پول آزاد در بانک من</span>
+            <span class="mini-bank-label" id="miniBankLabel">پول آزاد در بانک من</span>
             <span class="mini-bank-amount neutral" id="miniBankAmount">۰ تومان</span>
           </div>
         </div>
@@ -2655,6 +2952,13 @@
         </div>
       </div>
 
+      <!-- فیلتر نمایشی ۳ حالتی کارت‌های بودجه -->
+      <div class="budget-filter-bar" id="budgetFilterBar" role="tablist" aria-label="فیلتر نمایشی هزینه‌های ماه">
+        <button type="button" class="budget-filter-btn active" data-budget-filter="all">📋 همه</button>
+        <button type="button" class="budget-filter-btn filter-prio" data-budget-filter="priority">🔥 اولویت‌دارها</button>
+        <button type="button" class="budget-filter-btn filter-nonprio" data-budget-filter="non_priority">🔹 غیراولویت‌دارها</button>
+      </div>
+
       <div class="expense-list" id="expenseList"></div>
     </main>
 
@@ -2662,32 +2966,50 @@
          تب ۳: سبد هزینه‌های دلخواه
          ================================================================= -->
     <section id="tabWishlist" class="hidden" aria-label="سبد هزینه‌های دلخواه">
-      <div class="wishlist-add-card">
-        <h2 class="section-title"><span>🧺</span> سبد هزینه‌های دلخواه</h2>
-        <p style="margin: 4px 0 0; font-size: 12px; color: var(--text-muted);">
-          چیزهایی که دوست داری بعداً بخری اینجا بنویس؛ هر ماه خواستی با یک کلیک اضافه‌شون کن به هزینه‌های اون ماه.
-        </p>
-        <div class="wishlist-form-grid">
-          <input type="text" class="text-input" id="wishlistNameInput" placeholder="مثلاً هدفون، کتونی، سفر شمال..." autocomplete="off" />
-          <div class="wishlist-row-2">
-            <div class="money-input-wrap">
-              <input type="text" inputmode="numeric" class="money-input" id="wishlistPriceInput" placeholder="قیمت حدودی (اختیاری)" autocomplete="off" />
-              <span class="input-unit">تومان</span>
-            </div>
-            <button type="button" class="btn-primary" id="addWishlistBtn">+ افزودن</button>
-          </div>
-          <div class="wishlist-priority-row">
-            <div class="wishlist-prio-switch" id="newWishPrioSwitch" role="group" aria-label="سطح اولویت">
-              <button type="button" class="wishlist-prio-btn active-none" data-new-wish-prio="none">⚪ عادی</button>
-              <button type="button" class="wishlist-prio-btn" data-new-wish-prio="medium">🟠 متوسط</button>
-              <button type="button" class="wishlist-prio-btn" data-new-wish-prio="high">🔥 بالا</button>
-            </div>
-            <span class="wishlist-live-price" id="wishlistLivePrice"></span>
-          </div>
-        </div>
+      <!-- سوییچ دوتایی سبد دلخواه -->
+      <div class="wishlist-subtabs" id="wishlistSubTabs" role="tablist" aria-label="بخش‌های سبد دلخواه">
+        <button type="button" class="wishlist-subtab-btn active" data-wish-subtab="wish">
+          <span>🧺</span><span>خریدایی که دلم می‌خواد</span><span class="subtab-count" id="wishSubtabCount">۰</span>
+        </button>
+        <button type="button" class="wishlist-subtab-btn" data-wish-subtab="deferred">
+          <span>📋</span><span>موکول‌شده از بودجه</span><span class="subtab-count" id="deferredSubtabCount">۰</span>
+        </button>
       </div>
 
-      <div class="expense-list" id="wishlistContainer"></div>
+      <!-- بخش اول: خریدایی که دلم می‌خواد -->
+      <div id="wishSubtabPanel">
+        <div class="wishlist-add-card">
+          <h2 class="section-title"><span>🧺</span> خریدایی که دلم می‌خواد</h2>
+          <p style="margin: 4px 0 0; font-size: 12px; color: var(--text-muted);">
+            چیزهایی که دوست داری یه روزی بخری اینجا بنویس؛ هر ماه خواستی با یک کلیک اضافه‌شون کن به هزینه‌های اون ماه.
+          </p>
+          <div class="wishlist-form-grid">
+            <input type="text" class="text-input" id="wishlistNameInput" placeholder="مثلاً تخت، هدفون، کتونی، سفر شمال..." autocomplete="off" />
+            <div class="wishlist-row-2">
+              <div class="money-input-wrap">
+                <input type="text" inputmode="numeric" class="money-input" id="wishlistPriceInput" placeholder="قیمت حدودی (اختیاری)" autocomplete="off" />
+                <span class="input-unit">تومان</span>
+              </div>
+              <button type="button" class="btn-primary" id="addWishlistBtn">+ افزودن</button>
+            </div>
+            <div class="wishlist-priority-row">
+              <div class="wishlist-prio-switch" id="newWishPrioSwitch" role="group" aria-label="سطح اولویت">
+                <button type="button" class="wishlist-prio-btn active-none" data-new-wish-prio="none">⚪ عادی</button>
+                <button type="button" class="wishlist-prio-btn" data-new-wish-prio="medium">🟠 متوسط</button>
+                <button type="button" class="wishlist-prio-btn" data-new-wish-prio="high">🔥 بالا</button>
+              </div>
+              <span class="wishlist-live-price" id="wishlistLivePrice"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="expense-list" id="wishlistContainer"></div>
+      </div>
+
+      <!-- بخش دوم: موکول‌شده از بودجه (گروه‌بندی خودکار بر اساس کارت هزینه) -->
+      <div id="deferredSubtabPanel" class="hidden">
+        <div class="expense-list" id="deferredContainer"></div>
+      </div>
     </section>
 
     <!-- =================================================================
@@ -3052,15 +3374,21 @@
        ۲. وضعیت برنامه (State) و ذخیره‌سازی امن در localStorage
        ===================================================================== */
     let state = {
-      version: 8,
+      version: 9,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
+      bankMode: 'all',
+      budgetFilter: 'all',
+      wishlistSubTab: 'wish',
       cakeMode: 'planned',
       theme: 'light',
       lastBackupAt: null,
       years: {},
       wishlist: [],
+      // موارد موکول‌شده از زیرموردهای بودجه‌ی ماه‌ها به سبد دلخواه (گروه‌بندی بر اساس نام دسته)
+      // [{ id, catName, catEmoji, name, planned, priority, fromYear, fromMonth }]
+      deferredItems: [],
       // برداشت‌ها از گاوصندوق پس‌انداز به درآمد یک ماه مشخص:
       // [{ id, year, month, assetKey, amount }]
       savingsWithdrawals: []
@@ -3199,6 +3527,7 @@
               ...parsed,
               years: parsed.years && typeof parsed.years === 'object' ? parsed.years : {},
               wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
+              deferredItems: Array.isArray(parsed.deferredItems) ? parsed.deferredItems : [],
               savingsWithdrawals: Array.isArray(parsed.savingsWithdrawals) ? parsed.savingsWithdrawals : []
             };
           }
@@ -3429,6 +3758,7 @@
         }
       }
 
+      const nonPriorityPlanned = Math.max(0, totalPlanned - priorityPlanned);
       // پول آزاد (بانک من) = درآمد مؤثر منهای مجموع هزینه‌ها (تیک انجام شد تأثیری روی آن ندارد)
       const freeMoney = effectiveIncome - totalPlanned;
       // مانده بعد از کسر فقط هزینه‌های اولویت‌دار
@@ -3447,6 +3777,7 @@
         totalPlanned,
         totalActual,
         priorityPlanned,
+        nonPriorityPlanned,
         priorityCount,
         freeMoney,
         freeAfterPriority,
@@ -3512,7 +3843,7 @@
     }
 
     function getIncomeStatusMeta(status) {
-      if (status === 'received') return { cls: 'received', label: '✅ وصول شد' };
+      if (status === 'received') return { cls: 'received', label: '✅ به دستم رسید' };
       if (status === 'cancelled') return { cls: 'cancelled', label: '❌ کنسل شد' };
       if (status === 'custom') return { cls: 'custom', label: '✏️ مبلغ متفاوت' };
       return { cls: 'pending', label: '⏳ در انتظار' };
@@ -3563,7 +3894,7 @@
             </div>
             <div class="income-item-actions">
               <button type="button" class="income-status-btn received ${inc.status === 'received' ? 'active' : ''}" data-inc-action="received">
-                <span>✅</span><span>همین مبلغ وصول شد</span>
+                <span>✅</span><span>همین مبلغ به دستم رسید</span>
               </button>
               <button type="button" class="income-status-btn cancelled ${inc.status === 'cancelled' ? 'active' : ''}" data-inc-action="cancelled">
                 <span>❌</span><span>نرسید / کنسل</span>
@@ -3577,45 +3908,63 @@
     function renderBankSummary(syncIncomeInputs = true) {
       const mData = getCurrentMonthData();
       const m = computeMonthMetrics(mData, state.currentYear, state.currentMonth);
-      const stateClass = m.freeMoney > 0 ? 'positive' : (m.freeMoney < 0 ? 'negative' : 'neutral');
+      const isPrioMode = state.bankMode === 'priority';
+
+      document.querySelectorAll('[data-bank-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bankMode === (isPrioMode ? 'priority' : 'all'));
+      });
+
+      const activeFree = isPrioMode ? m.freeAfterPriority : m.freeMoney;
+      const stateClass = activeFree > 0 ? 'positive' : (activeFree < 0 ? 'negative' : 'neutral');
+
+      document.getElementById('bankTitleText').textContent = isPrioMode
+        ? 'بانک من (مانده بعد از اولویت‌دارها)'
+        : 'بانک من (پول آزاد این ماه)';
 
       const freeEl = document.getElementById('freeMoneyValue');
       freeEl.classList.remove('positive', 'negative', 'neutral');
       freeEl.classList.add(stateClass);
-      freeEl.innerHTML = `<span>${formatMoney(m.freeMoney)}</span><span class="currency-unit">تومان</span>`;
+      freeEl.innerHTML = `<span>${formatMoney(activeFree)}</span><span class="currency-unit">تومان</span>`;
 
+      // همگام‌سازی نوار خلاصه‌ی بالای تب بودجه ماه با حالت انتخاب‌شده در بانک من
+      document.getElementById('miniBankLabel').textContent = isPrioMode
+        ? 'پول آزاد در بانک من (🔥 فقط اولویت‌دارها)'
+        : 'پول آزاد در بانک من (کل هزینه‌ها)';
       const miniEl = document.getElementById('miniBankAmount');
       miniEl.classList.remove('positive', 'negative', 'neutral');
       miniEl.classList.add(stateClass);
-      miniEl.textContent = `${formatMoney(m.freeMoney)} تومان`;
+      miniEl.textContent = `${formatMoney(activeFree)} تومان`;
 
-      document.getElementById('bankHint').textContent =
-        m.effectiveIncome > 0
-          ? `بر اساس سبد درآمد (${formatMoney(m.baseIncome)} تومان)${m.withdrawnToman > 0 ? ' + برداشت پس‌انداز' : ''} منهای کل هزینه‌ها`
-          : 'منابع درآمد این ماه را اضافه کن تا پول آزاد محاسبه شود';
-
-      // به‌روزرسانی باکس مانده بعد از اولویت‌دارها
-      const prioStateClass = m.freeAfterPriority > 0 ? 'positive' : (m.freeAfterPriority < 0 ? 'negative' : 'neutral');
-      const prioValEl = document.getElementById('freeAfterPriorityValue');
-      prioValEl.classList.remove('positive', 'negative', 'neutral');
-      prioValEl.classList.add(prioStateClass);
-      prioValEl.innerHTML = `<span>${formatMoney(m.freeAfterPriority)}</span><span class="unit">تومان</span>`;
-      document.getElementById('priorityBankSub').textContent =
-        m.priorityCount > 0
-          ? `مجموع ${toPersianDigits(m.priorityCount)} مورد اولویت‌دار: ${formatMoney(m.priorityPlanned)} تومان`
-          : 'هنوز هزینه اولویت‌داری در بودجه انتخاب نشده';
+      if (m.effectiveIncome > 0) {
+        document.getElementById('bankHint').textContent = isPrioMode
+          ? `درآمد مؤثر (${formatMoney(m.effectiveIncome)} تومان) منهای ${toPersianDigits(m.priorityCount)} مورد اولویت‌دار`
+          : `بر اساس سبد درآمد (${formatMoney(m.baseIncome)} تومان)${m.withdrawnToman > 0 ? ' + برداشت پس‌انداز' : ''} منهای کل هزینه‌ها`;
+      } else {
+        document.getElementById('bankHint').textContent = 'منابع درآمد این ماه را اضافه کن تا پول آزاد محاسبه شود';
+      }
 
       document.getElementById('doneCountBadge').textContent =
         `${toPersianDigits(m.doneCount)} از ${toPersianDigits(m.totalCount)} انجام شد`;
 
-      document.getElementById('totalPlannedVal').textContent = formatMoney(m.totalPlanned);
-      document.getElementById('totalActualVal').textContent = formatMoney(m.totalActual);
-
       const actRemEl = document.getElementById('actualRemainingVal');
-      actRemEl.textContent = formatMoney(m.actualRemaining);
       actRemEl.classList.remove('green', 'red');
-      if (m.actualRemaining > 0) actRemEl.classList.add('green');
-      else if (m.actualRemaining < 0) actRemEl.classList.add('red');
+      if (isPrioMode) {
+        document.getElementById('sumLabel1').textContent = 'اولویت‌دارها';
+        document.getElementById('sumLabel2').textContent = 'غیراولویت‌دارها';
+        document.getElementById('sumLabel3').textContent = 'کل هزینه‌ها';
+        document.getElementById('totalPlannedVal').textContent = formatMoney(m.priorityPlanned);
+        document.getElementById('totalActualVal').textContent = formatMoney(m.nonPriorityPlanned);
+        actRemEl.textContent = formatMoney(m.totalPlanned);
+      } else {
+        document.getElementById('sumLabel1').textContent = 'برنامه‌ریزی‌شده';
+        document.getElementById('sumLabel2').textContent = 'خرج واقعی';
+        document.getElementById('sumLabel3').textContent = 'مانده واقعی';
+        document.getElementById('totalPlannedVal').textContent = formatMoney(m.totalPlanned);
+        document.getElementById('totalActualVal').textContent = formatMoney(m.totalActual);
+        actRemEl.textContent = formatMoney(m.actualRemaining);
+        if (m.actualRemaining > 0) actRemEl.classList.add('green');
+        else if (m.actualRemaining < 0) actRemEl.classList.add('red');
+      }
 
       document.getElementById('incomeTotalPill').textContent = `${formatMoney(m.baseIncome)} تومان`;
       document.getElementById('clearIncomeBtn').disabled = m.incomes.length === 0;
@@ -3667,14 +4016,55 @@
       }
     }
 
+    const CAKE_BAR_COLORS = ['#38BDF8', '#FB923C', '#A78BFA', '#F472B6', '#FBBF24', '#2DD4BF', '#60A5FA', '#F87171'];
+
     function renderBudgetCake(m) {
       const mode = state.cakeMode === 'actual' ? 'actual' : 'planned';
+      const isPrioBank = state.bankMode === 'priority';
       document.querySelectorAll('[data-cake-mode]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.cakeMode === mode);
       });
 
+      const mData = getCurrentMonthData();
       const income = m.effectiveIncome;
-      const spent = mode === 'actual' ? m.totalActual : m.totalPlanned;
+
+      // محاسبه سهم هر دسته بر اساس حالت انتخابی
+      const catShares = [];
+      let prioActualTotal = 0;
+      (mData.categories || []).forEach((cat, idx) => {
+        const st = getCategoryStats(cat);
+        let val = 0;
+        if (isPrioBank) {
+          if (!cat.isSavings && !cat.fromWishlist) {
+            if (st.hasItems) {
+              for (const it of (cat.items || [])) {
+                if (it.priority) {
+                  val += mode === 'actual' ? (Number(it.actual) || 0) : (Number(it.planned) || 0);
+                  prioActualTotal += Number(it.actual) || 0;
+                }
+              }
+            } else if (cat.priority) {
+              val = mode === 'actual' ? st.actual : st.planned;
+              prioActualTotal += st.actual;
+            }
+          }
+        } else {
+          val = mode === 'actual' ? st.actual : (cat.fromWishlist ? st.actual : st.planned);
+        }
+        if (val > 0) {
+          catShares.push({
+            name: cat.name,
+            emoji: cat.emoji || '🛍️',
+            val,
+            color: CAKE_BAR_COLORS[idx % CAKE_BAR_COLORS.length]
+          });
+        }
+      });
+      catShares.sort((a, b) => b.val - a.val);
+
+      const spent = isPrioBank
+        ? (mode === 'actual' ? prioActualTotal : m.priorityPlanned)
+        : (mode === 'actual' ? m.totalActual : m.totalPlanned);
       const left = income - spent;
       const circ = 289.03;
 
@@ -3684,9 +4074,13 @@
       const lblEl = document.getElementById('cakeCenterLabel');
       const spentDot = document.getElementById('cakeSpentDot');
       const billsRow = document.getElementById('moneyBillsRow');
+      const barsEl = document.getElementById('cakeCategoryBars');
 
       document.getElementById('cakeLeftAmount').textContent = `${formatMoney(left)} تومان`;
       document.getElementById('cakeSpentAmount').textContent = `${formatMoney(spent)} تومان`;
+      document.getElementById('cakeBreakdownTitle').textContent = isPrioBank
+        ? '📊 سهم دسته‌های اولویت‌دار از درآمد این ماه'
+        : '📊 سهم هر دسته از درآمد کل این ماه';
 
       pctEl.classList.remove('warn', 'over', 'neutral');
       spentArc.classList.remove('over');
@@ -3704,6 +4098,7 @@
         billsRow.innerHTML = Array.from({ length: 10 }, () =>
           '<div class="money-bill spent" aria-hidden="true">💵</div>'
         ).join('');
+        barsEl.innerHTML = `<p style="margin:2px 0 0; font-size:11.5px; color:var(--text-muted);">با ثبت درآمد، سهم درصدی هر دسته از درآمدت اینجا نمایش داده می‌شود.</p>`;
         return;
       }
 
@@ -3740,11 +4135,89 @@
         const isStillThere = idx < remainingBills;
         return `<div class="money-bill ${isStillThere ? '' : 'spent'}" aria-hidden="true">${isStillThere ? '💵' : '💸'}</div>`;
       }).join('');
+
+      // رندر نوارهای درصدی هر دسته نسبت به درآمد کل
+      if (!catShares.length) {
+        barsEl.innerHTML = `<p style="margin:2px 0 0; font-size:11.5px; color:var(--text-muted);">${isPrioBank ? 'هنوز هزینه‌ی اولویت‌داری ثبت نشده است.' : 'هنوز هزینه‌ای ثبت نشده است.'}</p>`;
+      } else {
+        let rowsHtml = catShares.map(item => {
+          const sharePct = Math.round((item.val / income) * 100);
+          const barW = Math.min(100, Math.max(2, sharePct));
+          return `
+            <div class="cake-cat-row">
+              <div class="cake-cat-top">
+                <span class="cake-cat-name">
+                  <span class="cake-cat-dot" style="background:${item.color};"></span>
+                  <span>${item.emoji}</span>
+                  <span>${escapeHtml(item.name)}</span>
+                </span>
+                <span class="cake-cat-vals">
+                  <span class="cake-cat-amount">${formatMoney(item.val)} تومان</span>
+                  <span class="cake-cat-pct">${toPersianDigits(sharePct)}٪</span>
+                </span>
+              </div>
+              <div class="cake-cat-track">
+                <div class="cake-cat-fill" style="width:${barW}%; background:${item.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (left > 0) {
+          rowsHtml += `
+            <div class="cake-cat-row">
+              <div class="cake-cat-top">
+                <span class="cake-cat-name">
+                  <span class="cake-cat-dot" style="background:var(--green-text);"></span>
+                  <span>💚</span>
+                  <span>پول آزاد باقی‌مانده</span>
+                </span>
+                <span class="cake-cat-vals">
+                  <span class="cake-cat-amount">${formatMoney(left)} تومان</span>
+                  <span class="cake-cat-pct green">${toPersianDigits(leftPct)}٪</span>
+                </span>
+              </div>
+              <div class="cake-cat-track">
+                <div class="cake-cat-fill" style="width:${Math.min(100, leftPct)}%; background:var(--green-text);"></div>
+              </div>
+            </div>
+          `;
+        }
+        barsEl.innerHTML = rowsHtml;
+      }
+    }
+
+    function getCategoryFilterHeadline(cat, st, filter) {
+      if (filter === 'priority') {
+        if (cat.isSavings || cat.fromWishlist) return { num: 0, tag: '(اولویت‌دار)' };
+        if (st.hasItems) {
+          const sum = (cat.items || []).reduce((acc, it) => acc + (it.priority ? (Number(it.planned) || 0) : 0), 0);
+          return { num: sum, tag: '(اولویت‌دار)' };
+        }
+        return { num: cat.priority ? st.planned : 0, tag: '(اولویت‌دار)' };
+      }
+      if (filter === 'non_priority') {
+        if (cat.isSavings || cat.fromWishlist) {
+          return { num: st.actual > 0 ? st.actual : st.planned, tag: '(غیراولویت‌دار)' };
+        }
+        if (st.hasItems) {
+          const sum = (cat.items || []).reduce((acc, it) => acc + (!it.priority ? (Number(it.planned) || 0) : 0), 0);
+          return { num: sum, tag: '(غیراولویت‌دار)' };
+        }
+        return { num: !cat.priority ? st.planned : 0, tag: '(غیراولویت‌دار)' };
+      }
+      const num = st.actual > 0 ? st.actual : st.planned;
+      const tag = st.actual > 0 ? '(واقعی)' : (st.planned > 0 ? '(برنامه)' : '');
+      return { num, tag };
     }
 
     function renderExpenseList() {
       const mData = getCurrentMonthData();
       const container = document.getElementById('expenseList');
+      const activeFilter = ['all', 'priority', 'non_priority'].includes(state.budgetFilter) ? state.budgetFilter : 'all';
+      document.querySelectorAll('[data-budget-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.budgetFilter === activeFilter);
+      });
 
       if (!mData.categories.length) {
         container.innerHTML = `
@@ -3833,14 +4306,17 @@
         const barWidth = Math.min(pct, 100);
         const fillClass = pct > 100 ? 'over' : (pct >= 85 && st.actual > 0 ? 'warn' : '');
 
-        // عدد قرمز واحد: وقتی واقعی وارد شود جایگزین برنامه‌ریزی‌شده می‌شود
-        const headlineNum = st.actual > 0 ? st.actual : st.planned;
-        const headlineTag = st.actual > 0 ? '(واقعی)' : (st.planned > 0 ? '(برنامه)' : '');
+        // عدد قرمز واحد مطابق فیلتر نمایشی تب بودجه (همه / اولویت‌دار / غیراولویت‌دار)
+        const hl = getCategoryFilterHeadline(cat, st, activeFilter);
+        const headlineNum = hl.num;
+        const headlineTag = hl.tag;
 
         let subDrawerHtml = '';
         if (cat.expanded) {
-          const itemsHtml = (cat.items || []).map(it => `
-            <div class="subitem-row ${it.priority && !it.done ? 'sub-priority' : ''} ${it.done ? 'sub-done' : ''}" data-sub-id="${it.id}">
+          const itemsHtml = (cat.items || []).map(it => {
+            const isDimmed = (activeFilter === 'priority' && !it.priority) || (activeFilter === 'non_priority' && !!it.priority);
+            return `
+            <div class="subitem-row ${it.priority && !it.done ? 'sub-priority' : ''} ${it.done ? 'sub-done' : ''} ${isDimmed ? 'sub-dimmed' : ''}" data-sub-id="${it.id}">
               <div class="subitem-head">
                 <div class="subitem-title-group">
                   <button type="button" class="done-check small ${it.done ? 'checked' : ''}" data-action="toggle-sub-done" aria-label="تیک انجام شد برای ${escapeHtml(it.name)}">✓</button>
@@ -3848,6 +4324,7 @@
                   ${it.priority && !it.done ? '<span class="priority-tag">🔥 اولویت‌دار</span>' : ''}
                 </div>
                 <div class="card-mini-actions">
+                  <button type="button" class="mini-icon-btn defer-btn" data-action="defer-sub" title="موکول به بعداً (سبد دلخواه)">↪️</button>
                   <button type="button" class="mini-icon-btn ${it.priority ? 'prio-active' : ''}" data-action="toggle-sub-priority" title="تغییر وضعیت اولویت‌دار">🔥</button>
                   <button type="button" class="mini-icon-btn danger" data-action="delete-sub" title="حذف زیرمورد">✕</button>
                 </div>
@@ -3869,7 +4346,8 @@
                 </div>
               </div>
             </div>
-          `).join('');
+          `;
+          }).join('');
 
           subDrawerHtml = `
             <div class="subitems-drawer">
@@ -3980,14 +4458,102 @@
       }).join('');
     }
 
+    function renderDeferredWishlist() {
+      const container = document.getElementById('deferredContainer');
+      const items = Array.isArray(state.deferredItems) ? state.deferredItems : [];
+      const currentMonthLabel = `${PERSIAN_MONTHS[state.currentMonth]} ${toPersianDigits(state.currentYear)}`;
+
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📋</div>
+            <p>هنوز موردی از بودجه‌ی ماه‌ها به بعداً موکول نشده.<br/>روی آیکون «↪️» کنار هر زیرمورد در بودجه ماه بزنی، اینجا دسته‌بندی‌شده نگهش می‌دارم.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // گروه‌بندی خودکار بر اساس نام دسته‌ی مبدأ (حتى دسته‌های ساخته‌ی کاربر)
+      const groupsMap = new Map();
+      items.forEach(item => {
+        const key = String(item.catName || 'سایر هزینه‌ها').trim() || 'سایر هزینه‌ها';
+        if (!groupsMap.has(key)) {
+          groupsMap.set(key, {
+            catName: key,
+            catEmoji: item.catEmoji || '🛍️',
+            items: [],
+            total: 0
+          });
+        }
+        const g = groupsMap.get(key);
+        g.items.push(item);
+        g.total += Number(item.planned) || 0;
+      });
+
+      container.innerHTML = Array.from(groupsMap.values()).map(g => {
+        const rowsHtml = g.items.map(it => {
+          const originStr = (it.fromMonth !== undefined && it.fromYear !== undefined && PERSIAN_MONTHS[it.fromMonth])
+            ? `از ${PERSIAN_MONTHS[it.fromMonth]} ${toPersianDigits(it.fromYear)}`
+            : '';
+          return `
+            <div class="deferred-item-row ${it.priority ? 'is-prio' : ''}" data-deferred-id="${it.id}">
+              <div class="deferred-item-top">
+                <div class="deferred-item-info">
+                  <div class="deferred-item-name">
+                    <span>${escapeHtml(it.name)}</span>
+                    ${it.priority ? '<span class="priority-tag">🔥 اولویت‌دار</span>' : ''}
+                  </div>
+                  <div class="deferred-item-meta">
+                    <span class="deferred-item-price">${(Number(it.planned) || 0) > 0 ? `${formatMoney(it.planned)} تومان` : 'بدون مبلغ'}</span>
+                    ${originStr ? `<span class="deferred-item-origin">• ${originStr}</span>` : ''}
+                  </div>
+                </div>
+                <button type="button" class="mini-icon-btn danger" data-defer-action="delete" title="حذف همیشگی">✕</button>
+              </div>
+              <button type="button" class="move-month-btn" data-defer-action="restore">
+                <span>➕</span>
+                <span>برگشت به «${escapeHtml(g.catName)}» در ${currentMonthLabel}</span>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="deferred-group-card">
+            <div class="deferred-group-head">
+              <div class="deferred-group-title">
+                <span>${g.catEmoji}</span>
+                <span>${escapeHtml(g.catName)}</span>
+              </div>
+              <span class="deferred-group-sum">${formatMoney(g.total)} تومان</span>
+            </div>
+            ${rowsHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
     function renderWishlist() {
+      const deferredLen = Array.isArray(state.deferredItems) ? state.deferredItems.length : 0;
+      const totalBadge = state.wishlist.length + deferredLen;
       const badge = document.getElementById('wishlistCountBadge');
-      if (state.wishlist.length > 0) {
-        badge.textContent = toPersianDigits(state.wishlist.length);
+      if (totalBadge > 0) {
+        badge.textContent = toPersianDigits(totalBadge);
         badge.classList.remove('hidden');
       } else {
         badge.classList.add('hidden');
       }
+
+      const subTab = state.wishlistSubTab === 'deferred' ? 'deferred' : 'wish';
+      document.getElementById('wishSubtabCount').textContent = toPersianDigits(state.wishlist.length);
+      document.getElementById('deferredSubtabCount').textContent = toPersianDigits(deferredLen);
+      document.querySelectorAll('[data-wish-subtab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.wishSubtab === subTab);
+      });
+      document.getElementById('wishSubtabPanel').classList.toggle('hidden', subTab !== 'wish');
+      document.getElementById('deferredSubtabPanel').classList.toggle('hidden', subTab !== 'deferred');
+
+      renderDeferredWishlist();
 
       const container = document.getElementById('wishlistContainer');
       const currentMonthLabel = `${PERSIAN_MONTHS[state.currentMonth]} ${toPersianDigits(state.currentYear)}`;
@@ -3996,7 +4562,7 @@
         container.innerHTML = `
           <div class="empty-state">
             <div class="empty-state-icon">✨</div>
-            <p>سبد دلخواهت فعلاً خالیه.<br/>هر چیزی که دلت می‌خواد تو ماه‌های آینده بخری بالا اضافه کن.</p>
+            <p>این بخش فعلاً خالیه.<br/>هر چیزی که دلت می‌خواد یه روزی بخری بالا اضافه کن.</p>
           </div>
         `;
         return;
@@ -4369,7 +4935,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 8,
+        version: 9,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -4403,6 +4969,7 @@
             ...imported,
             years: imported.years,
             wishlist: Array.isArray(imported.wishlist) ? imported.wishlist : [],
+            deferredItems: Array.isArray(imported.deferredItems) ? imported.deferredItems : [],
             savingsWithdrawals: Array.isArray(imported.savingsWithdrawals) ? imported.savingsWithdrawals : []
           };
           Object.keys(state.years).forEach(yKey => {
@@ -4435,8 +5002,10 @@
       const st = getCategoryStats(cat);
       const pct = st.planned > 0 ? Math.round((st.actual / st.planned) * 100) : (st.actual > 0 ? 100 : 0);
 
-      const headlineNum = st.actual > 0 ? st.actual : st.planned;
-      const headlineTag = st.actual > 0 ? '(واقعی)' : (st.planned > 0 ? '(برنامه)' : '');
+      const activeFilter = ['all', 'priority', 'non_priority'].includes(state.budgetFilter) ? state.budgetFilter : 'all';
+      const hl = getCategoryFilterHeadline(cat, st, activeFilter);
+      const headlineNum = hl.num;
+      const headlineTag = hl.tag;
 
       const numEl = cardEl.querySelector('[data-role="cat-headline-num"]');
       const tagEl = cardEl.querySelector('[data-role="cat-headline-tag"]');
@@ -4528,20 +5097,128 @@
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
 
-      // سبد درآمد ماه: افزودن منبع درآمد جدید
+      // سوییچ دوتایی بانک من (کل هزینه‌ها / فقط اولویت‌دارها)
+      document.getElementById('bankModeSwitch').addEventListener('click', e => {
+        const btn = e.target.closest('[data-bank-mode]');
+        if (!btn) return;
+        state.bankMode = btn.dataset.bankMode === 'priority' ? 'priority' : 'all';
+        saveState();
+        renderBankSummary(false);
+      });
+
+      // فیلتر نمایشی ۳ حالتی تب بودجه ماه
+      document.getElementById('budgetFilterBar').addEventListener('click', e => {
+        const btn = e.target.closest('[data-budget-filter]');
+        if (!btn) return;
+        state.budgetFilter = btn.dataset.budgetFilter;
+        saveState();
+        renderExpenseList();
+      });
+
+      // سوییچ دوتایی تب سبد دلخواه
+      document.getElementById('wishlistSubTabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-wish-subtab]');
+        if (!btn) return;
+        state.wishlistSubTab = btn.dataset.wishSubtab === 'deferred' ? 'deferred' : 'wish';
+        saveState();
+        renderWishlist();
+      });
+
+      // رویدادهای بخش موکول‌شده از بودجه (برگشت به ماه جاری یا حذف)
+      document.getElementById('deferredContainer').addEventListener('click', e => {
+        const row = e.target.closest('[data-deferred-id]');
+        if (!row) return;
+        const btn = e.target.closest('[data-defer-action]');
+        if (!btn) return;
+        const action = btn.dataset.deferAction;
+        const dId = row.dataset.deferredId;
+        if (!Array.isArray(state.deferredItems)) state.deferredItems = [];
+        const idx = state.deferredItems.findIndex(x => x.id === dId);
+        if (idx === -1) return;
+        const item = state.deferredItems[idx];
+
+        if (action === 'restore') {
+          const mData = getCurrentMonthData();
+          const targetName = String(item.catName || 'سایر هزینه‌ها').trim() || 'سایر هزینه‌ها';
+          let targetCat = (mData.categories || []).find(
+            c => !c.isSavings && !c.fromWishlist && String(c.name || '').trim() === targetName
+          );
+          if (!targetCat) {
+            targetCat = {
+              id: makeId(),
+              name: targetName,
+              emoji: item.catEmoji || '🛍️',
+              isSavings: false,
+              fromWishlist: false,
+              wishlistPriority: 'none',
+              planned: 0,
+              actual: 0,
+              done: false,
+              priority: false,
+              expanded: true,
+              items: [],
+              savingsPlanned: createEmptySavingsBag(),
+              savingsActual: createEmptySavingsBag()
+            };
+            mData.categories.push(targetCat);
+            mData.categories = keepSavingsLast(mData.categories);
+          }
+          if (!Array.isArray(targetCat.items)) targetCat.items = [];
+          targetCat.items.push({
+            id: makeId(),
+            name: item.name,
+            planned: Number(item.planned) || 0,
+            actual: 0,
+            done: false,
+            priority: !!item.priority
+          });
+          targetCat.expanded = true;
+          state.deferredItems.splice(idx, 1);
+          saveState();
+          renderBankSummary(false);
+          renderExpenseList();
+          renderWishlist();
+          renderDateStrip();
+          showToast(`«${item.name}» به «${targetName}» در ${PERSIAN_MONTHS[state.currentMonth]} برگشت ✓`);
+        } else if (action === 'delete') {
+          const removed = state.deferredItems.splice(idx, 1)[0];
+          saveState();
+          renderWishlist();
+          showToast(`«${removed.name}» حذف شد`, () => {
+            state.deferredItems.splice(idx, 0, removed);
+            saveState();
+            renderWishlist();
+          });
+        }
+      });
+
+      // سبد درآمد ماه: افزودن منبع درآمد جدید با پیش‌نمایش زنده عدد
       const newIncTitleEl = document.getElementById('newIncomeTitleInput');
       const newIncPlannedEl = document.getElementById('newIncomePlannedInput');
-      const newIncNoteEl = document.getElementById('newIncomeNoteInput');
+      const newIncLivePriceEl = document.getElementById('newIncomeLivePrice');
+      const newIncLiveHintEl = document.getElementById('newIncomeLiveHint');
 
+      function updateNewIncomeLivePreview() {
+        const val = parseMoney(newIncPlannedEl.value);
+        if (val > 0) {
+          newIncLivePriceEl.textContent = `${formatMoney(val)} تومان`;
+          newIncLiveHintEl.textContent = '';
+        } else {
+          newIncLivePriceEl.textContent = '';
+          newIncLiveHintEl.textContent = 'مبلغ را وارد کن تا خوانا نمایش داده شود';
+        }
+      }
+
+      newIncPlannedEl.addEventListener('input', updateNewIncomeLivePreview);
       newIncPlannedEl.addEventListener('blur', () => {
         const val = parseMoney(newIncPlannedEl.value);
         newIncPlannedEl.value = val > 0 ? formatMoney(val) : '';
+        updateNewIncomeLivePreview();
       });
 
       function submitNewIncome() {
         const title = newIncTitleEl.value.trim();
         const planned = parseMoney(newIncPlannedEl.value);
-        const note = newIncNoteEl.value.trim();
         if (!title) {
           showToast('عنوان درآمد را بنویس (مثلاً حقوق یا وام).');
           newIncTitleEl.focus();
@@ -4552,14 +5229,14 @@
         mData.incomes.push({
           id: makeId(),
           title,
-          note,
+          note: '',
           planned,
           actual: 0,
           status: 'pending'
         });
         newIncTitleEl.value = '';
         newIncPlannedEl.value = '';
-        newIncNoteEl.value = '';
+        updateNewIncomeLivePreview();
         saveState();
         renderBankSummary(true);
         renderDateStrip();
@@ -4567,7 +5244,7 @@
       }
 
       document.getElementById('addIncomeBtn').addEventListener('click', submitNewIncome);
-      [newIncTitleEl, newIncPlannedEl, newIncNoteEl].forEach(inp => {
+      [newIncTitleEl, newIncPlannedEl].forEach(inp => {
         inp.addEventListener('keydown', e => {
           if (e.key === 'Enter') {
             e.preventDefault();
@@ -4857,6 +5534,39 @@
           saveState();
           renderBankSummary(false);
           renderExpenseList();
+        } else if (action === 'defer-sub') {
+          const subRow = e.target.closest('.subitem-row');
+          if (!subRow) return;
+          const sIdx = (cat.items || []).findIndex(it => it.id === subRow.dataset.subId);
+          if (sIdx === -1) return;
+          const sub = cat.items.splice(sIdx, 1)[0];
+          if (!Array.isArray(state.deferredItems)) state.deferredItems = [];
+          const deferredObj = {
+            id: makeId(),
+            catName: cat.name,
+            catEmoji: cat.emoji || '🛍️',
+            name: sub.name,
+            planned: Number(sub.planned) || 0,
+            priority: !!sub.priority,
+            fromYear: state.currentYear,
+            fromMonth: state.currentMonth
+          };
+          state.deferredItems.unshift(deferredObj);
+          saveState();
+          renderBankSummary(false);
+          renderExpenseList();
+          renderWishlist();
+          renderDateStrip();
+          showToast(`«${sub.name}» به بخش موکول‌شده در سبد دلخواه رفت ↪️`, () => {
+            const dIdx = state.deferredItems.findIndex(x => x.id === deferredObj.id);
+            if (dIdx !== -1) state.deferredItems.splice(dIdx, 1);
+            cat.items.splice(sIdx, 0, sub);
+            saveState();
+            renderBankSummary(false);
+            renderExpenseList();
+            renderWishlist();
+            renderDateStrip();
+          });
         } else if (action === 'toggle-sub-priority') {
           const subRow = e.target.closest('.subitem-row');
           if (!subRow) return;
