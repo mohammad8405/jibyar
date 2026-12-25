@@ -1761,8 +1761,7 @@
       border-radius: var(--radius-md);
       padding: 14px;
       box-shadow: var(--shadow-sm);
-      transition: background var(--transition), border-color var(--transition);
-      animation: fadeSlideIn 0.2s ease;
+      transition: opacity 0.38s ease 0.14s, background 0.32s ease 0.12s, border-color 0.26s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
 
     @keyframes fadeSlideIn {
@@ -1776,13 +1775,249 @@
       100% { transform: scale(1); }
     }
 
+    @keyframes prioPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
     @keyframes smoothReveal {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .expense-card {
-      transition: opacity 0.42s ease 0.2s, background 0.35s ease 0.16s, border-color 0.25s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    .prio-pop {
+      animation: prioPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* =====================================================================
+       سیستم انیمیشن نرم سراسری (Sliding Pill + Enter/Exit + Tab/Year Motion)
+       ===================================================================== */
+    @keyframes rowEnter {
+      from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes yearSlideNext {
+      from { opacity: 0; transform: translateX(-10px) scale(0.94); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes yearSlidePrev {
+      from { opacity: 0; transform: translateX(10px) scale(0.94); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .row-enter {
+      animation: rowEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .row-exit {
+      overflow: hidden !important;
+      pointer-events: none !important;
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.26s cubic-bezier(0.22, 1, 0.36, 1), margin 0.26s ease, padding 0.26s ease, border-width 0.22s ease !important;
+      opacity: 0 !important;
+      max-height: 0 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-width: 0 !important;
+    }
+
+    .row-exit.exit-defer {
+      transform: translateX(-26px) scale(0.95) !important;
+    }
+
+    .row-exit.exit-delete {
+      transform: scale(0.93) !important;
+    }
+
+    .tab-animate-in {
+      animation: tabFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .year-anim-next {
+      animation: yearSlideNext 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .year-anim-prev {
+      animation: yearSlidePrev 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* نشانگر لغزنده (Sliding Pill) برای تمام سوییچ‌ها، تب‌ها و نوار ماه‌ها */
+    .has-sliding-pill {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .has-sliding-pill > button {
+      position: relative;
+      z-index: 1;
+    }
+
+    .has-sliding-pill > button.active,
+    .has-sliding-pill > button.active-none,
+    .has-sliding-pill > button.active-medium,
+    .has-sliding-pill > button.active-high {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .sliding-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      will-change: transform, width;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s ease, background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, opacity 0.2s ease;
+    }
+
+    .sliding-pill.no-anim {
+      transition: none !important;
+    }
+
+    .sliding-pill.tone-sky {
+      background: var(--sky-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.14);
+    }
+
+    .sliding-pill.tone-red {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.14);
+    }
+
+    .sliding-pill.tone-orange {
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.16);
+    }
+
+    .sliding-pill.tone-surface {
+      background: var(--surface);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sliding-pill.tone-month {
+      background: linear-gradient(135deg, var(--sky), #0EA5E9);
+      border-color: transparent;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28);
+    }
+
+    .sliding-pill.tone-nav {
+      background: var(--sky-soft);
+      border-color: rgba(56, 189, 248, 0.32);
+      border-radius: 14px;
+    }
+
+    .income-item {
+      transition: background 0.28s ease, border-color 0.28s ease, opacity 0.28s ease, transform 0.24s ease;
+    }
+
+    .income-status-badge {
+      transition: background 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+    }
+
+    /* انیمیشن نرم کشویی (Accordion) برای زیرموردها، فرم افزودن زیرمورد، کارت پس‌انداز و موارد بیشتر */
+    .collapsible-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin 0.26s ease;
+    }
+
+    .collapsible-wrap.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .collapsible-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .savings-collapse-wrap {
+      margin-top: 0;
+    }
+
+    .savings-collapse-wrap.open {
+      margin-top: 2px;
+    }
+
+    .savings-collapse-wrap .collapsible-inner {
+      padding: 2px;
+    }
+
+    /* دکمه باز/بسته کردن موارد بیشتر (لینک و توضیحات) در سبد دلخواه */
+    .wish-more-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky-text);
+      background: var(--sky-soft);
+      border: 1px dashed var(--sky);
+      border-radius: 11px;
+      padding: 6px 11px;
+      width: fit-content;
+      transition: all 0.2s ease;
+    }
+
+    .wish-more-toggle:hover {
+      filter: brightness(0.97);
+    }
+
+    .wish-more-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+    }
+
+    .wish-card-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 6px 0 8px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 7px 10px;
+      word-break: break-word;
+    }
+
+    .wish-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--sky-text);
+      background: var(--sky-soft);
+      border: 1px solid var(--sky);
+      border-radius: 999px;
+      padding: 4px 11px;
+      text-decoration: none;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .wish-link-pill:hover {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
     }
 
     .expense-card.is-done {
@@ -2098,7 +2333,7 @@
     }
 
     .subitems-drawer {
-      animation: smoothReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-top: 2px;
     }
 
     .subitem-row {
@@ -2389,7 +2624,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      animation: fadeSlideIn 0.2s ease;
+      transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease;
     }
 
     .wishlist-card-top {
@@ -3233,6 +3468,18 @@
               </div>
               <span class="wishlist-live-price" id="wishlistLivePrice"></span>
             </div>
+            <button type="button" class="wish-more-toggle" id="toggleWishMoreBtn" aria-expanded="false">
+              <span>🔗</span>
+              <span>افزودن لینک خرید یا توضیحات (اختیاری)</span>
+            </button>
+            <div class="collapsible-wrap" id="wishMoreWrap">
+              <div class="collapsible-inner">
+                <div class="wish-more-fields">
+                  <input type="url" class="text-input compact" id="wishlistLinkInput" placeholder="🔗 لینک صفحه خرید (مثلاً دیجی‌کالا...)" dir="ltr" autocomplete="off" />
+                  <input type="text" class="text-input compact" id="wishlistNoteInput" placeholder="📝 توضیحات کوتاه (اختیاری)" autocomplete="off" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -3369,13 +3616,21 @@
           <span class="input-unit">تومان</span>
         </div>
       </div>
-      <div class="field-group">
+      <div class="field-group" style="margin-bottom: 10px;">
         <span class="field-label">سطح اولویت</span>
         <div class="wishlist-prio-switch" id="editWishPrioSwitch">
           <button type="button" class="wishlist-prio-btn" data-edit-wish-prio="none">⚪ عادی</button>
           <button type="button" class="wishlist-prio-btn" data-edit-wish-prio="medium">🟠 متوسط</button>
           <button type="button" class="wishlist-prio-btn" data-edit-wish-prio="high">🔥 بالا</button>
         </div>
+      </div>
+      <div class="field-group" style="margin-bottom: 10px;">
+        <label class="field-label" for="wishEditLink">🔗 لینک خرید (اختیاری — روی کارت فقط دکمه‌اش نمایش داده می‌شود)</label>
+        <input type="url" class="text-input" id="wishEditLink" placeholder="https://..." dir="ltr" autocomplete="off" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="wishEditNote">📝 توضیحات کوتاه (اختیاری)</label>
+        <input type="text" class="text-input" id="wishEditNote" placeholder="مثلاً رنگ مشکی، سایز ۴۲..." autocomplete="off" />
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-secondary" data-close-modal="wishlistEditModal">انصراف</button>
@@ -3583,6 +3838,8 @@
         isSavings: isSav,
         fromWishlist: !!spec.fromWishlist,
         wishlistPriority: normalizeWishPriority(spec.wishlistPriority),
+        wishlistNote: String(spec.wishlistNote || '').trim(),
+        wishlistLink: sanitizeExternalUrl(spec.wishlistLink || ''),
         planned: 0,
         actual: 0,
         done: false,
@@ -3605,8 +3862,106 @@
     /* =====================================================================
        ۲. وضعیت برنامه (State) و ذخیره‌سازی امن در localStorage
        ===================================================================== */
+    function sanitizeExternalUrl(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (/^(javascript|data|vbscript):/i.test(s)) return '';
+      if (/^https?:\/\//i.test(s)) return s;
+      return 'https://' + s;
+    }
+
+    // =========================================================================
+    // ابزارهای انیمیشن نرم سراسری: نشانگر لغزنده (Sliding Pill) و خروج نرم ردیف
+    // =========================================================================
+    function syncSlidingPill(container, activeEl, toneClass = 'tone-sky', instant = false) {
+      if (!container) return;
+      if (!container.classList.contains('has-sliding-pill')) {
+        container.classList.add('has-sliding-pill');
+      }
+      let pill = container.querySelector(':scope > .sliding-pill');
+      if (!pill) {
+        pill = document.createElement('span');
+        pill.className = 'sliding-pill no-anim';
+        pill.setAttribute('aria-hidden', 'true');
+        container.prepend(pill);
+      }
+      if (!activeEl || container.offsetParent === null || activeEl.offsetWidth === 0) {
+        pill.style.opacity = '0';
+        return;
+      }
+      const isFirstPaint = !pill.dataset.initialized;
+      if (instant || isFirstPaint) {
+        pill.classList.add('no-anim');
+      } else {
+        pill.classList.remove('no-anim');
+      }
+      pill.className = `sliding-pill ${toneClass}${(instant || isFirstPaint) ? ' no-anim' : ''}`;
+      pill.style.opacity = '1';
+      pill.style.width = `${activeEl.offsetWidth}px`;
+      pill.style.height = `${activeEl.offsetHeight}px`;
+      pill.style.transform = `translate3d(${activeEl.offsetLeft}px, ${activeEl.offsetTop}px, 0)`;
+      pill.dataset.initialized = '1';
+      if (instant || isFirstPaint) {
+        void pill.offsetWidth;
+        pill.classList.remove('no-anim');
+      }
+    }
+
+    function syncAllSlidingPills(instant = false) {
+      const navInner = document.querySelector('.bottom-nav-inner');
+      if (navInner) {
+        syncSlidingPill(navInner, navInner.querySelector('.nav-tab.active'), 'tone-nav', instant);
+      }
+      const monthsBar = document.getElementById('monthsBar');
+      if (monthsBar) {
+        syncSlidingPill(monthsBar, monthsBar.querySelector('.month-pill.active'), 'tone-month', instant);
+      }
+      const bfBar = document.getElementById('budgetFilterBar');
+      if (bfBar) {
+        const activeBf = bfBar.querySelector('.budget-filter-btn.active');
+        const bfTone = activeBf && activeBf.dataset.budgetFilter === 'priority' ? 'tone-red' : 'tone-sky';
+        syncSlidingPill(bfBar, activeBf, bfTone, instant);
+      }
+      const bmBar = document.getElementById('bankModeSwitch');
+      if (bmBar) {
+        const activeBm = bmBar.querySelector('.bank-mode-btn.active');
+        const bmTone = activeBm && activeBm.dataset.bankMode === 'priority' ? 'tone-red' : 'tone-sky';
+        syncSlidingPill(bmBar, activeBm, bmTone, instant);
+      }
+      const cakeBar = document.querySelector('.cake-mode-switch');
+      if (cakeBar) {
+        syncSlidingPill(cakeBar, cakeBar.querySelector('.cake-mode-btn.active'), 'tone-surface', instant);
+      }
+      const wsBar = document.getElementById('wishlistSubTabs');
+      if (wsBar) {
+        syncSlidingPill(wsBar, wsBar.querySelector('.wishlist-subtab-btn.active'), 'tone-sky', instant);
+      }
+      ['newWishPrioSwitch', 'editWishPrioSwitch'].forEach(id => {
+        const sw = document.getElementById(id);
+        if (!sw) return;
+        const activeP = sw.querySelector('.active-high, .active-medium, .active-none');
+        let tone = 'tone-surface';
+        if (activeP && activeP.classList.contains('active-high')) tone = 'tone-red';
+        else if (activeP && activeP.classList.contains('active-medium')) tone = 'tone-orange';
+        syncSlidingPill(sw, activeP, tone, instant);
+      });
+    }
+
+    function animateRowExit(el, variantClass, onDone) {
+      if (!el) {
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
+      el.style.maxHeight = `${el.scrollHeight}px`;
+      void el.offsetHeight;
+      el.classList.add('row-exit', variantClass || 'exit-delete');
+      setTimeout(() => {
+        if (typeof onDone === 'function') onDone();
+      }, 240);
+    }
+
     let state = {
-      version: 11,
+      version: 13,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -3669,6 +4024,8 @@
           isSavings: isSav,
           fromWishlist: !!c.fromWishlist,
           wishlistPriority: normalizeWishPriority(c.wishlistPriority),
+          wishlistNote: String(c.wishlistNote || '').trim(),
+          wishlistLink: sanitizeExternalUrl(c.wishlistLink || ''),
           planned: Number(c.planned) || 0,
           actual: Number(c.actual) || 0,
           done: !!c.done,
@@ -3976,13 +4333,13 @@
 
       for (const c of cats) {
         const st = getCategoryStats(c);
-        // قانون مهم: آیتم‌های منتقل‌شده از سبد دلخواه فقط وقتی مبلغ واقعی براشون ثبت شه از بانک من کم می‌شن
-        totalPlanned += c.fromWishlist ? st.actual : st.planned;
+        // همه کارت‌های بودجه (از جمله موارد منتقل‌شده از سبد دلخواه) طبق مبلغ برنامه‌ریزی‌شده حساب می‌شوند
+        totalPlanned += st.planned;
         totalActual += st.actual;
         if (st.done) doneCount += 1;
 
-        // محاسبه‌ی جداگانه‌ی هزینه‌های اولویت‌دار (زیرموردهای اولویت‌دار + دسته‌های مستقل اولویت‌دار)
-        if (!c.isSavings && !c.fromWishlist) {
+        // محاسبه‌ی جداگانه‌ی هزینه‌های اولویت‌دار (زیرموردهای اولویت‌دار + دسته‌های مستقل اولویت‌دار شامل موارد سبد دلخواه)
+        if (!c.isSavings) {
           if (st.hasItems) {
             for (const it of (c.items || [])) {
               if (it.priority) {
@@ -4037,23 +4394,45 @@
       if (meta) meta.setAttribute('content', isDark ? '#0D1726' : '#38BDF8');
     }
 
-    function renderDateStrip() {
-      document.getElementById('yearLabel').textContent = toPersianDigits(state.currentYear);
-      document.getElementById('currentPeriodBadge').textContent =
-        `${PERSIAN_MONTHS[state.currentMonth]} ${toPersianDigits(state.currentYear)}`;
+    function renderDateStrip(yearAnimDir = null) {
+      const yearEl = document.getElementById('yearLabel');
+      const badgeEl = document.getElementById('currentPeriodBadge');
+      yearEl.textContent = toPersianDigits(state.currentYear);
+      badgeEl.textContent = `${PERSIAN_MONTHS[state.currentMonth]} ${toPersianDigits(state.currentYear)}`;
+
+      if (yearAnimDir) {
+        const cls = yearAnimDir === 'next' ? 'year-anim-next' : 'year-anim-prev';
+        [yearEl, badgeEl].forEach(el => {
+          el.classList.remove('year-anim-next', 'year-anim-prev');
+          void el.offsetWidth;
+          el.classList.add(cls);
+        });
+      }
 
       const bar = document.getElementById('monthsBar');
       const yearObj = state.years[String(state.currentYear)] || {};
-      bar.innerHTML = PERSIAN_MONTHS.map((mName, idx) => {
+      let pills = bar.querySelectorAll('.month-pill');
+      if (pills.length !== PERSIAN_MONTHS.length) {
+        bar.innerHTML = PERSIAN_MONTHS.map((mName, idx) =>
+          `<button type="button" class="month-pill" data-month-idx="${idx}">${mName}</button>`
+        ).join('');
+        pills = bar.querySelectorAll('.month-pill');
+      }
+
+      pills.forEach((btn, idx) => {
         const isActive = idx === state.currentMonth;
         const hasData = monthHasMeaningfulData(yearObj[String(idx)], state.currentYear, idx);
-        return `<button type="button" class="month-pill ${isActive ? 'active' : ''} ${hasData ? 'has-data' : ''}" data-month-idx="${idx}">${mName}</button>`;
-      }).join('');
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('has-data', hasData);
+      });
 
       const activeBtn = bar.querySelector('.month-pill.active');
       if (activeBtn) {
-        const targetLeft = activeBtn.offsetLeft - (bar.clientWidth / 2) + (activeBtn.clientWidth / 2);
-        bar.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        requestAnimationFrame(() => {
+          syncSlidingPill(bar, activeBtn, 'tone-month', false);
+          const targetLeft = activeBtn.offsetLeft - (bar.clientWidth / 2) + (activeBtn.clientWidth / 2);
+          bar.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        });
       }
     }
 
@@ -4284,7 +4663,7 @@
         const st = getCategoryStats(cat);
         let val = 0;
         if (isPrioBank) {
-          if (!cat.isSavings && !cat.fromWishlist) {
+          if (!cat.isSavings) {
             if (st.hasItems) {
               for (const it of (cat.items || [])) {
                 if (it.priority) {
@@ -4298,7 +4677,7 @@
             }
           }
         } else {
-          val = mode === 'actual' ? st.actual : (cat.fromWishlist ? st.actual : st.planned);
+          val = mode === 'actual' ? st.actual : st.planned;
         }
         if (val > 0) {
           catShares.push({
@@ -4438,7 +4817,7 @@
 
     function getCategoryFilterHeadline(cat, st, filter) {
       if (filter === 'priority') {
-        if (cat.isSavings || cat.fromWishlist) return { num: 0, tag: '(اولویت‌دار)' };
+        if (cat.isSavings) return { num: 0, tag: '(اولویت‌دار)' };
         if (st.hasItems) {
           const sum = (cat.items || []).reduce((acc, it) => acc + (it.priority ? (Number(it.planned) || 0) : 0), 0);
           return { num: sum, tag: '(اولویت‌دار)' };
@@ -4446,7 +4825,7 @@
         return { num: cat.priority ? st.planned : 0, tag: '(اولویت‌دار)' };
       }
       if (filter === 'non_priority') {
-        if (cat.isSavings || cat.fromWishlist) {
+        if (cat.isSavings) {
           return { num: st.actual > 0 ? st.actual : st.planned, tag: '(غیراولویت‌دار)' };
         }
         if (st.hasItems) {
@@ -4458,6 +4837,51 @@
       const num = st.actual > 0 ? st.actual : st.planned;
       const tag = st.actual > 0 ? '(واقعی)' : (st.planned > 0 ? '(برنامه)' : '');
       return { num, tag };
+    }
+
+    function buildSubitemHeadHtml(cat, it, isEditingSub) {
+      if (isEditingSub) {
+        return `
+          <div class="subitem-edit-row">
+            <input type="text" class="income-title-edit-input" data-role="edit-sub-name" value="${escapeHtml(it.name)}" placeholder="عنوان جدید زیرمورد" autocomplete="off" />
+            <button type="button" class="income-title-save-btn" data-action="save-sub-name">✓ ثبت</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="subitem-title-group">
+          <button type="button" class="done-check small ${it.done ? 'checked' : ''}" data-action="toggle-sub-done" aria-label="تیک انجام شد برای ${escapeHtml(it.name)}">✓</button>
+          <span class="subitem-name">${escapeHtml(it.name)}</span>
+          <button type="button" class="sub-prio-pill ${it.priority ? 'active' : ''}" data-action="toggle-sub-priority" title="${it.priority ? 'برداشتن اولویت' : 'اولویت‌دار کردن'}">${it.priority ? '🔥 اولویت‌دار' : '🔥'}</button>
+        </div>
+        <div class="card-mini-actions">
+          <button type="button" class="mini-icon-btn" data-action="edit-sub-name" title="ویرایش عنوان زیرمورد">✏️</button>
+          <button type="button" class="mini-icon-btn defer-btn" data-action="defer-sub" title="موکول به بعداً (سبد دلخواه)">↪️</button>
+          <button type="button" class="mini-icon-btn danger" data-action="delete-sub" title="حذف زیرمورد">✕</button>
+        </div>
+      `;
+    }
+
+    function buildQuickAddHtml(isOpen) {
+      return `
+        <div class="collapsible-wrap ${isOpen ? 'open' : ''}" data-role="quick-add-wrap">
+          <div class="collapsible-inner">
+            <div class="subitem-quick-add" style="margin-top: 8px;">
+              <div class="subitem-quick-col">
+                <input type="text" class="text-input compact" data-role="new-sub-name" placeholder="عنوان زیرمورد (مثلاً قسط اول)" autocomplete="off" />
+                <div class="money-input-wrap">
+                  <input type="text" inputmode="numeric" class="money-input compact" data-role="new-sub-planned" placeholder="مبلغ برنامه (اختیاری)" autocomplete="off" />
+                  <span class="input-unit">تومان</span>
+                </div>
+              </div>
+              <div class="subitem-quick-col">
+                <button type="button" class="priority-toggle-btn" data-action="toggle-new-sub-priority" data-priority="false">🔥 اولویت‌دار</button>
+                <button type="button" class="btn-primary" style="height: 36px; padding: 0 10px; font-size: 12px; width: 100%;" data-action="add-sub-submit">+ افزودن</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderExpenseList() {
@@ -4474,9 +4898,7 @@
         savToggleBtn.setAttribute('aria-pressed', state.showSavingsCard ? 'true' : 'false');
       }
 
-      const visibleCategories = mData.categories.filter(cat => !cat.isSavings || !!state.showSavingsCard);
-
-      if (!visibleCategories.length) {
+      if (!mData.categories.length) {
         container.innerHTML = `
           <div class="empty-state">
             <div class="empty-state-icon">🌤️</div>
@@ -4489,7 +4911,7 @@
         return;
       }
 
-      container.innerHTML = visibleCategories.map(cat => {
+      container.innerHTML = mData.categories.map(cat => {
         const st = getCategoryStats(cat);
 
         // =============================================================
@@ -4535,23 +4957,27 @@
           }).join('');
 
           return `
-            <article class="expense-card is-savings ${st.done ? 'is-done' : ''}" data-cat-id="${cat.id}">
-              <div class="expense-top">
-                <div class="expense-main-info">
-                  <button type="button" class="done-check parent-check ${st.done ? 'checked' : ''}" data-action="toggle-done" aria-label="تیک انجام شد برای پس‌انداز">✓</button>
-                  <div class="cat-name-wrap">
-                    <span class="savings-name-glow"><span>${cat.emoji || '🏦'}</span><span>${escapeHtml(cat.name)}</span></span>
-                    <div class="cat-meta-badges">
-                      ${st.done ? '<span class="done-tag">انجام شد ✓</span>' : ''}
+            <div class="collapsible-wrap savings-collapse-wrap ${state.showSavingsCard ? 'open' : ''}" id="savingsCardCollapseWrap">
+              <div class="collapsible-inner">
+                <article class="expense-card is-savings ${st.done ? 'is-done' : ''}" data-cat-id="${cat.id}">
+                  <div class="expense-top">
+                    <div class="expense-main-info">
+                      <button type="button" class="done-check parent-check ${st.done ? 'checked' : ''}" data-action="toggle-done" aria-label="تیک انجام شد برای پس‌انداز">✓</button>
+                      <div class="cat-name-wrap">
+                        <span class="savings-name-glow"><span>${cat.emoji || '🏦'}</span><span>${escapeHtml(cat.name)}</span></span>
+                        <div class="cat-meta-badges">
+                          ${st.done ? '<span class="done-tag">انجام شد ✓</span>' : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-mini-actions">
+                      <button type="button" class="mini-icon-btn" data-action="edit-cat" title="ویرایش نام و ایموجی">✏️</button>
                     </div>
                   </div>
-                </div>
-                <div class="card-mini-actions">
-                  <button type="button" class="mini-icon-btn" data-action="edit-cat" title="ویرایش نام و ایموجی">✏️</button>
-                </div>
+                  <div class="savings-assets-list">${rowsHtml}</div>
+                </article>
               </div>
-              <div class="savings-assets-list">${rowsHtml}</div>
-            </article>
+            </div>
           `;
         }
 
@@ -4568,31 +4994,14 @@
         const headlineTag = hl.tag;
 
         const showQuickAdd = activeAddSubCatId === cat.id;
-        let subDrawerHtml = '';
-        if (cat.expanded || showQuickAdd) {
-          const itemsHtml = (cat.items || []).map(it => {
-            const isDimmed = (activeFilter === 'priority' && !it.priority) || (activeFilter === 'non_priority' && !!it.priority);
-            const isEditingSub = editingSubKey === `${cat.id}::${it.id}`;
-            return `
+        const isDrawerOpen = !!(cat.expanded || showQuickAdd);
+        const itemsHtml = (cat.items || []).map(it => {
+          const isDimmed = (activeFilter === 'priority' && !it.priority) || (activeFilter === 'non_priority' && !!it.priority);
+          const isEditingSub = editingSubKey === `${cat.id}::${it.id}`;
+          return `
             <div class="subitem-row ${it.priority && !it.done ? 'sub-priority' : ''} ${it.done ? 'sub-done' : ''} ${isDimmed ? 'sub-dimmed' : ''}" data-sub-id="${it.id}">
               <div class="subitem-head">
-                ${isEditingSub ? `
-                  <div class="subitem-edit-row">
-                    <input type="text" class="income-title-edit-input" data-role="edit-sub-name" value="${escapeHtml(it.name)}" placeholder="عنوان جدید زیرمورد" autocomplete="off" />
-                    <button type="button" class="income-title-save-btn" data-action="save-sub-name">✓ ثبت</button>
-                  </div>
-                ` : `
-                  <div class="subitem-title-group">
-                    <button type="button" class="done-check small ${it.done ? 'checked' : ''}" data-action="toggle-sub-done" aria-label="تیک انجام شد برای ${escapeHtml(it.name)}">✓</button>
-                    <span class="subitem-name">${escapeHtml(it.name)}</span>
-                    <button type="button" class="sub-prio-pill ${it.priority ? 'active' : ''}" data-action="toggle-sub-priority" title="${it.priority ? 'برداشتن اولویت' : 'اولویت‌دار کردن'}">${it.priority ? '🔥 اولویت‌دار' : '🔥'}</button>
-                  </div>
-                  <div class="card-mini-actions">
-                    <button type="button" class="mini-icon-btn" data-action="edit-sub-name" title="ویرایش عنوان زیرمورد">✏️</button>
-                    <button type="button" class="mini-icon-btn defer-btn" data-action="defer-sub" title="موکول به بعداً (سبد دلخواه)">↪️</button>
-                    <button type="button" class="mini-icon-btn danger" data-action="delete-sub" title="حذف زیرمورد">✕</button>
-                  </div>
-                `}
+                ${buildSubitemHeadHtml(cat, it, isEditingSub)}
               </div>
               <div class="subitem-inputs">
                 <div class="field-group">
@@ -4612,31 +5021,20 @@
               </div>
             </div>
           `;
-          }).join('');
+        }).join('');
 
-          subDrawerHtml = `
-            <div class="subitems-drawer">
-              ${itemsHtml}
-              ${showQuickAdd ? `
-                <div class="subitem-quick-add">
-                  <div class="subitem-quick-col">
-                    <input type="text" class="text-input compact" data-role="new-sub-name" placeholder="عنوان زیرمورد (مثلاً قسط اول)" autocomplete="off" />
-                    <div class="money-input-wrap">
-                      <input type="text" inputmode="numeric" class="money-input compact" data-role="new-sub-planned" placeholder="مبلغ برنامه (اختیاری)" autocomplete="off" />
-                      <span class="input-unit">تومان</span>
-                    </div>
-                  </div>
-                  <div class="subitem-quick-col">
-                    <button type="button" class="priority-toggle-btn" data-action="toggle-new-sub-priority" data-priority="false">🔥 اولویت‌دار</button>
-                    <button type="button" class="btn-primary" style="height: 36px; padding: 0 10px; font-size: 12px; width: 100%;" data-action="add-sub-submit">+ افزودن</button>
-                  </div>
-                </div>
-              ` : ''}
+        const subDrawerHtml = `
+          <div class="collapsible-wrap ${isDrawerOpen ? 'open' : ''}" data-role="subitems-collapse">
+            <div class="collapsible-inner">
+              <div class="subitems-drawer">
+                ${itemsHtml}
+                ${buildQuickAddHtml(showQuickAdd)}
+              </div>
             </div>
-          `;
-        }
+          </div>
+        `;
 
-        const isStandalonePriority = !cat.fromWishlist && !st.hasItems && !!cat.priority;
+        const isStandalonePriority = !st.hasItems && !!cat.priority;
         return `
           <article class="expense-card ${isStandalonePriority ? 'cat-priority' : ''} ${st.done ? 'is-done' : ''}" data-cat-id="${cat.id}">
             <div class="expense-top">
@@ -4656,7 +5054,7 @@
                 </div>
               </div>
               <div class="card-mini-actions">
-                ${!cat.fromWishlist && !st.hasItems ? `<button type="button" class="mini-icon-btn ${cat.priority ? 'prio-active' : ''}" data-action="toggle-cat-priority" title="تغییر وضعیت اولویت‌دار">🔥</button>` : ''}
+                ${!st.hasItems ? `<button type="button" class="mini-icon-btn ${cat.priority ? 'prio-active' : ''}" data-action="toggle-cat-priority" title="تغییر وضعیت اولویت‌دار">🔥</button>` : ''}
                 <button type="button" class="mini-icon-btn" data-action="edit-cat" title="ویرایش نام و ایموجی">✏️</button>
                 <button type="button" class="mini-icon-btn danger" data-action="delete-cat" title="حذف دسته">🗑️</button>
               </div>
@@ -4667,19 +5065,20 @@
               <span class="cat-headline-num" data-role="cat-headline-num">${formatMoney(headlineNum)}</span>
               <span class="cat-headline-unit">تومان</span>
               <span class="cat-headline-tag" data-role="cat-headline-tag">${headlineTag}</span>
+              ${cat.fromWishlist && cat.wishlistLink ? `<a class="wish-link-pill" href="${escapeHtml(cat.wishlistLink)}" target="_blank" rel="noopener noreferrer" style="margin-right:auto;"><span>🔗</span><span>لینک خرید</span></a>` : ''}
             </div>
 
             ${!st.hasItems ? `
               <div class="expense-inputs">
                 <div class="field-group">
-                  <label class="field-label">${cat.fromWishlist ? 'قیمت حدودی' : 'برنامه‌ریزی‌شده'}</label>
+                  <label class="field-label">برنامه‌ریزی‌شده</label>
                   <div class="money-input-wrap">
                     <input type="text" inputmode="numeric" class="money-input" data-field="planned" value="${st.planned > 0 ? formatMoney(st.planned) : ''}" placeholder="۰" autocomplete="off" />
                     <span class="input-unit">تومان</span>
                   </div>
                 </div>
                 <div class="field-group">
-                  <label class="field-label">${cat.fromWishlist ? 'مبلغ واقعی (کسر از بانک)' : 'مبلغ واقعی'}</label>
+                  <label class="field-label">مبلغ واقعی</label>
                   <div class="money-input-wrap">
                     <input type="text" inputmode="numeric" class="money-input" data-field="actual" value="${st.actual > 0 ? formatMoney(st.actual) : ''}" placeholder="۰" autocomplete="off" />
                     <span class="input-unit">تومان</span>
@@ -4870,6 +5269,8 @@
               </div>
             </div>
 
+            ${item.note ? `<div class="wish-card-note">${escapeHtml(item.note)}</div>` : ''}
+
             <!-- قیمت حدودی به رنگ آبی + سوییچ ۳ آیکونی اولویت -->
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
               <div class="wishlist-blue-amount" style="margin:0;">
@@ -4885,11 +5286,12 @@
               </div>
             </div>
 
-            <div class="wishlist-card-footer">
-              <button type="button" class="move-month-btn" data-action="move-to-month">
+            <div class="wishlist-card-footer" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="move-month-btn" data-action="move-to-month" style="flex:1;">
                 <span>➕</span>
                 <span>اضافه به بودجه ${currentMonthLabel}</span>
               </button>
+              ${item.link ? `<a class="wish-link-pill" href="${escapeHtml(sanitizeExternalUrl(item.link))}" target="_blank" rel="noopener noreferrer"><span>🔗</span><span>لینک خرید</span></a>` : ''}
             </div>
           </article>
         `;
@@ -4976,7 +5378,14 @@
       if (!tabs[state.activeTab]) state.activeTab = 'budget';
 
       Object.entries(tabs).forEach(([key, el]) => {
-        el.classList.toggle('hidden', key !== state.activeTab);
+        const isTarget = key === state.activeTab;
+        const wasHidden = el.classList.contains('hidden');
+        el.classList.toggle('hidden', !isTarget);
+        if (isTarget && wasHidden) {
+          el.classList.remove('tab-animate-in');
+          void el.offsetWidth;
+          el.classList.add('tab-animate-in');
+        }
       });
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
@@ -4984,6 +5393,7 @@
       if (state.activeTab === 'archive') renderArchive();
       if (state.activeTab === 'wishlist') renderWishlist();
       if (state.activeTab === 'bank') renderBankSummary(true);
+      requestAnimationFrame(() => syncAllSlidingPills(false));
     }
 
     function renderAll() {
@@ -4994,7 +5404,12 @@
       renderWishlist();
       renderActiveTab();
       updateLastBackupNote();
+      requestAnimationFrame(() => syncAllSlidingPills(true));
     }
+
+    window.addEventListener('resize', () => {
+      syncAllSlidingPills(true);
+    });
 
     function escapeHtml(str) {
       return String(str || '')
@@ -5111,11 +5526,21 @@
 
     function syncWishPrioButtons(selector, attrName, value) {
       const norm = normalizeWishPriority(value);
+      let parentSwitch = null;
+      let activeBtn = null;
       document.querySelectorAll(selector).forEach(btn => {
         const v = btn.getAttribute(attrName);
         btn.classList.remove('active-none', 'active-medium', 'active-high');
-        if (v === norm) btn.classList.add(`active-${norm}`);
+        if (v === norm) {
+          btn.classList.add(`active-${norm}`);
+          activeBtn = btn;
+          parentSwitch = btn.parentElement;
+        }
       });
+      if (parentSwitch && activeBtn) {
+        const tone = norm === 'high' ? 'tone-red' : (norm === 'medium' ? 'tone-orange' : 'tone-surface');
+        requestAnimationFrame(() => syncSlidingPill(parentSwitch, activeBtn, tone, false));
+      }
     }
 
     function openWishlistEditModal(wishId) {
@@ -5125,6 +5550,8 @@
       editWishlistPriority = normalizeWishPriority(item.priority);
       document.getElementById('wishEditName').value = item.name;
       document.getElementById('wishEditPrice').value = item.estimatedPrice > 0 ? formatMoney(item.estimatedPrice) : '';
+      document.getElementById('wishEditLink').value = item.link || '';
+      document.getElementById('wishEditNote').value = item.note || '';
       syncWishPrioButtons('[data-edit-wish-prio]', 'data-edit-wish-prio', editWishlistPriority);
       openModal('wishlistEditModal');
     }
@@ -5155,6 +5582,8 @@
           isSavings: !!c.isSavings,
           fromWishlist: !!c.fromWishlist,
           wishlistPriority: normalizeWishPriority(c.wishlistPriority),
+          wishlistNote: String(c.wishlistNote || '').trim(),
+          wishlistLink: sanitizeExternalUrl(c.wishlistLink || ''),
           planned: Number(c.planned) || 0,
           actual: 0,
           done: false,
@@ -5215,7 +5644,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 11,
+        version: 13,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -5322,7 +5751,7 @@
         state.currentYear -= 1;
         ensureMonthExists(state.currentYear, state.currentMonth);
         saveState();
-        renderDateStrip();
+        renderDateStrip('prev');
         renderBankSummary(true);
         renderExpenseList();
         renderWishlist();
@@ -5332,7 +5761,7 @@
         state.currentYear += 1;
         ensureMonthExists(state.currentYear, state.currentMonth);
         saveState();
-        renderDateStrip();
+        renderDateStrip('next');
         renderBankSummary(true);
         renderExpenseList();
         renderWishlist();
@@ -5356,6 +5785,7 @@
           state.cakeMode = btn.dataset.cakeMode;
           saveState();
           renderBankSummary(false);
+          requestAnimationFrame(() => syncAllSlidingPills(false));
         });
       });
 
@@ -5384,6 +5814,7 @@
         state.bankMode = btn.dataset.bankMode === 'priority' ? 'priority' : 'all';
         saveState();
         renderBankSummary(false);
+        requestAnimationFrame(() => syncAllSlidingPills(false));
       });
 
       // فیلتر نمایشی ۳ حالتی تب بودجه ماه
@@ -5393,18 +5824,28 @@
         state.budgetFilter = btn.dataset.budgetFilter;
         saveState();
         renderExpenseList();
+        requestAnimationFrame(() => syncAllSlidingPills(false));
       });
 
-      // گزینه نمایش یا مخفی کردن کارت پس‌انداز در تب بودجه ماه
+      // گزینه نمایش یا مخفی کردن کارت پس‌انداز در تب بودجه ماه (نرم و بدون پرش)
       document.getElementById('toggleSavingsCardBtn').addEventListener('click', () => {
         state.showSavingsCard = !state.showSavingsCard;
         saveState();
-        renderExpenseList();
-        if (state.showSavingsCard) {
-          const savCard = document.querySelector('.expense-card.is-savings');
-          if (savCard) {
-            savCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const btn = document.getElementById('toggleSavingsCardBtn');
+        if (btn) {
+          btn.classList.toggle('active', !!state.showSavingsCard);
+          btn.setAttribute('aria-pressed', state.showSavingsCard ? 'true' : 'false');
+        }
+        const wrap = document.getElementById('savingsCardCollapseWrap');
+        if (wrap) {
+          wrap.classList.toggle('open', !!state.showSavingsCard);
+          if (state.showSavingsCard) {
+            setTimeout(() => {
+              wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 120);
           }
+        } else {
+          renderExpenseList();
         }
       });
 
@@ -5415,6 +5856,7 @@
         state.wishlistSubTab = btn.dataset.wishSubtab === 'deferred' ? 'deferred' : 'wish';
         saveState();
         renderWishlist();
+        requestAnimationFrame(() => syncAllSlidingPills(false));
       });
 
       // رویدادهای بخش موکول‌شده از بودجه (برگشت به ماه جاری یا حذف)
@@ -5519,8 +5961,9 @@
         }
         const mData = getCurrentMonthData();
         if (!Array.isArray(mData.incomes)) mData.incomes = [];
+        const newIncId = makeId();
         mData.incomes.push({
-          id: makeId(),
+          id: newIncId,
           title,
           note: '',
           planned,
@@ -5533,6 +5976,8 @@
         saveState();
         renderBankSummary(true);
         renderDateStrip();
+        const addedEl = document.querySelector(`.income-item[data-income-id="${newIncId}"]`);
+        if (addedEl) addedEl.classList.add('row-enter');
         showToast(`«${title}» به سبد درآمد اضافه شد 💰`);
       }
 
@@ -5560,6 +6005,30 @@
         if (idx === -1) return;
         const inc = mData.incomes[idx];
 
+        function syncIncomeItemDom(el, incObj) {
+          if (!el || !incObj) return;
+          el.classList.remove('status-pending', 'status-received', 'status-cancelled', 'status-custom');
+          el.classList.add(`status-${incObj.status}`);
+          const stMeta = getIncomeStatusMeta(incObj.status);
+          const badge = el.querySelector('[data-role="inc-badge"]');
+          if (badge) {
+            badge.className = `income-status-badge ${stMeta.cls}`;
+            badge.textContent = stMeta.label;
+          }
+          const effEl = el.querySelector('[data-role="inc-eff"]');
+          if (effEl) effEl.textContent = `${formatMoney(getIncomeItemEffective(incObj))} تومان`;
+          const actInp = el.querySelector('[data-inc-field="actual"]');
+          if (actInp) {
+            actInp.value = incObj.status === 'received'
+              ? (incObj.planned > 0 ? formatMoney(incObj.planned) : '')
+              : (incObj.status === 'custom' && incObj.actual > 0 ? formatMoney(incObj.actual) : (incObj.status === 'custom' && incObj.actual === 0 ? '۰' : ''));
+          }
+          const recBtn = el.querySelector('[data-inc-action="received"]');
+          const canBtn = el.querySelector('[data-inc-action="cancelled"]');
+          if (recBtn) recBtn.classList.toggle('active-received', incObj.status === 'received');
+          if (canBtn) canBtn.classList.toggle('active-cancelled', incObj.status === 'cancelled');
+        }
+
         if (action === 'received') {
           if (inc.status === 'received') {
             inc.status = 'pending';
@@ -5569,7 +6038,11 @@
             inc.actual = Number(inc.planned) || 0;
           }
           saveState();
-          renderBankSummary(true);
+          syncIncomeItemDom(itemEl, inc);
+          btn.classList.remove('prio-pop');
+          void btn.offsetWidth;
+          btn.classList.add('prio-pop');
+          renderBankSummary(false);
           renderDateStrip();
         } else if (action === 'cancelled') {
           if (inc.status === 'cancelled') {
@@ -5579,15 +6052,29 @@
             inc.actual = 0;
           }
           saveState();
-          renderBankSummary(true);
+          syncIncomeItemDom(itemEl, inc);
+          btn.classList.remove('prio-pop');
+          void btn.offsetWidth;
+          btn.classList.add('prio-pop');
+          renderBankSummary(false);
           renderDateStrip();
         } else if (action === 'edit-title') {
           editingIncomeId = inc.id;
-          renderBankSummary(true);
-          const editInp = incomeListEl.querySelector(`.income-item[data-income-id="${inc.id}"] [data-role="edit-income-title"]`);
-          if (editInp) {
-            editInp.focus();
-            editInp.select();
+          const headEl = itemEl.querySelector('.income-item-head');
+          if (headEl) {
+            headEl.innerHTML = `
+              <div class="income-item-title-wrap" style="flex:1;">
+                <div class="income-title-edit-row">
+                  <input type="text" class="income-title-edit-input" data-role="edit-income-title" value="${escapeHtml(inc.title)}" placeholder="عنوان جدید درآمد" autocomplete="off" />
+                  <button type="button" class="income-title-save-btn" data-inc-action="save-title">✓ ثبت</button>
+                </div>
+              </div>
+            `;
+            const editInp = headEl.querySelector('[data-role="edit-income-title"]');
+            if (editInp) {
+              editInp.focus();
+              editInp.select();
+            }
           }
         } else if (action === 'save-title') {
           const editInp = itemEl.querySelector('[data-role="edit-income-title"]');
@@ -5600,19 +6087,40 @@
           inc.title = nextTitle;
           editingIncomeId = null;
           saveState();
-          renderBankSummary(true);
+          const headEl = itemEl.querySelector('.income-item-head');
+          if (headEl) {
+            const stMeta = getIncomeStatusMeta(inc.status);
+            headEl.innerHTML = `
+              <div class="income-item-title-wrap">
+                <div class="income-item-title-line">
+                  <span class="income-item-title">${escapeHtml(inc.title)}</span>
+                  <span class="income-status-badge ${stMeta.cls}" data-role="inc-badge">${stMeta.label}</span>
+                </div>
+                ${inc.note ? `<span class="income-item-note">${escapeHtml(inc.note)}</span>` : ''}
+              </div>
+              <div class="income-item-right">
+                <span class="income-item-effective" data-role="inc-eff">${formatMoney(getIncomeItemEffective(inc))} تومان</span>
+                <button type="button" class="mini-icon-btn" data-inc-action="edit-title" title="ویرایش عنوان درآمد">✏️</button>
+                <button type="button" class="mini-icon-btn danger" data-inc-action="delete" title="حذف این درآمد">✕</button>
+              </div>
+            `;
+          }
           showToast('عنوان درآمد ویرایش شد ✓');
         } else if (action === 'delete') {
           if (editingIncomeId === inc.id) editingIncomeId = null;
-          const removed = mData.incomes.splice(idx, 1)[0];
-          saveState();
-          renderBankSummary(true);
-          renderDateStrip();
-          showToast(`«${removed.title}» از درآمد حذف شد`, () => {
-            mData.incomes.splice(idx, 0, removed);
+          animateRowExit(itemEl, 'exit-delete', () => {
+            const curIdx = (mData.incomes || []).findIndex(x => x.id === inc.id);
+            if (curIdx === -1) return;
+            const removed = mData.incomes.splice(curIdx, 1)[0];
             saveState();
             renderBankSummary(true);
             renderDateStrip();
+            showToast(`«${removed.title}» از درآمد حذف شد`, () => {
+              mData.incomes.splice(curIdx, 0, removed);
+              saveState();
+              renderBankSummary(true);
+              renderDateStrip();
+            });
           });
         }
       });
@@ -5824,7 +6332,7 @@
             const prioTag = badgesWrap.querySelector('.priority-tag');
             if (stNow.done && prioTag) {
               prioTag.remove();
-            } else if (!stNow.done && !cat.isSavings && !cat.fromWishlist && !stNow.hasItems && cat.priority && !prioTag) {
+            } else if (!stNow.done && !cat.isSavings && !stNow.hasItems && cat.priority && !prioTag) {
               const pSpan = document.createElement('span');
               pSpan.className = 'priority-tag';
               pSpan.textContent = '🔥 اولویت‌دار';
@@ -5854,7 +6362,9 @@
             name: removed.name,
             emoji: removed.emoji || '🎁',
             estimatedPrice: Number(removed.planned) || 0,
-            priority: normalizeWishPriority(removed.wishlistPriority)
+            priority: normalizeWishPriority(removed.wishlistPriority),
+            note: removed.wishlistNote || '',
+            link: removed.wishlistLink || ''
           };
           mData.categories.splice(idx, 1);
           state.wishlist.unshift(restoredWish);
@@ -5903,15 +6413,54 @@
           activeAddSubCatId = null;
           cat.expanded = !cat.expanded;
           saveState();
-          renderExpenseList();
+          const collapseWrap = card.querySelector('[data-role="subitems-collapse"]');
+          const qaWrap = card.querySelector('[data-role="quick-add-wrap"]');
+          if (qaWrap) qaWrap.classList.remove('open');
+          if (collapseWrap) {
+            collapseWrap.classList.toggle('open', !!cat.expanded);
+            const stNow = getCategoryStats(cat);
+            const spans = actionBtn.querySelectorAll('span');
+            if (spans.length >= 2) {
+              spans[0].textContent = cat.expanded ? '▲' : '▼';
+              spans[1].textContent = cat.expanded ? 'بستن جزئیات' : `مشاهده ${toPersianDigits(stNow.totalSubCount)} زیرمورد`;
+            }
+          } else {
+            renderExpenseList();
+          }
         } else if (action === 'open-add-sub') {
+          // بستن نرم فرم قبلی در کارت دیگر اگر باز است
+          if (activeAddSubCatId && activeAddSubCatId !== cat.id) {
+            const prevCard = document.querySelector(`.expense-card[data-cat-id="${activeAddSubCatId}"]`);
+            const prevQa = prevCard && prevCard.querySelector('[data-role="quick-add-wrap"]');
+            if (prevQa) prevQa.classList.remove('open');
+            const prevCat = (mData.categories || []).find(c => c.id === activeAddSubCatId);
+            if (prevCat && (!prevCat.items || prevCat.items.length === 0)) {
+              prevCat.expanded = false;
+              const prevCol = prevCard && prevCard.querySelector('[data-role="subitems-collapse"]');
+              if (prevCol) prevCol.classList.remove('open');
+            }
+          }
           activeAddSubCatId = cat.id;
           cat.expanded = true;
           saveState();
-          renderExpenseList();
-          const newCard = document.querySelector(`.expense-card[data-cat-id="${cat.id}"]`);
-          const nameInp = newCard && newCard.querySelector('[data-role="new-sub-name"]');
-          if (nameInp) nameInp.focus();
+          const collapseWrap = card.querySelector('[data-role="subitems-collapse"]');
+          const qaWrap = card.querySelector('[data-role="quick-add-wrap"]');
+          if (collapseWrap && qaWrap) {
+            collapseWrap.classList.add('open');
+            qaWrap.classList.add('open');
+            const toggleBtn = card.querySelector('[data-action="toggle-expand"]');
+            if (toggleBtn) {
+              const spans = toggleBtn.querySelectorAll('span');
+              if (spans.length >= 2) {
+                spans[0].textContent = '▲';
+                spans[1].textContent = 'بستن جزئیات';
+              }
+            }
+            const nameInp = qaWrap.querySelector('[data-role="new-sub-name"]');
+            if (nameInp) setTimeout(() => nameInp.focus(), 60);
+          } else {
+            renderExpenseList();
+          }
         } else if (action === 'toggle-new-sub-priority') {
           const isNext = actionBtn.dataset.priority !== 'true';
           actionBtn.dataset.priority = isNext ? 'true' : 'false';
@@ -5920,39 +6469,77 @@
           cat.priority = !cat.priority;
           saveState();
           renderBankSummary(false);
-          renderExpenseList();
+          // به‌روزرسانی نرم درجا بدون رفرش لیست کارت‌ها
+          const stNow = getCategoryStats(cat);
+          const activeFilter = ['all', 'priority', 'non_priority'].includes(state.budgetFilter) ? state.budgetFilter : 'all';
+          card.classList.toggle('cat-priority', !stNow.hasItems && !!cat.priority);
+          actionBtn.classList.toggle('prio-active', !!cat.priority);
+          actionBtn.classList.remove('prio-pop');
+          void actionBtn.offsetWidth;
+          actionBtn.classList.add('prio-pop');
+          setTimeout(() => actionBtn.classList.remove('prio-pop'), 320);
+          const badgesWrap = card.querySelector('.cat-meta-badges');
+          if (badgesWrap) {
+            const existingPrio = badgesWrap.querySelector('.priority-tag');
+            if (cat.priority && !stNow.done && !existingPrio) {
+              const pSpan = document.createElement('span');
+              pSpan.className = 'priority-tag';
+              pSpan.textContent = '🔥 اولویت‌دار';
+              badgesWrap.appendChild(pSpan);
+            } else if ((!cat.priority || stNow.done) && existingPrio) {
+              existingPrio.remove();
+            }
+          }
+          const hl = getCategoryFilterHeadline(cat, stNow, activeFilter);
+          const hlNumEl = card.querySelector('[data-role="cat-headline-num"]');
+          const hlTagEl = card.querySelector('[data-role="cat-headline-tag"]');
+          if (hlNumEl) hlNumEl.textContent = formatMoney(hl.num);
+          if (hlTagEl) hlTagEl.textContent = hl.tag;
         } else if (action === 'defer-sub') {
           const subRow = e.target.closest('.subitem-row');
           if (!subRow) return;
-          const sIdx = (cat.items || []).findIndex(it => it.id === subRow.dataset.subId);
+          const subId = subRow.dataset.subId;
+          const sIdx = (cat.items || []).findIndex(it => it.id === subId);
           if (sIdx === -1) return;
-          const sub = cat.items.splice(sIdx, 1)[0];
-          if (!Array.isArray(state.deferredItems)) state.deferredItems = [];
-          const deferredObj = {
-            id: makeId(),
-            catName: cat.name,
-            catEmoji: cat.emoji || '🛍️',
-            name: sub.name,
-            planned: Number(sub.planned) || 0,
-            priority: !!sub.priority,
-            fromYear: state.currentYear,
-            fromMonth: state.currentMonth
-          };
-          state.deferredItems.unshift(deferredObj);
-          saveState();
-          renderBankSummary(false);
-          renderExpenseList();
-          renderWishlist();
-          renderDateStrip();
-          showToast(`«${sub.name}» به بخش موکول‌شده در سبد دلخواه رفت ↪️`, () => {
-            const dIdx = state.deferredItems.findIndex(x => x.id === deferredObj.id);
-            if (dIdx !== -1) state.deferredItems.splice(dIdx, 1);
-            cat.items.splice(sIdx, 0, sub);
+          animateRowExit(subRow, 'exit-defer', () => {
+            const curIdx = (cat.items || []).findIndex(it => it.id === subId);
+            if (curIdx === -1) return;
+            const sub = cat.items.splice(curIdx, 1)[0];
+            if (!Array.isArray(state.deferredItems)) state.deferredItems = [];
+            const deferredObj = {
+              id: makeId(),
+              catName: cat.name,
+              catEmoji: cat.emoji || '🛍️',
+              name: sub.name,
+              planned: Number(sub.planned) || 0,
+              priority: !!sub.priority,
+              fromYear: state.currentYear,
+              fromMonth: state.currentMonth
+            };
+            state.deferredItems.unshift(deferredObj);
             saveState();
             renderBankSummary(false);
-            renderExpenseList();
             renderWishlist();
             renderDateStrip();
+            if (cat.items.length === 0) {
+              renderExpenseList();
+            } else {
+              subRow.remove();
+              updateCardLiveReadouts(card, cat);
+              const stNow = getCategoryStats(cat);
+              const subCountTag = card.querySelector('.sub-count-tag');
+              if (subCountTag) subCountTag.textContent = `${toPersianDigits(stNow.doneSubCount)} از ${toPersianDigits(stNow.totalSubCount)} مورد`;
+            }
+            showToast(`«${sub.name}» به بخش موکول‌شده در سبد دلخواه رفت ↪️`, () => {
+              const dIdx = state.deferredItems.findIndex(x => x.id === deferredObj.id);
+              if (dIdx !== -1) state.deferredItems.splice(dIdx, 1);
+              cat.items.splice(curIdx, 0, sub);
+              saveState();
+              renderBankSummary(false);
+              renderExpenseList();
+              renderWishlist();
+              renderDateStrip();
+            });
           });
         } else if (action === 'toggle-sub-priority') {
           const subRow = e.target.closest('.subitem-row');
@@ -5962,7 +6549,24 @@
           sub.priority = !sub.priority;
           saveState();
           renderBankSummary(false);
-          renderExpenseList();
+          // به‌روزرسانی نرم درجا بدون رفرش لیست و بدون پرش صفحه
+          const activeFilter = ['all', 'priority', 'non_priority'].includes(state.budgetFilter) ? state.budgetFilter : 'all';
+          const isDimmed = (activeFilter === 'priority' && !sub.priority) || (activeFilter === 'non_priority' && !!sub.priority);
+          subRow.classList.toggle('sub-priority', !!sub.priority && !sub.done);
+          subRow.classList.toggle('sub-dimmed', isDimmed);
+          actionBtn.classList.toggle('active', !!sub.priority);
+          actionBtn.textContent = sub.priority ? '🔥 اولویت‌دار' : '🔥';
+          actionBtn.title = sub.priority ? 'برداشتن اولویت' : 'اولویت‌دار کردن';
+          actionBtn.classList.remove('prio-pop');
+          void actionBtn.offsetWidth;
+          actionBtn.classList.add('prio-pop');
+          setTimeout(() => actionBtn.classList.remove('prio-pop'), 320);
+          const stNow = getCategoryStats(cat);
+          const hl = getCategoryFilterHeadline(cat, stNow, activeFilter);
+          const hlNumEl = card.querySelector('[data-role="cat-headline-num"]');
+          const hlTagEl = card.querySelector('[data-role="cat-headline-tag"]');
+          if (hlNumEl) hlNumEl.textContent = formatMoney(hl.num);
+          if (hlTagEl) hlTagEl.textContent = hl.tag;
         } else if (action === 'add-sub-submit') {
           const nameInp = card.querySelector('[data-role="new-sub-name"]');
           const plannedInp = card.querySelector('[data-role="new-sub-planned"]');
@@ -5975,31 +6579,97 @@
           const subPlanned = parseMoney(plannedInp ? plannedInp.value : '');
           const isPriority = prioBtn && prioBtn.dataset.priority === 'true';
           if (!Array.isArray(cat.items)) cat.items = [];
-          cat.items.push({
+          const wasEmpty = cat.items.length === 0;
+          const newSub = {
             id: makeId(),
             name: subName,
             planned: subPlanned,
             actual: 0,
             done: false,
             priority: !!isPriority
-          });
+          };
+          cat.items.push(newSub);
           cat.expanded = true;
           activeAddSubCatId = null;
           saveState();
           renderBankSummary(false);
-          renderExpenseList();
           renderDateStrip();
+          if (wasEmpty) {
+            renderExpenseList();
+            const addedRow = document.querySelector(`.expense-card[data-cat-id="${cat.id}"] .subitem-row[data-sub-id="${newSub.id}"]`);
+            if (addedRow) addedRow.classList.add('row-enter');
+          } else {
+            const activeFilter = ['all', 'priority', 'non_priority'].includes(state.budgetFilter) ? state.budgetFilter : 'all';
+            const isDimmed = (activeFilter === 'priority' && !newSub.priority) || (activeFilter === 'non_priority' && !!newSub.priority);
+            const drawer = card.querySelector('.subitems-drawer');
+            const qaWrap = card.querySelector('[data-role="quick-add-wrap"]');
+            if (drawer && qaWrap) {
+              const temp = document.createElement('div');
+              temp.innerHTML = `
+                <div class="subitem-row row-enter ${newSub.priority ? 'sub-priority' : ''} ${isDimmed ? 'sub-dimmed' : ''}" data-sub-id="${newSub.id}">
+                  <div class="subitem-head">
+                    ${buildSubitemHeadHtml(cat, newSub, false)}
+                  </div>
+                  <div class="subitem-inputs">
+                    <div class="field-group">
+                      <label class="field-label">برنامه‌ریزی‌شده</label>
+                      <div class="money-input-wrap">
+                        <input type="text" inputmode="numeric" class="money-input compact" data-sub-field="planned" value="${newSub.planned > 0 ? formatMoney(newSub.planned) : ''}" placeholder="۰" autocomplete="off" />
+                        <span class="input-unit">تومان</span>
+                      </div>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label">مبلغ واقعی</label>
+                      <div class="money-input-wrap">
+                        <input type="text" inputmode="numeric" class="money-input compact" data-sub-field="actual" value="" placeholder="۰" autocomplete="off" />
+                        <span class="input-unit">تومان</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+              const rowNode = temp.firstElementChild;
+              drawer.insertBefore(rowNode, qaWrap);
+              qaWrap.classList.remove('open');
+              if (nameInp) nameInp.value = '';
+              if (plannedInp) plannedInp.value = '';
+              if (prioBtn) {
+                prioBtn.dataset.priority = 'false';
+                prioBtn.classList.remove('active');
+              }
+              updateCardLiveReadouts(card, cat);
+              const stNow = getCategoryStats(cat);
+              const subCountTag = card.querySelector('.sub-count-tag');
+              if (subCountTag) subCountTag.textContent = `${toPersianDigits(stNow.doneSubCount)} از ${toPersianDigits(stNow.totalSubCount)} مورد`;
+            } else {
+              renderExpenseList();
+            }
+          }
           showToast(`«${subName}»${isPriority ? ' (اولویت‌دار)' : ''} به ${cat.name} اضافه شد ✓`);
         } else if (action === 'edit-sub-name') {
           const subRow = e.target.closest('.subitem-row');
           if (!subRow) return;
-          editingSubKey = `${cat.id}::${subRow.dataset.subId}`;
-          renderExpenseList();
-          const newRow = document.querySelector(`.expense-card[data-cat-id="${cat.id}"] .subitem-row[data-sub-id="${subRow.dataset.subId}"]`);
-          const inp = newRow && newRow.querySelector('[data-role="edit-sub-name"]');
-          if (inp) {
-            inp.focus();
-            inp.select();
+          const sub = (cat.items || []).find(it => it.id === subRow.dataset.subId);
+          if (!sub) return;
+          // بستن ویرایش قبلی درجا اگر ردیف دیگری در حال ویرایش بود
+          if (editingSubKey && editingSubKey !== `${cat.id}::${sub.id}`) {
+            const [prevCatId, prevSubId] = editingSubKey.split('::');
+            const prevCat = (mData.categories || []).find(c => c.id === prevCatId);
+            const prevSub = prevCat && (prevCat.items || []).find(it => it.id === prevSubId);
+            const prevHead = document.querySelector(`.expense-card[data-cat-id="${prevCatId}"] .subitem-row[data-sub-id="${prevSubId}"] .subitem-head`);
+            if (prevCat && prevSub && prevHead) {
+              prevHead.innerHTML = buildSubitemHeadHtml(prevCat, prevSub, false);
+            }
+          }
+          editingSubKey = `${cat.id}::${sub.id}`;
+          const headEl = subRow.querySelector('.subitem-head');
+          if (headEl) {
+            headEl.innerHTML = buildSubitemHeadHtml(cat, sub, true);
+            const inp = headEl.querySelector('[data-role="edit-sub-name"]');
+            if (inp) {
+              inp.focus();
+              inp.select();
+            }
           }
         } else if (action === 'save-sub-name') {
           const subRow = e.target.closest('.subitem-row');
@@ -6010,12 +6680,16 @@
           const newTitle = inp ? inp.value.trim() : '';
           if (!newTitle) {
             showToast('عنوان زیرمورد نمی‌تونه خالی باشه.');
+            if (inp) inp.focus();
             return;
           }
           sub.name = newTitle;
           editingSubKey = null;
           saveState();
-          renderExpenseList();
+          const headEl = subRow.querySelector('.subitem-head');
+          if (headEl) {
+            headEl.innerHTML = buildSubitemHeadHtml(cat, sub, false);
+          }
           showToast('عنوان زیرمورد ویرایش شد ✓');
         } else if (action === 'toggle-sub-done') {
           const subRow = e.target.closest('.subitem-row');
@@ -6062,20 +6736,32 @@
         } else if (action === 'delete-sub') {
           const subRow = e.target.closest('.subitem-row');
           if (!subRow) return;
-          const sIdx = (cat.items || []).findIndex(it => it.id === subRow.dataset.subId);
+          const subId = subRow.dataset.subId;
+          const sIdx = (cat.items || []).findIndex(it => it.id === subId);
           if (sIdx === -1) return;
-          const removedSub = cat.items[sIdx];
-          cat.items.splice(sIdx, 1);
-          saveState();
-          renderBankSummary(false);
-          renderExpenseList();
-          renderDateStrip();
-          showToast(`«${removedSub.name}» حذف شد`, () => {
-            cat.items.splice(sIdx, 0, removedSub);
+          animateRowExit(subRow, 'exit-delete', () => {
+            const curIdx = (cat.items || []).findIndex(it => it.id === subId);
+            if (curIdx === -1) return;
+            const removedSub = cat.items.splice(curIdx, 1)[0];
             saveState();
             renderBankSummary(false);
-            renderExpenseList();
             renderDateStrip();
+            if (cat.items.length === 0) {
+              renderExpenseList();
+            } else {
+              subRow.remove();
+              updateCardLiveReadouts(card, cat);
+              const stNow = getCategoryStats(cat);
+              const subCountTag = card.querySelector('.sub-count-tag');
+              if (subCountTag) subCountTag.textContent = `${toPersianDigits(stNow.doneSubCount)} از ${toPersianDigits(stNow.totalSubCount)} مورد`;
+            }
+            showToast(`«${removedSub.name}» حذف شد`, () => {
+              cat.items.splice(curIdx, 0, removedSub);
+              saveState();
+              renderBankSummary(false);
+              renderExpenseList();
+              renderDateStrip();
+            });
           });
         }
       });
@@ -6163,7 +6849,19 @@
             const saveBtn = subRow && subRow.querySelector('[data-action="save-sub-name"]');
             if (saveBtn) saveBtn.click();
           } else if (e.key === 'Escape') {
+            const card = e.target.closest('.expense-card');
+            const subRow = e.target.closest('.subitem-row');
             editingSubKey = null;
+            if (card && subRow) {
+              const mData = getCurrentMonthData();
+              const cat = (mData.categories || []).find(c => c.id === card.dataset.catId);
+              const sub = cat && (cat.items || []).find(it => it.id === subRow.dataset.subId);
+              const headEl = subRow.querySelector('.subitem-head');
+              if (cat && sub && headEl) {
+                headEl.innerHTML = buildSubitemHeadHtml(cat, sub, false);
+                return;
+              }
+            }
             renderExpenseList();
           }
           return;
@@ -6261,24 +6959,47 @@
         document.getElementById('wishlistLivePrice').textContent = val > 0 ? `${formatMoney(val)} تومان` : '';
       });
 
+      document.getElementById('toggleWishMoreBtn').addEventListener('click', () => {
+        const wrap = document.getElementById('wishMoreWrap');
+        const btn = document.getElementById('toggleWishMoreBtn');
+        const isOpen = wrap.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) {
+          const linkInp = document.getElementById('wishlistLinkInput');
+          if (linkInp) setTimeout(() => linkInp.focus(), 80);
+        }
+      });
+
       function addWishlistItem() {
         const nameInp = document.getElementById('wishlistNameInput');
         const priceInp = document.getElementById('wishlistPriceInput');
+        const linkInp = document.getElementById('wishlistLinkInput');
+        const noteInp = document.getElementById('wishlistNoteInput');
         const name = nameInp.value.trim();
         if (!name) {
           showToast('اسم چیزی که می‌خوای بخری رو بنویس.');
           return;
         }
         const estimatedPrice = parseMoney(priceInp.value);
+        const link = sanitizeExternalUrl(linkInp ? linkInp.value : '');
+        const note = noteInp ? noteInp.value.trim() : '';
         state.wishlist.unshift({
           id: makeId(),
           name,
           emoji: '🎁',
           estimatedPrice,
-          priority: newWishlistPriority
+          priority: newWishlistPriority,
+          link,
+          note
         });
         nameInp.value = '';
         priceInp.value = '';
+        if (linkInp) linkInp.value = '';
+        if (noteInp) noteInp.value = '';
+        const moreWrap = document.getElementById('wishMoreWrap');
+        const moreBtn = document.getElementById('toggleWishMoreBtn');
+        if (moreWrap) moreWrap.classList.remove('open');
+        if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
         document.getElementById('wishlistLivePrice').textContent = '';
         newWishlistPriority = 'none';
         syncWishPrioButtons('[data-new-wish-prio]', 'data-new-wish-prio', 'none');
@@ -6315,7 +7036,9 @@
             emoji: item.emoji || '🎁',
             isSavings: false,
             fromWishlist: true,
-            wishlistPriority: normalizeWishPriority(item.priority)
+            wishlistPriority: normalizeWishPriority(item.priority),
+            wishlistNote: item.note || '',
+            wishlistLink: item.link || ''
           });
           newCat.planned = Number(item.estimatedPrice) || 0;
           mData.categories.push(newCat);
@@ -6362,6 +7085,8 @@
         item.name = name;
         item.estimatedPrice = parseMoney(document.getElementById('wishEditPrice').value);
         item.priority = editWishlistPriority;
+        item.link = sanitizeExternalUrl(document.getElementById('wishEditLink').value);
+        item.note = document.getElementById('wishEditNote').value.trim();
         saveState();
         closeModal('wishlistEditModal');
         renderWishlist();
@@ -6414,17 +7139,23 @@
         });
       });
 
-      // بستن خودکار فرم افزودن زیرمورد وقتی کاربر جای دیگری کلیک می‌کند
+      // بستن نرم و خودکار فرم افزودن زیرمورد وقتی کاربر جای دیگری کلیک می‌کند (بدون پرش صفحه)
       document.addEventListener('click', e => {
         if (!activeAddSubCatId) return;
         if (e.target.closest('.subitem-quick-add') || e.target.closest('[data-action="open-add-sub"]')) return;
+        const closingId = activeAddSubCatId;
+        activeAddSubCatId = null;
         const mData = getCurrentMonthData();
-        const openCat = (mData.categories || []).find(c => c.id === activeAddSubCatId);
+        const openCat = (mData.categories || []).find(c => c.id === closingId);
+        const openCard = document.querySelector(`.expense-card[data-cat-id="${closingId}"]`);
+        const qaWrap = openCard && openCard.querySelector('[data-role="quick-add-wrap"]');
+        if (qaWrap) qaWrap.classList.remove('open');
         if (openCat && (!openCat.items || openCat.items.length === 0)) {
           openCat.expanded = false;
+          const colWrap = openCard && openCard.querySelector('[data-role="subitems-collapse"]');
+          if (colWrap) colWrap.classList.remove('open');
         }
-        activeAddSubCatId = null;
-        renderExpenseList();
+        saveState();
       });
 
       document.getElementById('confirmOkBtn').addEventListener('click', () => {
