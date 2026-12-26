@@ -3200,6 +3200,740 @@
       white-space: nowrap;
     }
 
+    /* =====================================================================
+       حالت تسویه (Settlement Mode — v16)
+       ===================================================================== */
+    .settlement-launch-btn {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.13));
+      border: 1.5px solid rgba(16, 185, 129, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .settlement-launch-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--green);
+      box-shadow: var(--shadow-md);
+    }
+
+    .settlement-launch-btn:active {
+      transform: scale(0.985);
+    }
+
+    .settlement-launch-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .settlement-launch-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green), var(--sky));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.24);
+    }
+
+    .settlement-launch-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .settlement-launch-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .settlement-launch-cta {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.24);
+    }
+
+    [data-theme="dark"] .settlement-launch-btn {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.12));
+      border-color: rgba(52, 211, 153, 0.34);
+    }
+
+    [data-theme="dark"] .settlement-launch-cta {
+      background: #059669;
+      color: #ECFDF5;
+    }
+
+    /* صفحه تمام‌صفحه حالت تسویه */
+    .settlement-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bg-gradient);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(22px) scale(0.985);
+      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .settlement-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .settlement-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 14px 48px;
+      min-height: 100%;
+    }
+
+    .settlement-sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      margin: 0 -14px 14px;
+      padding: 12px 14px 12px;
+      background: var(--surface-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .settlement-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .settlement-head-center {
+      text-align: center;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .settlement-head-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+      line-height: 1.25;
+    }
+
+    .settlement-head-month {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky-strong);
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .settle-top-btn {
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .settle-top-btn:active {
+      transform: scale(0.95);
+    }
+
+    .settle-cancel-btn {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .settle-cancel-btn:hover {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .settle-save-btn {
+      background: linear-gradient(135deg, var(--green), #059669);
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .settle-save-btn:hover {
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.34);
+    }
+
+    /* کارت موجودی زنده تسویه */
+    .settlement-balance-card {
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      transition: border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .settlement-balance-card.positive {
+      border-color: rgba(16, 185, 129, 0.38);
+      background: linear-gradient(135deg, var(--surface), var(--done-bg));
+    }
+
+    .settlement-balance-card.negative {
+      border-color: var(--red-border);
+      background: linear-gradient(135deg, var(--surface), var(--red-soft));
+    }
+
+    .settlement-balance-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .settlement-balance-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .settlement-balance-value {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: var(--green-text);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .settlement-balance-card.negative .settlement-balance-value {
+      color: var(--red-text);
+    }
+
+    .settlement-balance-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .settlement-meta-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 6px 9px;
+      border-radius: 10px;
+    }
+
+    .settlement-meta-pill strong {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .settlement-meta-pill.inc-pill strong { color: var(--sky-strong); }
+    .settlement-meta-pill.exp-pill strong { color: var(--orange-strong); }
+
+    /* بخش‌های داخل حالت تسویه */
+    .settlement-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .settlement-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .settlement-section-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settlement-section-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .settlement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* ردیف درآمد در حالت تسویه */
+    .settle-inc-card {
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      padding: 11px 12px;
+      transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .settle-inc-card.selected {
+      border-color: rgba(16, 185, 129, 0.48);
+      background: var(--done-bg);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+    }
+
+    .settle-inc-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .settle-check-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .settle-check-btn.checked {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      animation: checkPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .settle-inc-info {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .settle-inc-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .settle-inc-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .settle-status-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .settle-status-tag.tag-received {
+      background: var(--green-soft);
+      color: var(--green-text);
+      border-color: transparent;
+    }
+
+    .settle-status-tag.tag-cancelled {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border-color: transparent;
+    }
+
+    .settle-status-tag.tag-custom {
+      background: var(--sky-soft);
+      color: var(--sky-strong);
+      border-color: transparent;
+    }
+
+    .settle-inc-input-box {
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .settle-input-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .settle-money-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: right;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .settle-money-input:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px var(--sky-glow);
+    }
+
+    .settle-live-preview {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sky-strong);
+      margin-top: 4px;
+      min-height: 17px;
+    }
+
+    /* فرم افزودن پول جدید خارج از برنامه */
+    .settle-new-inc-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1.5px dashed rgba(56, 189, 248, 0.45);
+      background: var(--surface-soft);
+    }
+
+    .settle-new-inc-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--sky-strong);
+      margin: 0 0 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settle-new-inc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .settle-text-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .settle-text-input:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px var(--sky-glow);
+    }
+
+    .settle-new-inc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .settle-add-inc-btn {
+      padding: 8px 13px;
+      border-radius: 11px;
+      background: var(--sky-strong);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: transform 0.16s ease, opacity 0.18s ease;
+    }
+
+    .settle-add-inc-btn:active {
+      transform: scale(0.96);
+    }
+
+    .settle-remove-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1px solid var(--red-border);
+      background: var(--red-soft);
+      color: var(--red-text);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* گروه‌ها و ردیف‌های خرج در حالت تسویه */
+    .settle-cat-group {
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      padding: 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .settle-cat-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 3px 4px;
+    }
+
+    .settle-cat-group-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settle-cat-group-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .settle-exp-row {
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      padding: 11px 12px;
+      transition: background 0.24s ease, border-color 0.24s ease, opacity 0.24s ease, transform 0.22s ease;
+    }
+
+    .settle-exp-row.is-priority {
+      border-color: rgba(251, 146, 60, 0.55);
+      background: linear-gradient(135deg, var(--surface), rgba(251, 146, 60, 0.08));
+    }
+
+    .settle-exp-row.is-settled {
+      border-color: var(--done-border);
+      background: var(--done-bg);
+      opacity: 0.84;
+    }
+
+    .settle-exp-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .settle-exp-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .settle-exp-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* انیمیشن خط‌خوردن نرم ذهن‌یار در حالت تسویه */
+    .settle-exp-title {
+      position: relative;
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      transition: color 0.24s ease, opacity 0.24s ease;
+      cursor: pointer;
+    }
+
+    .settle-exp-title::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 52%;
+      width: 100%;
+      height: 2px;
+      background: var(--green-text);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .settle-exp-row.is-settled .settle-exp-title {
+      color: var(--text-muted);
+    }
+
+    .settle-exp-row.is-settled .settle-exp-title::after {
+      transform: scaleX(1);
+    }
+
+    .settle-exp-ref {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .settle-prio-btn {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .settle-prio-btn.active {
+      background: var(--orange-soft);
+      border-color: rgba(251, 146, 60, 0.55);
+      color: var(--orange-strong);
+    }
+
+    .settle-exp-amount-row {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settle-exp-amount-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .settle-exp-amount-input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      direction: ltr;
+      text-align: right;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .settle-exp-amount-input:focus {
+      outline: none;
+      border-color: var(--sky);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--sky-glow);
+    }
+
+    .settle-exp-unit {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .settle-empty-box {
+      text-align: center;
+      padding: 20px 12px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 420px) {
+      .settle-new-inc-grid {
+        grid-template-columns: 1fr;
+      }
+      .settlement-balance-meta {
+        grid-template-columns: 1fr;
+      }
+      .settlement-launch-sub {
+        font-size: 11px;
+      }
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 390px) {
@@ -3409,6 +4143,18 @@
           </div>
         </div>
         <span class="mini-bank-cta">بانک و گاوصندوق ←</span>
+      </button>
+
+      <!-- دکمه ورود به حالت تسویه -->
+      <button type="button" class="settlement-launch-btn" id="openSettlementBtn">
+        <div class="settlement-launch-left">
+          <div class="settlement-launch-icon">💸</div>
+          <div>
+            <span class="settlement-launch-title">حالت تسویه</span>
+            <span class="settlement-launch-sub">وقتی پول دستت اومد، خرج‌ها رو یکی‌یکی تسویه کن</span>
+          </div>
+        </div>
+        <span class="settlement-launch-cta">شروع تسویه ←</span>
       </button>
 
       <div class="section-toolbar">
@@ -3673,6 +4419,72 @@
       <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden" />
 
       <div class="last-backup-note" id="lastBackupNote">هنوز بکاپی گرفته نشده است.</div>
+    </div>
+  </div>
+
+  <!-- صفحه تمام‌صفحه حالت تسویه (v16) -->
+  <div class="settlement-overlay" id="settlementOverlay" role="dialog" aria-modal="true" aria-labelledby="settleHeadTitle" aria-hidden="true">
+    <div class="settlement-shell">
+      <div class="settlement-sticky-top">
+        <div class="settlement-topbar">
+          <button type="button" class="settle-top-btn settle-cancel-btn" id="settleCancelBtn">✕ انصراف</button>
+          <div class="settlement-head-center">
+            <span class="settlement-head-title" id="settleHeadTitle">💸 حالت تسویه</span>
+            <span class="settlement-head-month" id="settleMonthBadge"></span>
+          </div>
+          <button type="button" class="settle-top-btn settle-save-btn" id="settleSaveBtn">✅ ذخیره و اعمال</button>
+        </div>
+
+        <div class="settlement-balance-card positive" id="settleBalanceCard">
+          <div class="settlement-balance-main">
+            <span class="settlement-balance-label">پولی که برای تسویه داری</span>
+            <span class="settlement-balance-value" id="settleRemainingAmount">۰ تومان</span>
+          </div>
+          <div class="settlement-balance-meta">
+            <div class="settlement-meta-pill inc-pill">
+              <span>ورودی انتخاب‌شده</span>
+              <strong id="settleIncomesTotal">۰ تومان</strong>
+            </div>
+            <div class="settlement-meta-pill exp-pill">
+              <span>تسویه‌شده در این جلسه</span>
+              <strong id="settleExpensesTotal">۰ تومان</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش ۱: پول‌هایی که الان به دستت رسیده -->
+      <section class="settlement-section" aria-label="درآمدهای تسویه">
+        <div class="settlement-section-head">
+          <h3 class="settlement-section-title"><span>💰</span> الان چه پولی به دستت رسیده؟</h3>
+          <span class="settlement-section-hint">همه درآمدهای ماه</span>
+        </div>
+
+        <div class="settlement-list" id="settleIncomesList"></div>
+        <div class="settlement-list" id="settleNewIncomesList" style="margin-top: 9px;"></div>
+
+        <div class="settle-new-inc-box">
+          <h4 class="settle-new-inc-title"><span>➕</span> افزودن پول جدید (خارج از برنامه)</h4>
+          <div class="settle-new-inc-grid">
+            <input type="text" class="settle-text-input" id="settleNewIncTitle" placeholder="مثلاً هدیه، واریزی اضافه..." />
+            <input type="text" inputmode="numeric" class="settle-money-input" id="settleNewIncAmount" placeholder="مبلغ به تومان" />
+          </div>
+          <div class="settle-new-inc-footer">
+            <span class="settle-live-preview" id="settleNewIncPreview"></span>
+            <button type="button" class="settle-add-inc-btn" id="settleAddNewIncBtn">+ افزودن پول جدید</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- بخش ۲: خرج‌هایی که الان تسویه می‌کنی -->
+      <section class="settlement-section" aria-label="خرج‌های تسویه">
+        <div class="settlement-section-head">
+          <h3 class="settlement-section-title"><span>🧾</span> کدوم خرج‌ها رو الان تسویه می‌کنی؟</h3>
+          <span class="settlement-section-hint">فقط پرداخت‌نشده‌ها</span>
+        </div>
+
+        <div class="settlement-list" id="settleExpensesList"></div>
+      </section>
     </div>
   </div>
 
@@ -3966,7 +4778,7 @@
     }
 
     let state = {
-      version: 15,
+      version: 16,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -3993,6 +4805,7 @@
     let editingWishlistId = null;
     let newWishlistPriority = 'none';
     let editWishlistPriority = 'none';
+    let settlementDraft = null;
     let activeAddSubCatId = null;
     let editingIncomeId = null;
     let editingSubKey = null;
@@ -5452,8 +6265,8 @@
       }, onUndo ? 6000 : 2800);
     }
 
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openModal(id) { const el = document.getElementById(id); if (el) el.classList.add('open'); }
+    function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('open'); }
 
     function askConfirm(title, message, onConfirm) {
       document.getElementById('confirmTitle').textContent = title;
@@ -5657,7 +6470,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 15,
+        version: 16,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -5751,6 +6564,416 @@
     /* =====================================================================
        ۱۰. اتصال رویدادها (Event Listeners)
        ===================================================================== */
+    /* =====================================================================
+       حالت تسویه (Settlement Mode — v16)
+       پیش‌نویس ایزوله تا زمان تأیید نهایی؛ بدون تغییر state در طول جلسه
+       ===================================================================== */
+    function buildSettlementDraft() {
+      const mData = getCurrentMonthData();
+      const existingIncomes = (mData.incomes || []).map(inc => {
+        const planned = Number(inc.planned) || 0;
+        const actual = Number(inc.actual) || 0;
+        const defaultAmt = actual > 0 ? actual : planned;
+        return {
+          id: inc.id,
+          title: inc.title || 'درآمد',
+          planned,
+          actual,
+          status: inc.status || 'pending',
+          selected: false,
+          amount: defaultAmt
+        };
+      });
+
+      const expenseGroups = [];
+      (mData.categories || []).forEach(cat => {
+        if (cat.isSavings) return; // کارت پس‌انداز وارد حالت تسویه نمی‌شود
+        const items = Array.isArray(cat.items) ? cat.items : [];
+        if (items.length > 0) {
+          const unpaidSubs = items.filter(it => !it.done).map(it => {
+            const planned = Number(it.planned) || 0;
+            const actual = Number(it.actual) || 0;
+            const defaultAmt = actual > 0 ? actual : planned;
+            return {
+              key: `sub:${cat.id}:${it.id}`,
+              type: 'sub',
+              catId: cat.id,
+              subId: it.id,
+              name: it.name || 'مورد',
+              planned,
+              origActual: actual,
+              amount: defaultAmt,
+              priority: !!it.priority,
+              origPriority: !!it.priority,
+              settled: false
+            };
+          });
+          if (unpaidSubs.length > 0) {
+            expenseGroups.push({
+              type: 'group',
+              catId: cat.id,
+              catName: cat.name || 'دسته',
+              catEmoji: cat.emoji || '🛍️',
+              items: unpaidSubs
+            });
+          }
+        } else {
+          if (cat.done) return; // کارت‌های تیک‌خورده وارد حالت تسویه نمی‌شوند
+          const planned = Number(cat.planned) || 0;
+          const actual = Number(cat.actual) || 0;
+          const defaultAmt = actual > 0 ? actual : planned;
+          expenseGroups.push({
+            type: 'single',
+            key: `cat:${cat.id}`,
+            catId: cat.id,
+            catName: cat.name || 'دسته',
+            catEmoji: cat.emoji || '🛍️',
+            planned,
+            origActual: actual,
+            amount: defaultAmt,
+            priority: !!cat.priority,
+            origPriority: !!cat.priority,
+            settled: false
+          });
+        }
+      });
+
+      return {
+        year: state.currentYear,
+        month: state.currentMonth,
+        existingIncomes,
+        newIncomes: [],
+        expenseGroups
+      };
+    }
+
+    function findSettlementExpenseEntry(key) {
+      if (!settlementDraft) return null;
+      for (const grp of settlementDraft.expenseGroups) {
+        if (grp.type === 'single' && grp.key === key) return grp;
+        if (grp.type === 'group') {
+          const hit = grp.items.find(it => it.key === key);
+          if (hit) return hit;
+        }
+      }
+      return null;
+    }
+
+    function updateSettlementBalance() {
+      if (!settlementDraft) return;
+      let totalIn = 0;
+      for (const inc of settlementDraft.existingIncomes) {
+        if (inc.selected) totalIn += Math.max(0, Number(inc.amount) || 0);
+      }
+      for (const ni of settlementDraft.newIncomes) {
+        totalIn += Math.max(0, Number(ni.amount) || 0);
+      }
+
+      let totalOut = 0;
+      for (const grp of settlementDraft.expenseGroups) {
+        if (grp.type === 'single') {
+          if (grp.settled) totalOut += Math.max(0, Number(grp.amount) || 0);
+        } else {
+          for (const it of grp.items) {
+            if (it.settled) totalOut += Math.max(0, Number(it.amount) || 0);
+          }
+        }
+      }
+
+      const remaining = totalIn - totalOut;
+      const cardEl = document.getElementById('settleBalanceCard');
+      const remEl = document.getElementById('settleRemainingAmount');
+      const inEl = document.getElementById('settleIncomesTotal');
+      const outEl = document.getElementById('settleExpensesTotal');
+
+      if (cardEl) {
+        cardEl.classList.toggle('positive', remaining >= 0);
+        cardEl.classList.toggle('negative', remaining < 0);
+      }
+      if (remEl) {
+        remEl.textContent = remaining < 0
+          ? `− ${formatMoney(Math.abs(remaining))} تومان`
+          : `${formatMoney(remaining)} تومان`;
+      }
+      if (inEl) inEl.textContent = `${formatMoney(totalIn)} تومان`;
+      if (outEl) outEl.textContent = `${formatMoney(totalOut)} تومان`;
+    }
+
+    function renderSettlementNewIncomes() {
+      const wrap = document.getElementById('settleNewIncomesList');
+      if (!wrap || !settlementDraft) return;
+      if (settlementDraft.newIncomes.length === 0) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = settlementDraft.newIncomes.map(ni => `
+        <div class="settle-inc-card selected row-enter" data-settle-new-inc-id="${ni.id}">
+          <div class="settle-inc-top">
+            <div class="settle-check-btn checked" aria-hidden="true">✓</div>
+            <div class="settle-inc-info">
+              <div class="settle-inc-title">
+                <span>${escapeHtml(ni.title)}</span>
+                <span class="settle-status-tag tag-received">پول جدید (وصول‌شده)</span>
+              </div>
+              <div class="settle-inc-sub">مبلغ: ${formatMoney(ni.amount)} تومان</div>
+            </div>
+            <button type="button" class="settle-remove-btn" data-settle-action="remove-new-inc" data-id="${ni.id}" title="حذف از این تسویه">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function buildSettlementExpRowHtml(entry, showEmoji = false) {
+      const refText = entry.origActual > 0 && entry.origActual !== entry.planned
+        ? `برنامه‌ریزی: ${formatMoney(entry.planned)} • واقعی فعلی: ${formatMoney(entry.origActual)} تومان`
+        : (entry.planned > 0
+            ? `برنامه‌ریزی: ${formatMoney(entry.planned)} تومان`
+            : (entry.origActual > 0 ? `واقعی فعلی: ${formatMoney(entry.origActual)} تومان` : 'مبلغی ثبت نشده'));
+      const titleLabel = showEmoji ? `${entry.catEmoji} ${escapeHtml(entry.catName)}` : escapeHtml(entry.name);
+      const inputVal = entry.amount > 0 ? formatMoney(entry.amount) : '';
+
+      return `
+        <div class="settle-exp-row ${entry.priority ? 'is-priority' : ''} ${entry.settled ? 'is-settled' : ''}" data-settle-exp-key="${entry.key}">
+          <div class="settle-exp-top">
+            <button type="button" class="settle-check-btn ${entry.settled ? 'checked' : ''}" data-settle-action="toggle-exp" data-key="${entry.key}" aria-pressed="${entry.settled ? 'true' : 'false'}" title="تسویه این مورد">✓</button>
+            <div class="settle-exp-main">
+              <div class="settle-exp-title-line">
+                <span class="settle-exp-title" data-settle-action="toggle-exp" data-key="${entry.key}">${titleLabel}</span>
+              </div>
+              <div class="settle-exp-ref">${refText}</div>
+            </div>
+            <button type="button" class="settle-prio-btn ${entry.priority ? 'active' : ''}" data-settle-action="toggle-prio" data-key="${entry.key}" title="تغییر وضعیت اولویت">
+              <span>🔥</span><span>${entry.priority ? 'اولویت' : 'عادی'}</span>
+            </button>
+          </div>
+          <div class="settle-exp-amount-row">
+            <span class="settle-exp-amount-label">مبلغ تسویه:</span>
+            <input type="text" inputmode="numeric" class="settle-exp-amount-input" data-settle-exp-input="${entry.key}" value="${inputVal}" placeholder="۰" />
+            <span class="settle-exp-unit">تومان</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSettlementBody() {
+      if (!settlementDraft) return;
+      const monthBadge = document.getElementById('settleMonthBadge');
+      if (monthBadge) {
+        monthBadge.textContent = `${PERSIAN_MONTHS[settlementDraft.month]} ${toPersianDigits(settlementDraft.year)}`;
+      }
+
+      // بخش ۱: درآمدهای موجود ماه
+      const incWrap = document.getElementById('settleIncomesList');
+      if (incWrap) {
+        if (settlementDraft.existingIncomes.length === 0) {
+          incWrap.innerHTML = `<div class="settle-empty-box">هنوز درآمدی در «بانک من» برای این ماه ثبت نکردی.<br/>می‌تونی همین پایین پول جدید اضافه کنی.</div>`;
+        } else {
+          incWrap.innerHTML = settlementDraft.existingIncomes.map(inc => {
+            const meta = getIncomeStatusMeta(inc.status);
+            const tagCls = inc.status === 'received' ? 'tag-received'
+              : inc.status === 'cancelled' ? 'tag-cancelled'
+              : inc.status === 'custom' ? 'tag-custom' : '';
+            const valStr = inc.amount > 0 ? formatMoney(inc.amount) : '';
+            const previewStr = inc.amount > 0 ? `${formatMoney(inc.amount)} تومان` : '';
+            return `
+              <div class="settle-inc-card ${inc.selected ? 'selected' : ''}" data-settle-inc-id="${inc.id}">
+                <div class="settle-inc-top">
+                  <button type="button" class="settle-check-btn ${inc.selected ? 'checked' : ''}" data-settle-action="toggle-inc" data-id="${inc.id}" aria-pressed="${inc.selected ? 'true' : 'false'}">✓</button>
+                  <div class="settle-inc-info" data-settle-action="toggle-inc" data-id="${inc.id}">
+                    <div class="settle-inc-title">
+                      <span>${escapeHtml(inc.title)}</span>
+                      <span class="settle-status-tag ${tagCls}">${meta.label}</span>
+                    </div>
+                    <div class="settle-inc-sub">برنامه‌ریزی: ${formatMoney(inc.planned)} تومان${inc.actual > 0 && inc.actual !== inc.planned ? ` • واقعی فعلی: ${formatMoney(inc.actual)} تومان` : ''}</div>
+                  </div>
+                </div>
+                <div class="collapsible-wrap ${inc.selected ? 'open' : ''}" data-settle-inc-collapse="${inc.id}">
+                  <div class="collapsible-inner">
+                    <div class="settle-inc-input-box">
+                      <label class="settle-input-label" for="settleIncInput_${inc.id}">مبلغی که واقعاً رسیده (تومان):</label>
+                      <input type="text" inputmode="numeric" id="settleIncInput_${inc.id}" class="settle-money-input" data-settle-inc-input="${inc.id}" value="${valStr}" placeholder="۰" />
+                      <div class="settle-live-preview" data-settle-inc-preview="${inc.id}">${previewStr}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      renderSettlementNewIncomes();
+
+      // بخش ۲: خرج‌های پرداخت‌نشده ماه (بدون پس‌انداز)
+      const expWrap = document.getElementById('settleExpensesList');
+      if (expWrap) {
+        if (settlementDraft.expenseGroups.length === 0) {
+          expWrap.innerHTML = `<div class="settle-empty-box">🎉 همه خرج‌های این ماه تسویه شدن!<br/>مورد پرداخت‌نشده‌ای باقی نمونده.</div>`;
+        } else {
+          expWrap.innerHTML = settlementDraft.expenseGroups.map(grp => {
+            if (grp.type === 'single') {
+              return buildSettlementExpRowHtml(grp, true);
+            }
+            return `
+              <div class="settle-cat-group">
+                <div class="settle-cat-group-head">
+                  <span class="settle-cat-group-name"><span>${grp.catEmoji}</span><span>${escapeHtml(grp.catName)}</span></span>
+                  <span class="settle-cat-group-count">${toPersianDigits(grp.items.length)} مورد مانده</span>
+                </div>
+                ${grp.items.map(it => buildSettlementExpRowHtml(it, false)).join('')}
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      updateSettlementBalance();
+    }
+
+    function openSettlementMode() {
+      settlementDraft = buildSettlementDraft();
+      const titleEl = document.getElementById('settleNewIncTitle');
+      const amtEl = document.getElementById('settleNewIncAmount');
+      const prevEl = document.getElementById('settleNewIncPreview');
+      if (titleEl) titleEl.value = '';
+      if (amtEl) amtEl.value = '';
+      if (prevEl) prevEl.textContent = '';
+
+      renderSettlementBody();
+
+      const overlay = document.getElementById('settlementOverlay');
+      if (overlay) {
+        overlay.scrollTop = 0;
+        overlay.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          overlay.classList.add('open');
+        });
+      }
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSettlementMode() {
+      const overlay = document.getElementById('settlementOverlay');
+      if (overlay) {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+      document.body.style.overflow = '';
+      settlementDraft = null;
+    }
+
+    function requestCancelSettlement() {
+      askConfirm(
+        'انصراف از حالت تسویه؟',
+        'اگر خارج بشی، هیچ‌کدوم از تغییرات این جلسه ذخیره نمی‌شه. مطمئنی می‌خوای انصراف بدی؟',
+        () => {
+          closeSettlementMode();
+          showToast('از حالت تسویه خارج شدی (تغییری ذخیره نشد).');
+        }
+      );
+    }
+
+    function requestSaveSettlement() {
+      if (!settlementDraft) return;
+      const selIncCount = settlementDraft.existingIncomes.filter(i => i.selected).length;
+      const newIncCount = settlementDraft.newIncomes.length;
+      let settledExpCount = 0;
+      let prioChangedCount = 0;
+      for (const grp of settlementDraft.expenseGroups) {
+        if (grp.type === 'single') {
+          if (grp.settled) settledExpCount++;
+          if (grp.priority !== grp.origPriority) prioChangedCount++;
+        } else {
+          for (const it of grp.items) {
+            if (it.settled) settledExpCount++;
+            if (it.priority !== it.origPriority) prioChangedCount++;
+          }
+        }
+      }
+
+      const parts = [];
+      if (selIncCount > 0) parts.push(`${toPersianDigits(selIncCount)} درآمد موجود`);
+      if (newIncCount > 0) parts.push(`${toPersianDigits(newIncCount)} پول جدید`);
+      if (settledExpCount > 0) parts.push(`${toPersianDigits(settledExpCount)} خرج تسویه‌شده`);
+      if (prioChangedCount > 0) parts.push(`${toPersianDigits(prioChangedCount)} تغییر اولویت`);
+
+      const summaryMsg = parts.length > 0
+        ? `مطمئنی می‌خوای این تغییرات روی بودجه و بانک من اعمال بشه؟ (${parts.join('، ')})`
+        : 'هیچ درآمد یا خرجی تیک نخورده. مطمئنی می‌خوای حالت تسویه رو ببندی؟';
+
+      askConfirm(
+        'ذخیره و اعمال تسویه؟',
+        summaryMsg,
+        () => {
+          commitSettlementDraft();
+        }
+      );
+    }
+
+    function commitSettlementDraft() {
+      if (!settlementDraft) return;
+      const mData = ensureMonthExists(settlementDraft.year, settlementDraft.month);
+
+      // ۱. اعمال درآمدهای موجود انتخاب‌شده
+      for (const entry of settlementDraft.existingIncomes) {
+        if (!entry.selected) continue;
+        const target = (mData.incomes || []).find(i => i.id === entry.id);
+        if (!target) continue;
+        const amt = Math.max(0, Number(entry.amount) || 0);
+        if (target.planned > 0 && amt === target.planned) {
+          target.status = 'received';
+          target.actual = target.planned;
+        } else {
+          target.status = 'custom';
+          target.actual = amt;
+        }
+      }
+
+      // ۲. افزودن پول‌های جدید خارج از برنامه با وضعیت وصول‌شده (received)
+      for (const ni of settlementDraft.newIncomes) {
+        const amt = Math.max(0, Number(ni.amount) || 0);
+        mData.incomes.push({
+          id: makeId(),
+          title: ni.title,
+          note: '',
+          planned: amt,
+          actual: amt,
+          status: 'received'
+        });
+      }
+
+      // ۳. اعمال تسویه خرج‌ها و تغییرات اولویت
+      for (const grp of settlementDraft.expenseGroups) {
+        const cat = (mData.categories || []).find(c => c.id === grp.catId);
+        if (!cat) continue;
+        if (grp.type === 'single') {
+          cat.priority = !!grp.priority;
+          if (grp.settled) {
+            cat.done = true;
+            cat.actual = Math.max(0, Number(grp.amount) || 0);
+          }
+        } else {
+          for (const itDraft of grp.items) {
+            const sub = (cat.items || []).find(s => s.id === itDraft.subId);
+            if (!sub) continue;
+            sub.priority = !!itDraft.priority;
+            if (itDraft.settled) {
+              sub.done = true;
+              sub.actual = Math.max(0, Number(itDraft.amount) || 0);
+            }
+          }
+          if (Array.isArray(cat.items) && cat.items.length > 0) {
+            cat.done = cat.items.every(s => !!s.done);
+          }
+        }
+      }
+
+      saveState();
+      closeSettlementMode();
+      renderAll();
+      showToast('تسویه با موفقیت ذخیره و اعمال شد ✓');
+    }
+
     function bindEvents() {
       // تغییر تم
       document.getElementById('themeToggleBtn').addEventListener('click', () => {
@@ -7310,6 +8533,225 @@
           }
           document.getElementById('toastWrap').classList.remove('show');
           fn();
+        }
+      });
+
+      // ===================================================================
+      // رویدادهای حالت تسویه (Settlement Mode — v16)
+      // ===================================================================
+      const openSettleBtn = document.getElementById('openSettlementBtn');
+      if (openSettleBtn) {
+        openSettleBtn.addEventListener('click', () => openSettlementMode());
+      }
+
+      const settleCancelBtn = document.getElementById('settleCancelBtn');
+      if (settleCancelBtn) {
+        settleCancelBtn.addEventListener('click', () => requestCancelSettlement());
+      }
+
+      const settleSaveBtn = document.getElementById('settleSaveBtn');
+      if (settleSaveBtn) {
+        settleSaveBtn.addEventListener('click', () => requestSaveSettlement());
+      }
+
+      const settleNewIncTitleEl = document.getElementById('settleNewIncTitle');
+      const settleNewIncAmtEl = document.getElementById('settleNewIncAmount');
+      const settleNewIncPrevEl = document.getElementById('settleNewIncPreview');
+      const settleAddNewIncBtn = document.getElementById('settleAddNewIncBtn');
+
+      function updateSettleNewIncPreview() {
+        if (!settleNewIncAmtEl || !settleNewIncPrevEl) return;
+        const v = parseMoney(settleNewIncAmtEl.value);
+        settleNewIncPrevEl.textContent = v > 0 ? `${formatMoney(v)} تومان` : '';
+      }
+
+      function addSettlementNewIncome() {
+        if (!settlementDraft || !settleNewIncTitleEl || !settleNewIncAmtEl) return;
+        const title = settleNewIncTitleEl.value.trim();
+        const amount = parseMoney(settleNewIncAmtEl.value);
+        if (!title) {
+          showToast('عنوان پول جدید رو بنویس (مثلاً هدیه یا واریزی اضافه).');
+          settleNewIncTitleEl.focus();
+          return;
+        }
+        if (amount <= 0) {
+          showToast('مبلغ پول جدید باید بیشتر از صفر باشه.');
+          settleNewIncAmtEl.focus();
+          return;
+        }
+        settlementDraft.newIncomes.push({
+          id: makeId(),
+          title,
+          amount
+        });
+        settleNewIncTitleEl.value = '';
+        settleNewIncAmtEl.value = '';
+        updateSettleNewIncPreview();
+        renderSettlementNewIncomes();
+        updateSettlementBalance();
+        settleNewIncTitleEl.focus();
+      }
+
+      if (settleNewIncAmtEl) {
+        settleNewIncAmtEl.addEventListener('input', updateSettleNewIncPreview);
+        settleNewIncAmtEl.addEventListener('blur', () => {
+          const v = parseMoney(settleNewIncAmtEl.value);
+          settleNewIncAmtEl.value = v > 0 ? formatMoney(v) : '';
+          updateSettleNewIncPreview();
+        });
+        settleNewIncAmtEl.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addSettlementNewIncome();
+          }
+        });
+      }
+      if (settleNewIncTitleEl) {
+        settleNewIncTitleEl.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (settleNewIncAmtEl) settleNewIncAmtEl.focus();
+          }
+        });
+      }
+      if (settleAddNewIncBtn) {
+        settleAddNewIncBtn.addEventListener('click', addSettlementNewIncome);
+      }
+
+      const settleOverlay = document.getElementById('settlementOverlay');
+      if (settleOverlay) {
+        settleOverlay.addEventListener('click', e => {
+          if (!settlementDraft) return;
+          const actionEl = e.target.closest('[data-settle-action]');
+          if (!actionEl) return;
+          const action = actionEl.dataset.settleAction;
+
+          if (action === 'toggle-inc') {
+            const id = actionEl.dataset.id;
+            const entry = settlementDraft.existingIncomes.find(i => i.id === id);
+            if (!entry) return;
+            entry.selected = !entry.selected;
+            const card = settleOverlay.querySelector(`[data-settle-inc-id="${id}"]`);
+            if (card) {
+              card.classList.toggle('selected', entry.selected);
+              const chk = card.querySelector('.settle-check-btn');
+              if (chk) {
+                chk.classList.toggle('checked', entry.selected);
+                chk.setAttribute('aria-pressed', entry.selected ? 'true' : 'false');
+              }
+              const col = card.querySelector(`[data-settle-inc-collapse="${id}"]`);
+              if (col) col.classList.toggle('open', entry.selected);
+            }
+            updateSettlementBalance();
+            return;
+          }
+
+          if (action === 'remove-new-inc') {
+            const id = actionEl.dataset.id;
+            const card = settleOverlay.querySelector(`[data-settle-new-inc-id="${id}"]`);
+            const doRemove = () => {
+              if (!settlementDraft) return;
+              settlementDraft.newIncomes = settlementDraft.newIncomes.filter(i => i.id !== id);
+              renderSettlementNewIncomes();
+              updateSettlementBalance();
+            };
+            if (card) {
+              animateRowExit(card, 'exit-delete', doRemove);
+            } else {
+              doRemove();
+            }
+            return;
+          }
+
+          if (action === 'toggle-exp') {
+            const key = actionEl.dataset.key;
+            const entry = findSettlementExpenseEntry(key);
+            if (!entry) return;
+            entry.settled = !entry.settled;
+            const row = settleOverlay.querySelector(`[data-settle-exp-key="${key}"]`);
+            if (row) {
+              row.classList.toggle('is-settled', entry.settled);
+              const chk = row.querySelector('.settle-check-btn');
+              if (chk) {
+                chk.classList.toggle('checked', entry.settled);
+                chk.setAttribute('aria-pressed', entry.settled ? 'true' : 'false');
+              }
+            }
+            updateSettlementBalance();
+            return;
+          }
+
+          if (action === 'toggle-prio') {
+            const key = actionEl.dataset.key;
+            const entry = findSettlementExpenseEntry(key);
+            if (!entry) return;
+            entry.priority = !entry.priority;
+            const row = settleOverlay.querySelector(`[data-settle-exp-key="${key}"]`);
+            if (row) {
+              row.classList.toggle('is-priority', entry.priority);
+              const btn = row.querySelector('.settle-prio-btn');
+              if (btn) {
+                btn.classList.toggle('active', entry.priority);
+                btn.innerHTML = `<span>🔥</span><span>${entry.priority ? 'اولویت' : 'عادی'}</span>`;
+                btn.classList.remove('prio-pop');
+                void btn.offsetWidth;
+                btn.classList.add('prio-pop');
+              }
+            }
+            return;
+          }
+        });
+
+        settleOverlay.addEventListener('input', e => {
+          if (!settlementDraft) return;
+          const incId = e.target.dataset.settleIncInput;
+          if (incId) {
+            const entry = settlementDraft.existingIncomes.find(i => i.id === incId);
+            if (!entry) return;
+            const val = parseMoney(e.target.value);
+            entry.amount = val;
+            const prev = settleOverlay.querySelector(`[data-settle-inc-preview="${incId}"]`);
+            if (prev) prev.textContent = val > 0 ? `${formatMoney(val)} تومان` : '';
+            updateSettlementBalance();
+            return;
+          }
+          const expKey = e.target.dataset.settleExpInput;
+          if (expKey) {
+            const entry = findSettlementExpenseEntry(expKey);
+            if (!entry) return;
+            entry.amount = parseMoney(e.target.value);
+            updateSettlementBalance();
+          }
+        });
+
+        settleOverlay.addEventListener('focusout', e => {
+          if (!settlementDraft) return;
+          const incId = e.target.dataset.settleIncInput;
+          if (incId) {
+            const val = parseMoney(e.target.value);
+            e.target.value = val > 0 ? formatMoney(val) : '';
+            return;
+          }
+          const expKey = e.target.dataset.settleExpInput;
+          if (expKey) {
+            const val = parseMoney(e.target.value);
+            e.target.value = val > 0 ? formatMoney(val) : '';
+          }
+        });
+      }
+
+      // کلید Escape: بستن مودال تأیید یا درخواست انصراف امن از حالت تسویه
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        const confirmEl = document.getElementById('confirmModal');
+        if (confirmEl && confirmEl.classList.contains('open')) {
+          closeModal('confirmModal');
+          pendingConfirmAction = null;
+          return;
+        }
+        const overlay = document.getElementById('settlementOverlay');
+        if (overlay && overlay.classList.contains('open')) {
+          requestCancelSettlement();
         }
       });
     }
