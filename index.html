@@ -3966,7 +3966,7 @@
     }
 
     let state = {
-      version: 14,
+      version: 15,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -4166,8 +4166,15 @@
       if (!state.years[yKey][mKey]) {
         state.years[yKey][mKey] = createDefaultMonthData();
       } else {
-        state.years[yKey][mKey].categories = keepSavingsLast(normalizeCategories(state.years[yKey][mKey].categories));
-        state.years[yKey][mKey].incomes = normalizeIncomes(state.years[yKey][mKey]);
+        const mObj = state.years[yKey][mKey];
+        if (!Array.isArray(mObj.categories)) {
+          mObj.categories = keepSavingsLast([]);
+        } else if (!mObj.categories.some(c => c.isSavings)) {
+          mObj.categories.push(createCategoryObj({ name: 'پس‌انداز', emoji: '🏦', isSavings: true }));
+        }
+        if (!Array.isArray(mObj.incomes)) {
+          mObj.incomes = normalizeIncomes(mObj);
+        }
       }
       return state.years[yKey][mKey];
     }
@@ -5442,7 +5449,7 @@
       toastTimer = setTimeout(() => {
         wrap.classList.remove('show');
         undoCallback = null;
-      }, onUndo ? 4800 : 2800);
+      }, onUndo ? 6000 : 2800);
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -5650,7 +5657,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 14,
+        version: 15,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -6504,11 +6511,15 @@
         } else if (action === 'send-sub-next-month') {
           const subRow = e.target.closest('.subitem-row');
           if (!subRow) return;
-          const sub = (cat.items || []).find(it => it.id === subRow.dataset.subId);
+          const subId = subRow.dataset.subId;
+          const origCatId = cat.id;
+          const origYear = state.currentYear;
+          const origMonth = state.currentMonth;
+          const sub = (cat.items || []).find(it => it.id === subId);
           if (!sub) return;
 
-          let nextYear = state.currentYear;
-          let nextMonth = state.currentMonth + 1;
+          let nextYear = origYear;
+          let nextMonth = origMonth + 1;
           if (nextMonth > 11) {
             nextMonth = 0;
             nextYear += 1;
@@ -6518,57 +6529,86 @@
           const prioText = sub.priority ? ' (به‌صورت اولویت‌دار 🔥)' : '';
 
           askConfirm(
-            `ارسال به ${nextMonthLabel}`,
-            `می‌خوای «${sub.name}»${plannedText}${prioText} رو به هزینه‌های ${nextMonthLabel} در دسته‌ی «${cat.name}» بفرستی؟ (در ماه جاری هم حفظ می‌شه)`,
+            `انتقال به ${nextMonthLabel}`,
+            `می‌خوای «${sub.name}»${plannedText}${prioText} از این ماه منتقل بشه به هزینه‌های ${nextMonthLabel} در دسته‌ی «${cat.name}»؟`,
             () => {
-              const nextData = ensureMonthExists(nextYear, nextMonth);
-              const targetName = String(cat.name || '').trim();
-              let targetCat = (nextData.categories || []).find(
-                c => !c.isSavings && String(c.name || '').trim() === targetName
-              );
-              let createdCatId = null;
-              if (!targetCat) {
-                targetCat = createCategoryObj({
-                  name: targetName || 'بدون نام',
-                  emoji: cat.emoji || '🛍️',
-                  isSavings: false,
-                  fromWishlist: false
-                });
-                createdCatId = targetCat.id;
-                nextData.categories.push(targetCat);
-                nextData.categories = keepSavingsLast(nextData.categories);
-              }
-              if (!Array.isArray(targetCat.items)) targetCat.items = [];
-              const clonedSub = {
-                id: makeId(),
-                name: sub.name,
-                planned: Number(sub.planned) || 0,
-                actual: 0,
-                done: false,
-                priority: !!sub.priority
-              };
-              targetCat.items.push(clonedSub);
-              saveState();
-              renderDateStrip();
-              actionBtn.classList.remove('prio-pop');
-              void actionBtn.offsetWidth;
-              actionBtn.classList.add('prio-pop');
-              setTimeout(() => actionBtn.classList.remove('prio-pop'), 320);
+              animateRowExit(subRow, 'exit-defer', () => {
+                const srcData = ensureMonthExists(origYear, origMonth);
+                const srcCat = (srcData.categories || []).find(c => c.id === origCatId);
+                if (!srcCat || !Array.isArray(srcCat.items)) return;
+                const curIdx = srcCat.items.findIndex(it => it.id === subId);
+                if (curIdx === -1) return;
+                const movedSub = srcCat.items.splice(curIdx, 1)[0];
 
-              showToast(`«${sub.name}» به دسته‌ی «${targetCat.name}» در ${nextMonthLabel} فرستاده شد ⏭️`, () => {
-                const nData = ensureMonthExists(nextYear, nextMonth);
-                if (createdCatId) {
-                  const cIdx = (nData.categories || []).findIndex(c => c.id === createdCatId);
-                  if (cIdx !== -1) nData.categories.splice(cIdx, 1);
-                } else {
-                  const tCat = (nData.categories || []).find(c => c.id === targetCat.id);
-                  if (tCat && Array.isArray(tCat.items)) {
-                    const sIdx = tCat.items.findIndex(it => it.id === clonedSub.id);
-                    if (sIdx !== -1) tCat.items.splice(sIdx, 1);
-                  }
+                const nextData = ensureMonthExists(nextYear, nextMonth);
+                const targetName = String(srcCat.name || '').trim();
+                let targetCat = (nextData.categories || []).find(
+                  c => !c.isSavings && String(c.name || '').trim() === targetName
+                );
+                let createdCatId = null;
+                if (!targetCat) {
+                  targetCat = createCategoryObj({
+                    name: targetName || 'بدون نام',
+                    emoji: srcCat.emoji || '🛍️',
+                    isSavings: false,
+                    fromWishlist: false
+                  });
+                  createdCatId = targetCat.id;
+                  nextData.categories.push(targetCat);
+                  nextData.categories = keepSavingsLast(nextData.categories);
                 }
+                const targetCatId = targetCat.id;
+                const targetCatName = targetCat.name;
+                if (!Array.isArray(targetCat.items)) targetCat.items = [];
+                const clonedSub = {
+                  id: makeId(),
+                  name: movedSub.name,
+                  planned: Number(movedSub.planned) || 0,
+                  actual: 0,
+                  done: false,
+                  priority: !!movedSub.priority
+                };
+                targetCat.items.push(clonedSub);
                 saveState();
+                renderBankSummary(false);
                 renderDateStrip();
+
+                if (srcCat.items.length === 0) {
+                  renderExpenseList();
+                } else {
+                  subRow.remove();
+                  updateCardLiveReadouts(card, srcCat);
+                  const stNow = getCategoryStats(srcCat);
+                  const subCountTag = card.querySelector('.sub-count-tag');
+                  if (subCountTag) subCountTag.textContent = `${toPersianDigits(stNow.doneSubCount)} از ${toPersianDigits(stNow.totalSubCount)} مورد`;
+                }
+
+                showToast(`«${movedSub.name}» به دسته‌ی «${targetCatName}» در ${nextMonthLabel} منتقل شد ⏭️`, () => {
+                  // ۱. حذف از ماه بعد (و حذف دسته‌ی خودکار ساخته‌شده در صورت نیاز)
+                  const nData = ensureMonthExists(nextYear, nextMonth);
+                  if (createdCatId) {
+                    const cIdx = (nData.categories || []).findIndex(c => c.id === createdCatId);
+                    if (cIdx !== -1) nData.categories.splice(cIdx, 1);
+                  } else {
+                    const tCat = (nData.categories || []).find(c => c.id === targetCatId);
+                    if (tCat && Array.isArray(tCat.items)) {
+                      const sIdx = tCat.items.findIndex(it => it.id === clonedSub.id);
+                      if (sIdx !== -1) tCat.items.splice(sIdx, 1);
+                    }
+                  }
+                  // ۲. بازگرداندن زیرمورد به دسته‌ی اصلی در ماه مبدأ
+                  const oData = ensureMonthExists(origYear, origMonth);
+                  const oCat = (oData.categories || []).find(c => c.id === origCatId);
+                  if (oCat) {
+                    if (!Array.isArray(oCat.items)) oCat.items = [];
+                    oCat.items.splice(Math.min(curIdx, oCat.items.length), 0, movedSub);
+                  }
+                  saveState();
+                  renderBankSummary(false);
+                  renderExpenseList();
+                  renderDateStrip();
+                  showToast('بازگردانی انجام شد ↩️');
+                });
               });
             }
           );
@@ -6607,15 +6647,24 @@
               const subCountTag = card.querySelector('.sub-count-tag');
               if (subCountTag) subCountTag.textContent = `${toPersianDigits(stNow.doneSubCount)} از ${toPersianDigits(stNow.totalSubCount)} مورد`;
             }
+            const origYear = state.currentYear;
+            const origMonth = state.currentMonth;
+            const origCatId = cat.id;
             showToast(`«${sub.name}» به بخش موکول‌شده در سبد دلخواه رفت ↪️`, () => {
               const dIdx = state.deferredItems.findIndex(x => x.id === deferredObj.id);
               if (dIdx !== -1) state.deferredItems.splice(dIdx, 1);
-              cat.items.splice(curIdx, 0, sub);
+              const oData = ensureMonthExists(origYear, origMonth);
+              const oCat = (oData.categories || []).find(c => c.id === origCatId);
+              if (oCat) {
+                if (!Array.isArray(oCat.items)) oCat.items = [];
+                oCat.items.splice(Math.min(curIdx, oCat.items.length), 0, sub);
+              }
               saveState();
               renderBankSummary(false);
               renderExpenseList();
               renderWishlist();
               renderDateStrip();
+              showToast('بازگردانی انجام شد ↩️');
             });
           });
         } else if (action === 'toggle-sub-priority') {
@@ -6832,12 +6881,21 @@
               const subCountTag = card.querySelector('.sub-count-tag');
               if (subCountTag) subCountTag.textContent = `${toPersianDigits(stNow.doneSubCount)} از ${toPersianDigits(stNow.totalSubCount)} مورد`;
             }
+            const origYear = state.currentYear;
+            const origMonth = state.currentMonth;
+            const origCatId = cat.id;
             showToast(`«${removedSub.name}» حذف شد`, () => {
-              cat.items.splice(curIdx, 0, removedSub);
+              const oData = ensureMonthExists(origYear, origMonth);
+              const oCat = (oData.categories || []).find(c => c.id === origCatId);
+              if (oCat) {
+                if (!Array.isArray(oCat.items)) oCat.items = [];
+                oCat.items.splice(Math.min(curIdx, oCat.items.length), 0, removedSub);
+              }
               saveState();
               renderBankSummary(false);
               renderExpenseList();
               renderDateStrip();
+              showToast('بازگردانی انجام شد ↩️');
             });
           });
         }
@@ -7246,6 +7304,10 @@
         if (typeof undoCallback === 'function') {
           const fn = undoCallback;
           undoCallback = null;
+          if (toastTimer) {
+            clearTimeout(toastTimer);
+            toastTimer = null;
+          }
           document.getElementById('toastWrap').classList.remove('show');
           fn();
         }
