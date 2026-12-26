@@ -3934,6 +3934,312 @@
       }
     }
 
+    /* =====================================================================
+       منوی سه‌نقطه زیرمورد + دوبار لمس بدون زوم + لاگ تسویه‌های قبلی (v17)
+       ===================================================================== */
+    .cat-name, .savings-name-glow, .subitem-name {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    .sub-more-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mini-icon-btn.sub-more-btn {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+
+    .sub-more-menu {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      min-width: 176px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] .sub-more-menu {
+      background: #1B2D47;
+      border-color: #334F73;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .sub-more-menu.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .sub-more-item {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: right;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sub-more-item:hover {
+      background: var(--sky-soft);
+      color: var(--sky-strong);
+    }
+
+    .sub-more-item:active {
+      transform: scale(0.98);
+    }
+
+    .collapsible-wrap.menu-open,
+    .collapsible-wrap.menu-open > .collapsible-inner {
+      overflow: visible !important;
+    }
+
+    /* نوار ۳ ستونه آمار در حالت تسویه */
+    .settlement-balance-meta.three-cols {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .settlement-balance-meta.three-cols .settlement-meta-pill {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 7px 8px;
+      font-size: 10.5px;
+    }
+
+    .settlement-balance-meta.three-cols .settlement-meta-pill strong {
+      font-size: 11.5px;
+    }
+
+    .settlement-meta-pill.prior-pill strong {
+      color: var(--red-text);
+    }
+
+    /* بخش تسویه‌های قبلی این ماه */
+    .settle-prior-card {
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .settle-prior-card.selected {
+      border-color: rgba(244, 63, 94, 0.34);
+      background: linear-gradient(135deg, var(--surface-soft), rgba(244, 63, 94, 0.06));
+    }
+
+    .settle-prior-card:not(.selected) {
+      opacity: 0.7;
+    }
+
+    .settle-prior-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .settle-prior-info {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .settle-prior-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .settle-prior-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .settle-prior-amount {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--red-text);
+      white-space: nowrap;
+    }
+
+    .settle-prior-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .settle-detail-btn {
+      padding: 4px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .settle-detail-btn:hover {
+      border-color: var(--sky);
+      color: var(--sky-strong);
+    }
+
+    .settle-prior-items {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .settle-prior-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .settle-prior-item-row strong {
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* دکمه نمایش/مخفی خرج‌های قبلاً تسویه‌شده */
+    .settle-show-paid-bar {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .settle-show-paid-bar.active {
+      border-color: var(--done-border);
+      background: var(--done-bg);
+    }
+
+    .settle-exp-row.is-already-paid {
+      border-style: dashed;
+      border-color: var(--done-border);
+      background: var(--done-bg);
+      opacity: 0.78;
+    }
+
+    .settle-already-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-text);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 420px) {
+      .settlement-balance-meta.three-cols {
+        grid-template-columns: 1fr;
+      }
+      .settlement-balance-meta.three-cols .settlement-meta-pill {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    /* =====================================================================
+       یادداشت ریز و گوگولی فرمول ماشین‌حساب زیر کادرهای قیمت (v18)
+       ===================================================================== */
+    .calc-expr-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      color: var(--sky-strong);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.1px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+      opacity: 0.92;
+      animation: smoothReveal 0.18s ease;
+      transition: opacity 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+
+    .calc-expr-note:hover {
+      opacity: 1;
+      transform: translateY(-0.5px);
+    }
+
+    .calc-expr-note .calc-expr-math {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .settle-exp-amount-row {
+      flex-wrap: wrap;
+    }
+
+    .settle-exp-amount-row .calc-expr-note {
+      flex-basis: 100%;
+      width: fit-content;
+      margin-top: 2px;
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 390px) {
@@ -4039,7 +4345,7 @@
           <div class="income-add-row">
             <input type="text" class="text-input compact" id="newIncomeTitleInput" placeholder="عنوان (مثلاً حقوق، وام، طلب...)" autocomplete="off" />
             <div class="money-input-wrap">
-              <input type="text" inputmode="numeric" class="money-input compact" id="newIncomePlannedInput" placeholder="مبلغ برنامه" autocomplete="off" />
+              <input type="text" inputmode="text" class="money-input compact" id="newIncomePlannedInput" placeholder="مبلغ برنامه" autocomplete="off" />
               <span class="input-unit">تومان</span>
             </div>
           </div>
@@ -4206,7 +4512,7 @@
             <input type="text" class="text-input" id="wishlistNameInput" placeholder="مثلاً تخت، هدفون، کتونی، سفر شمال..." autocomplete="off" />
             <div class="wishlist-row-2">
               <div class="money-input-wrap">
-                <input type="text" inputmode="numeric" class="money-input" id="wishlistPriceInput" placeholder="قیمت حدودی (اختیاری)" autocomplete="off" />
+                <input type="text" inputmode="text" class="money-input" id="wishlistPriceInput" placeholder="قیمت حدودی (اختیاری)" autocomplete="off" />
                 <span class="input-unit">تومان</span>
               </div>
               <button type="button" class="btn-primary" id="addWishlistBtn">+ افزودن</button>
@@ -4303,7 +4609,7 @@
       <div class="field-group" id="catPlannedFieldWrap">
         <label class="field-label" for="catPlannedInput">مبلغ برنامه‌ریزی‌شده اولیه (اختیاری)</label>
         <div class="money-input-wrap">
-          <input type="text" inputmode="numeric" class="money-input" id="catPlannedInput" placeholder="مثلاً ۱٬۵۰۰٬۰۰۰" autocomplete="off" />
+          <input type="text" inputmode="text" class="money-input" id="catPlannedInput" placeholder="مثلاً ۱٬۵۰۰٬۰۰۰" autocomplete="off" />
           <span class="input-unit">تومان</span>
         </div>
       </div>
@@ -4363,7 +4669,7 @@
       <div class="field-group" style="margin-bottom: 10px;">
         <label class="field-label" for="wishEditPrice">قیمت حدودی (تومان)</label>
         <div class="money-input-wrap">
-          <input type="text" inputmode="numeric" class="money-input" id="wishEditPrice" placeholder="اختیاری" autocomplete="off" />
+          <input type="text" inputmode="text" class="money-input" id="wishEditPrice" placeholder="اختیاری" autocomplete="off" />
           <span class="input-unit">تومان</span>
         </div>
       </div>
@@ -4440,13 +4746,17 @@
             <span class="settlement-balance-label">پولی که برای تسویه داری</span>
             <span class="settlement-balance-value" id="settleRemainingAmount">۰ تومان</span>
           </div>
-          <div class="settlement-balance-meta">
+          <div class="settlement-balance-meta three-cols">
             <div class="settlement-meta-pill inc-pill">
               <span>ورودی انتخاب‌شده</span>
               <strong id="settleIncomesTotal">۰ تومان</strong>
             </div>
+            <div class="settlement-meta-pill prior-pill">
+              <span>تسویه‌های قبلی</span>
+              <strong id="settlePriorTotal">۰ تومان</strong>
+            </div>
             <div class="settlement-meta-pill exp-pill">
-              <span>تسویه‌شده در این جلسه</span>
+              <span>تسویه این جلسه</span>
               <strong id="settleExpensesTotal">۰ تومان</strong>
             </div>
           </div>
@@ -4467,7 +4777,7 @@
           <h4 class="settle-new-inc-title"><span>➕</span> افزودن پول جدید (خارج از برنامه)</h4>
           <div class="settle-new-inc-grid">
             <input type="text" class="settle-text-input" id="settleNewIncTitle" placeholder="مثلاً هدیه، واریزی اضافه..." />
-            <input type="text" inputmode="numeric" class="settle-money-input" id="settleNewIncAmount" placeholder="مبلغ به تومان" />
+            <input type="text" inputmode="text" class="settle-money-input" id="settleNewIncAmount" placeholder="مبلغ به تومان" />
           </div>
           <div class="settle-new-inc-footer">
             <span class="settle-live-preview" id="settleNewIncPreview"></span>
@@ -4476,12 +4786,26 @@
         </div>
       </section>
 
-      <!-- بخش ۲: خرج‌هایی که الان تسویه می‌کنی -->
+      <!-- بخش ۲: تسویه‌های قبلی این ماه (در صورت وجود) -->
+      <section class="settlement-section hidden" id="settlePriorSection" aria-label="تسویه‌های قبلی این ماه">
+        <div class="settlement-section-head">
+          <h3 class="settlement-section-title"><span>📜</span> تسویه‌های قبلی این ماه</h3>
+          <span class="settlement-section-hint">تیک بزن تا از موجودی کم بشه</span>
+        </div>
+        <div class="settlement-list" id="settlePriorList"></div>
+      </section>
+
+      <!-- بخش ۳: خرج‌هایی که الان تسویه می‌کنی -->
       <section class="settlement-section" aria-label="خرج‌های تسویه">
         <div class="settlement-section-head">
           <h3 class="settlement-section-title"><span>🧾</span> کدوم خرج‌ها رو الان تسویه می‌کنی؟</h3>
-          <span class="settlement-section-hint">فقط پرداخت‌نشده‌ها</span>
+          <span class="settlement-section-hint" id="settleExpSectionHint">فقط پرداخت‌نشده‌ها</span>
         </div>
+
+        <button type="button" class="settle-show-paid-bar hidden" id="settleShowPaidBtn" aria-pressed="false">
+          <span class="savings-toggle-label"><span>👁️</span><span id="settleShowPaidLabel">نمایش خرج‌های قبلاً تسویه‌شده</span></span>
+          <span class="savings-toggle-switch" aria-hidden="true"></span>
+        </button>
 
         <div class="settlement-list" id="settleExpensesList"></div>
       </section>
@@ -4584,11 +4908,100 @@
         .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
     }
 
+    // ارزیابی ایمن عبارت‌های ریاضی داخل کادرهای قیمت (مثلاً 3*3000000 یا 150000+250000)
+    function formatPrettyCalcExpr(normalized) {
+      const tokens = normalized.match(/\d+(?:\.\d+)?|[()+\-*/]/g);
+      if (!tokens) return '';
+      return tokens.map(tok => {
+        if (/^\d+(?:\.\d+)?$/.test(tok)) {
+          if (tok.includes('.')) {
+            const [intP, decP] = tok.split('.');
+            const intFmt = Number(intP).toLocaleString('en-US').replace(/,/g, '٬');
+            return toPersianDigits(`${intFmt}٫${decP}`);
+          }
+          return formatMoney(Number(tok));
+        }
+        if (tok === '*') return ' × ';
+        if (tok === '/') return ' ÷ ';
+        if (tok === '+') return ' + ';
+        if (tok === '-') return ' − ';
+        return tok;
+      }).join('').replace(/\s+/g, ' ').trim();
+    }
+
+    function evalMoneyExpression(raw) {
+      const str = toEnglishDigits(String(raw == null ? '' : raw))
+        .replace(/[×xX∗]/g, '*')
+        .replace(/[÷]/g, '/')
+        .replace(/[−–]/g, '-')
+        .replace(/[,٬\s]/g, '');
+      if (!str) return { isExpr: false, value: 0, pretty: '', rawNorm: '' };
+
+      // فقط اگر واقعاً عملگر ریاضی در عبارت وجود داشته باشد
+      const hasOp = /[+\-*/]/.test(str.replace(/^[+-]/, ''));
+      if (!hasOp) {
+        const cleaned = str.replace(/[^0-9]/g, '');
+        const num = cleaned ? parseInt(cleaned, 10) : 0;
+        return { isExpr: false, value: Number.isFinite(num) ? num : 0, pretty: '', rawNorm: '' };
+      }
+
+      // توکنایزر و پارسر بازگشتی ایمن (+ - * / و پرانتز)
+      const safeStr = str.replace(/[^0-9.+\-*/()]/g, '');
+      const tokens = safeStr.match(/\d+(?:\.\d+)?|[()+\-*/]/g);
+      if (!tokens || tokens.length < 3) {
+        return { isExpr: false, value: 0, pretty: '', rawNorm: '' };
+      }
+
+      let pos = 0;
+      function parseExpr() {
+        let val = parseTerm();
+        while (pos < tokens.length && (tokens[pos] === '+' || tokens[pos] === '-')) {
+          const op = tokens[pos++];
+          const right = parseTerm();
+          val = op === '+' ? val + right : val - right;
+        }
+        return val;
+      }
+      function parseTerm() {
+        let val = parseFactor();
+        while (pos < tokens.length && (tokens[pos] === '*' || tokens[pos] === '/')) {
+          const op = tokens[pos++];
+          const right = parseFactor();
+          if (op === '*') val = val * right;
+          else val = right !== 0 ? val / right : NaN;
+        }
+        return val;
+      }
+      function parseFactor() {
+        if (pos >= tokens.length) return NaN;
+        if (tokens[pos] === '+') { pos++; return parseFactor(); }
+        if (tokens[pos] === '-') { pos++; return -parseFactor(); }
+        if (tokens[pos] === '(') {
+          pos++;
+          const val = parseExpr();
+          if (tokens[pos] === ')') pos++;
+          return val;
+        }
+        const num = parseFloat(tokens[pos++]);
+        return Number.isFinite(num) ? num : NaN;
+      }
+
+      const result = parseExpr();
+      if (pos !== tokens.length || !Number.isFinite(result)) {
+        return { isExpr: false, value: 0, pretty: '', rawNorm: '' };
+      }
+      const rounded = Math.max(0, Math.round(result));
+      return {
+        isExpr: true,
+        value: rounded,
+        pretty: formatPrettyCalcExpr(safeStr),
+        rawNorm: safeStr
+      };
+    }
+
     function parseMoney(raw) {
-      const cleaned = toEnglishDigits(raw).replace(/[^0-9]/g, '');
-      if (!cleaned) return 0;
-      const num = parseInt(cleaned, 10);
-      return Number.isFinite(num) ? num : 0;
+      const evaluated = evalMoneyExpression(raw);
+      return evaluated.value;
     }
 
     // تبدیل ورودی اعشاری (برای دلار، طلا و نقره)
@@ -4670,6 +5083,7 @@
     function createDefaultMonthData() {
       return {
         incomes: [],
+        settlements: [],
         estimatedIncome: 0,
         actualIncome: 0,
         categories: DEFAULT_CATEGORIES.map(createCategoryObj)
@@ -4778,7 +5192,7 @@
     }
 
     let state = {
-      version: 16,
+      version: 18,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -4796,7 +5210,9 @@
       deferredItems: [],
       // برداشت‌ها از گاوصندوق پس‌انداز به درآمد یک ماه مشخص:
       // [{ id, year, month, assetKey, amount }]
-      savingsWithdrawals: []
+      savingsWithdrawals: [],
+      // یادداشت‌های ریز فرمول ماشین‌حساب برای کادرهای قیمت
+      calcNotes: {}
     };
 
     let editingCategoryId = null;
@@ -4942,7 +5358,8 @@
               years: parsed.years && typeof parsed.years === 'object' ? parsed.years : {},
               wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
               deferredItems: Array.isArray(parsed.deferredItems) ? parsed.deferredItems : [],
-              savingsWithdrawals: Array.isArray(parsed.savingsWithdrawals) ? parsed.savingsWithdrawals : []
+              savingsWithdrawals: Array.isArray(parsed.savingsWithdrawals) ? parsed.savingsWithdrawals : [],
+              calcNotes: parsed.calcNotes && typeof parsed.calcNotes === 'object' && !Array.isArray(parsed.calcNotes) ? parsed.calcNotes : {}
             };
           }
         }
@@ -4957,6 +5374,7 @@
             if (yr[mKey]) {
               yr[mKey].categories = keepSavingsLast(normalizeCategories(yr[mKey].categories));
               yr[mKey].incomes = normalizeIncomes(yr[mKey]);
+              if (!Array.isArray(yr[mKey].settlements)) yr[mKey].settlements = [];
             }
           });
         }
@@ -4987,6 +5405,9 @@
         }
         if (!Array.isArray(mObj.incomes)) {
           mObj.incomes = normalizeIncomes(mObj);
+        }
+        if (!Array.isArray(mObj.settlements)) {
+          mObj.settlements = [];
         }
       }
       return state.years[yKey][mKey];
@@ -5333,14 +5754,14 @@
               <div class="field-group">
                 <label class="field-label">برنامه‌ریزی‌شده</label>
                 <div class="money-input-wrap">
-                  <input type="text" inputmode="numeric" class="money-input compact" data-inc-field="planned" value="${inc.planned > 0 ? formatMoney(inc.planned) : ''}" placeholder="۰" autocomplete="off" />
+                  <input type="text" inputmode="text" class="money-input compact" data-inc-field="planned" value="${inc.planned > 0 ? formatMoney(inc.planned) : ''}" placeholder="۰" autocomplete="off" />
                   <span class="input-unit">تومان</span>
                 </div>
               </div>
               <div class="field-group">
                 <label class="field-label">درآمد واقعی (مبلغ متفاوت)</label>
                 <div class="money-input-wrap">
-                  <input type="text" inputmode="numeric" class="money-input compact" data-inc-field="actual" value="${actualValText}" placeholder="اختیاری" autocomplete="off" />
+                  <input type="text" inputmode="text" class="money-input compact" data-inc-field="actual" value="${actualValText}" placeholder="اختیاری" autocomplete="off" />
                   <span class="input-unit">تومان</span>
                 </div>
               </div>
@@ -5676,13 +6097,19 @@
       return `
         <div class="subitem-title-group">
           <button type="button" class="done-check small ${it.done ? 'checked' : ''}" data-action="toggle-sub-done" aria-label="تیک انجام شد برای ${escapeHtml(it.name)}">✓</button>
-          <span class="subitem-name">${escapeHtml(it.name)}</span>
+          <span class="subitem-name" data-dbl-edit="sub" title="برای ویرایش نام، دوبار لمس کن">${escapeHtml(it.name)}</span>
           <button type="button" class="sub-prio-pill ${it.priority ? 'active' : ''}" data-action="toggle-sub-priority" title="${it.priority ? 'برداشتن اولویت' : 'اولویت‌دار کردن'}">${it.priority ? '🔥 اولویت‌دار' : '🔥'}</button>
         </div>
         <div class="card-mini-actions">
-          <button type="button" class="mini-icon-btn" data-action="edit-sub-name" title="ویرایش عنوان زیرمورد">✏️</button>
-          <button type="button" class="mini-icon-btn next-month-btn" data-action="send-sub-next-month" title="ارسال این زیرمورد به ماه بعد">⏭️</button>
-          <button type="button" class="mini-icon-btn defer-btn" data-action="defer-sub" title="موکول به بعداً (سبد دلخواه)">↪️</button>
+          <div class="sub-more-wrap">
+            <button type="button" class="mini-icon-btn sub-more-btn" data-action="toggle-sub-menu" aria-haspopup="true" aria-expanded="false" title="گزینه‌های بیشتر">⋮</button>
+            <div class="sub-more-menu" role="menu">
+              <button type="button" class="sub-more-item" role="menuitem" data-action="send-sub-prev-month"><span>⏮️</span><span>ارسال به ماه قبل</span></button>
+              <button type="button" class="sub-more-item" role="menuitem" data-action="send-sub-next-month"><span>⏭️</span><span>ارسال به ماه بعد</span></button>
+              <button type="button" class="sub-more-item" role="menuitem" data-action="defer-sub"><span>↪️</span><span>موکول به بعداً</span></button>
+              <button type="button" class="sub-more-item" role="menuitem" data-action="edit-sub-name"><span>✏️</span><span>ویرایش عنوان</span></button>
+            </div>
+          </div>
           <button type="button" class="mini-icon-btn danger" data-action="delete-sub" title="حذف زیرمورد">✕</button>
         </div>
       `;
@@ -5696,7 +6123,7 @@
               <div class="subitem-quick-col">
                 <input type="text" class="text-input compact" data-role="new-sub-name" placeholder="عنوان زیرمورد (مثلاً قسط اول)" autocomplete="off" />
                 <div class="money-input-wrap">
-                  <input type="text" inputmode="numeric" class="money-input compact" data-role="new-sub-planned" placeholder="مبلغ برنامه (اختیاری)" autocomplete="off" />
+                  <input type="text" inputmode="text" class="money-input compact" data-role="new-sub-planned" placeholder="مبلغ برنامه (اختیاری)" autocomplete="off" />
                   <span class="input-unit">تومان</span>
                 </div>
               </div>
@@ -5790,14 +6217,11 @@
                     <div class="expense-main-info">
                       <button type="button" class="done-check parent-check ${st.done ? 'checked' : ''}" data-action="toggle-done" aria-label="تیک انجام شد برای پس‌انداز">✓</button>
                       <div class="cat-name-wrap">
-                        <span class="savings-name-glow"><span>${cat.emoji || '🏦'}</span><span>${escapeHtml(cat.name)}</span></span>
+                        <span class="savings-name-glow" data-dbl-edit="cat" title="برای ویرایش نام و ایموجی، دوبار لمس کن"><span>${cat.emoji || '🏦'}</span><span>${escapeHtml(cat.name)}</span></span>
                         <div class="cat-meta-badges">
                           ${st.done ? '<span class="done-tag">انجام شد ✓</span>' : ''}
                         </div>
                       </div>
-                    </div>
-                    <div class="card-mini-actions">
-                      <button type="button" class="mini-icon-btn" data-action="edit-cat" title="ویرایش نام و ایموجی">✏️</button>
                     </div>
                   </div>
                   <div class="savings-assets-list">${rowsHtml}</div>
@@ -5833,14 +6257,14 @@
                 <div class="field-group">
                   <label class="field-label">برنامه‌ریزی‌شده</label>
                   <div class="money-input-wrap">
-                    <input type="text" inputmode="numeric" class="money-input compact" data-sub-field="planned" value="${it.planned > 0 ? formatMoney(it.planned) : ''}" placeholder="۰" autocomplete="off" />
+                    <input type="text" inputmode="text" class="money-input compact" data-sub-field="planned" value="${it.planned > 0 ? formatMoney(it.planned) : ''}" placeholder="۰" autocomplete="off" />
                     <span class="input-unit">تومان</span>
                   </div>
                 </div>
                 <div class="field-group">
                   <label class="field-label">مبلغ واقعی</label>
                   <div class="money-input-wrap">
-                    <input type="text" inputmode="numeric" class="money-input compact" data-sub-field="actual" value="${it.actual > 0 ? formatMoney(it.actual) : ''}" placeholder="۰" autocomplete="off" />
+                    <input type="text" inputmode="text" class="money-input compact" data-sub-field="actual" value="${it.actual > 0 ? formatMoney(it.actual) : ''}" placeholder="۰" autocomplete="off" />
                     <span class="input-unit">تومان</span>
                   </div>
                 </div>
@@ -5870,7 +6294,7 @@
                 </button>
                 <div class="cat-emoji" aria-hidden="true">${cat.emoji || '🛍️'}</div>
                 <div class="cat-name-wrap">
-                  <div class="cat-name-line"><span class="cat-name">${escapeHtml(cat.name)}</span></div>
+                  <div class="cat-name-line"><span class="cat-name" data-dbl-edit="cat" title="برای ویرایش نام و ایموجی، دوبار لمس کن">${escapeHtml(cat.name)}</span></div>
                   <div class="cat-meta-badges">
                     ${st.done ? '<span class="done-tag">پرداخت شد ✓</span>' : ''}
                     ${isStandalonePriority && !st.done ? '<span class="priority-tag">🔥 اولویت‌دار</span>' : ''}
@@ -5881,7 +6305,6 @@
               </div>
               <div class="card-mini-actions">
                 ${!st.hasItems ? `<button type="button" class="mini-icon-btn ${cat.priority ? 'prio-active' : ''}" data-action="toggle-cat-priority" title="تغییر وضعیت اولویت‌دار">🔥</button>` : ''}
-                <button type="button" class="mini-icon-btn" data-action="edit-cat" title="ویرایش نام و ایموجی">✏️</button>
                 <button type="button" class="mini-icon-btn danger" data-action="delete-cat" title="حذف دسته">🗑️</button>
               </div>
             </div>
@@ -5899,14 +6322,14 @@
                 <div class="field-group">
                   <label class="field-label">برنامه‌ریزی‌شده</label>
                   <div class="money-input-wrap">
-                    <input type="text" inputmode="numeric" class="money-input" data-field="planned" value="${st.planned > 0 ? formatMoney(st.planned) : ''}" placeholder="۰" autocomplete="off" />
+                    <input type="text" inputmode="text" class="money-input" data-field="planned" value="${st.planned > 0 ? formatMoney(st.planned) : ''}" placeholder="۰" autocomplete="off" />
                     <span class="input-unit">تومان</span>
                   </div>
                 </div>
                 <div class="field-group">
                   <label class="field-label">مبلغ واقعی</label>
                   <div class="money-input-wrap">
-                    <input type="text" inputmode="numeric" class="money-input" data-field="actual" value="${st.actual > 0 ? formatMoney(st.actual) : ''}" placeholder="۰" autocomplete="off" />
+                    <input type="text" inputmode="text" class="money-input" data-field="actual" value="${st.actual > 0 ? formatMoney(st.actual) : ''}" placeholder="۰" autocomplete="off" />
                     <span class="input-unit">تومان</span>
                   </div>
                 </div>
@@ -6219,6 +6642,7 @@
       if (state.activeTab === 'archive') renderArchive();
       if (state.activeTab === 'wishlist') renderWishlist();
       if (state.activeTab === 'bank') renderBankSummary(true);
+      hydrateCalcNotes(document);
       requestAnimationFrame(() => syncAllSlidingPills(false));
     }
 
@@ -6229,6 +6653,7 @@
       renderExpenseList();
       renderWishlist();
       renderActiveTab();
+      hydrateCalcNotes(document);
       updateLastBackupNote();
       requestAnimationFrame(() => syncAllSlidingPills(true));
     }
@@ -6470,7 +6895,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 16,
+        version: 18,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -6568,6 +6993,20 @@
        حالت تسویه (Settlement Mode — v16)
        پیش‌نویس ایزوله تا زمان تأیید نهایی؛ بدون تغییر state در طول جلسه
        ===================================================================== */
+    function formatSettlementTimeLabel(isoStr) {
+      try {
+        const d = isoStr ? new Date(isoStr) : new Date();
+        return new Intl.DateTimeFormat('fa-IR', {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(d);
+      } catch (e) {
+        return '';
+      }
+    }
+
     function buildSettlementDraft() {
       const mData = getCurrentMonthData();
       const existingIncomes = (mData.incomes || []).map(inc => {
@@ -6585,28 +7024,71 @@
         };
       });
 
+      // تسویه‌های قبلی ثبت‌شده در این ماه (پیش‌فرض تیک‌خورده)
+      const savedLogs = Array.isArray(mData.settlements) ? mData.settlements : [];
+      const loggedKeys = new Set();
+      const priorSettlements = savedLogs.map((log, idx) => {
+        const items = Array.isArray(log.items) ? log.items : [];
+        items.forEach(it => { if (it && it.key) loggedKeys.add(it.key); });
+        const total = Number(log.totalExpenses) || items.reduce((s, i) => s + (Number(i.amount) || 0), 0);
+        return {
+          id: log.id || makeId(),
+          isManualGroup: false,
+          seq: log.seq || (idx + 1),
+          title: `تسویه ${toPersianDigits(log.seq || (idx + 1))}`,
+          timeLabel: log.timeLabel || formatSettlementTimeLabel(log.createdAt),
+          totalExpenses: total,
+          items,
+          selected: true,
+          expanded: false
+        };
+      });
+
       const expenseGroups = [];
+      const paidExpenseGroups = [];
+      const manualPaidItems = [];
+
       (mData.categories || []).forEach(cat => {
         if (cat.isSavings) return; // کارت پس‌انداز وارد حالت تسویه نمی‌شود
         const items = Array.isArray(cat.items) ? cat.items : [];
         if (items.length > 0) {
-          const unpaidSubs = items.filter(it => !it.done).map(it => {
+          const unpaidSubs = [];
+          const paidSubs = [];
+          items.forEach(it => {
+            const key = `sub:${cat.id}:${it.id}`;
             const planned = Number(it.planned) || 0;
             const actual = Number(it.actual) || 0;
             const defaultAmt = actual > 0 ? actual : planned;
-            return {
-              key: `sub:${cat.id}:${it.id}`,
-              type: 'sub',
-              catId: cat.id,
-              subId: it.id,
-              name: it.name || 'مورد',
-              planned,
-              origActual: actual,
-              amount: defaultAmt,
-              priority: !!it.priority,
-              origPriority: !!it.priority,
-              settled: false
-            };
+            if (!it.done) {
+              unpaidSubs.push({
+                key,
+                type: 'sub',
+                catId: cat.id,
+                catName: cat.name || 'دسته',
+                subId: it.id,
+                name: it.name || 'مورد',
+                planned,
+                origActual: actual,
+                amount: defaultAmt,
+                priority: !!it.priority,
+                origPriority: !!it.priority,
+                settled: false
+              });
+            } else {
+              paidSubs.push({
+                key,
+                name: it.name || 'مورد',
+                planned,
+                actual: defaultAmt
+              });
+              if (!loggedKeys.has(key) && defaultAmt > 0) {
+                manualPaidItems.push({
+                  key,
+                  name: `${cat.name || 'دسته'} • ${it.name || 'مورد'}`,
+                  amount: defaultAmt
+                });
+              }
+            }
           });
           if (unpaidSubs.length > 0) {
             expenseGroups.push({
@@ -6617,33 +7099,80 @@
               items: unpaidSubs
             });
           }
+          if (paidSubs.length > 0) {
+            paidExpenseGroups.push({
+              type: 'group',
+              catId: cat.id,
+              catName: cat.name || 'دسته',
+              catEmoji: cat.emoji || '🛍️',
+              items: paidSubs
+            });
+          }
         } else {
-          if (cat.done) return; // کارت‌های تیک‌خورده وارد حالت تسویه نمی‌شوند
+          const key = `cat:${cat.id}`;
           const planned = Number(cat.planned) || 0;
           const actual = Number(cat.actual) || 0;
           const defaultAmt = actual > 0 ? actual : planned;
-          expenseGroups.push({
-            type: 'single',
-            key: `cat:${cat.id}`,
-            catId: cat.id,
-            catName: cat.name || 'دسته',
-            catEmoji: cat.emoji || '🛍️',
-            planned,
-            origActual: actual,
-            amount: defaultAmt,
-            priority: !!cat.priority,
-            origPriority: !!cat.priority,
-            settled: false
-          });
+          if (!cat.done) {
+            expenseGroups.push({
+              type: 'single',
+              key,
+              catId: cat.id,
+              catName: cat.name || 'دسته',
+              catEmoji: cat.emoji || '🛍️',
+              planned,
+              origActual: actual,
+              amount: defaultAmt,
+              priority: !!cat.priority,
+              origPriority: !!cat.priority,
+              settled: false
+            });
+          } else {
+            paidExpenseGroups.push({
+              type: 'single',
+              key,
+              catId: cat.id,
+              catName: cat.name || 'دسته',
+              catEmoji: cat.emoji || '🛍️',
+              planned,
+              actual: defaultAmt
+            });
+            if (!loggedKeys.has(key) && defaultAmt > 0) {
+              manualPaidItems.push({
+                key,
+                name: cat.name || 'دسته',
+                amount: defaultAmt
+              });
+            }
+          }
         }
       });
+
+      // اگر کاربر خارج از حالت تسویه دستی تیک سبز زده باشد، به صورت ردیف انتخابی جدا نمایش داده می‌شود (بدون دوباره‌شماری)
+      if (manualPaidItems.length > 0) {
+        const manualTotal = manualPaidItems.reduce((s, i) => s + (Number(i.amount) || 0), 0);
+        priorSettlements.push({
+          id: '__manual_paid__',
+          isManualGroup: true,
+          seq: 0,
+          title: 'پرداخت‌های تیک‌خورده دستی (خارج از تسویه)',
+          timeLabel: '',
+          totalExpenses: manualTotal,
+          items: manualPaidItems,
+          selected: true,
+          expanded: false
+        });
+      }
 
       return {
         year: state.currentYear,
         month: state.currentMonth,
         existingIncomes,
         newIncomes: [],
-        expenseGroups
+        priorSettlements,
+        expenseGroups,
+        paidExpenseGroups,
+        showPaid: false
       };
     }
 
@@ -6669,6 +7198,11 @@
         totalIn += Math.max(0, Number(ni.amount) || 0);
       }
 
+      let totalPrior = 0;
+      for (const pr of settlementDraft.priorSettlements) {
+        if (pr.selected) totalPrior += Math.max(0, Number(pr.totalExpenses) || 0);
+      }
+
       let totalOut = 0;
       for (const grp of settlementDraft.expenseGroups) {
         if (grp.type === 'single') {
@@ -6680,10 +7214,11 @@
         }
       }
 
-      const remaining = totalIn - totalOut;
+      const remaining = totalIn - totalPrior - totalOut;
       const cardEl = document.getElementById('settleBalanceCard');
       const remEl = document.getElementById('settleRemainingAmount');
       const inEl = document.getElementById('settleIncomesTotal');
+      const priorEl = document.getElementById('settlePriorTotal');
       const outEl = document.getElementById('settleExpensesTotal');
 
       if (cardEl) {
@@ -6696,7 +7231,51 @@
           : `${formatMoney(remaining)} تومان`;
       }
       if (inEl) inEl.textContent = `${formatMoney(totalIn)} تومان`;
+      if (priorEl) priorEl.textContent = `${formatMoney(totalPrior)} تومان`;
       if (outEl) outEl.textContent = `${formatMoney(totalOut)} تومان`;
+    }
+
+    function renderSettlementPriorList() {
+      const sec = document.getElementById('settlePriorSection');
+      const list = document.getElementById('settlePriorList');
+      if (!sec || !list || !settlementDraft) return;
+      if (settlementDraft.priorSettlements.length === 0) {
+        sec.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+      sec.classList.remove('hidden');
+      list.innerHTML = settlementDraft.priorSettlements.map(pr => {
+        const countLabel = `${toPersianDigits(pr.items.length)} مورد`;
+        const subMeta = pr.timeLabel ? `${countLabel} • ${pr.timeLabel}` : countLabel;
+        const itemsHtml = pr.items.map(it => `
+          <div class="settle-prior-item-row">
+            <span>${escapeHtml(it.name)}</span>
+            <strong>${formatMoney(it.amount)} تومان</strong>
+          </div>
+        `).join('');
+        return `
+          <div class="settle-prior-card ${pr.selected ? 'selected' : ''}" data-settle-prior-id="${pr.id}">
+            <div class="settle-prior-top">
+              <button type="button" class="settle-check-btn ${pr.selected ? 'checked' : ''}" data-settle-action="toggle-prior" data-id="${pr.id}" aria-pressed="${pr.selected ? 'true' : 'false'}">✓</button>
+              <div class="settle-prior-info" data-settle-action="toggle-prior" data-id="${pr.id}">
+                <div class="settle-prior-title"><span>${escapeHtml(pr.title)}</span></div>
+                <div class="settle-prior-sub">${subMeta}</div>
+              </div>
+              <span class="settle-prior-amount">${formatMoney(pr.totalExpenses)} تومان</span>
+            </div>
+            <div class="settle-prior-actions">
+              <button type="button" class="settle-detail-btn" data-settle-action="toggle-prior-detail" data-id="${pr.id}">${pr.expanded ? 'بستن جزئیات ▲' : 'مشاهده جزئیات ▼'}</button>
+              ${!pr.isManualGroup ? `<button type="button" class="settle-detail-btn" data-settle-action="delete-prior-log" data-id="${pr.id}" style="color:var(--red-text);">حذف از لاگ</button>` : ''}
+            </div>
+            <div class="collapsible-wrap ${pr.expanded ? 'open' : ''}" data-settle-prior-collapse="${pr.id}">
+              <div class="collapsible-inner">
+                <div class="settle-prior-items">${itemsHtml}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderSettlementNewIncomes() {
@@ -6748,11 +7327,98 @@
           </div>
           <div class="settle-exp-amount-row">
             <span class="settle-exp-amount-label">مبلغ تسویه:</span>
-            <input type="text" inputmode="numeric" class="settle-exp-amount-input" data-settle-exp-input="${entry.key}" value="${inputVal}" placeholder="۰" />
+            <input type="text" inputmode="text" class="settle-exp-amount-input" data-settle-exp-input="${entry.key}" value="${inputVal}" placeholder="۰" />
             <span class="settle-exp-unit">تومان</span>
           </div>
         </div>
       `;
+    }
+
+    function buildSettlementPaidRowHtml(name, actual, planned, emoji = '') {
+      const titleLabel = emoji ? `${emoji} ${escapeHtml(name)}` : escapeHtml(name);
+      const refText = planned > 0 && planned !== actual
+        ? `واقعی: ${formatMoney(actual)} تومان • برنامه‌ریزی: ${formatMoney(planned)} تومان`
+        : `مبلغ پرداخت‌شده: ${formatMoney(actual)} تومان`;
+      return `
+        <div class="settle-exp-row is-already-paid">
+          <div class="settle-exp-top">
+            <div class="settle-check-btn checked" aria-hidden="true">✓</div>
+            <div class="settle-exp-main">
+              <div class="settle-exp-title-line">
+                <span class="settle-exp-title" style="cursor:default;">${titleLabel}</span>
+              </div>
+              <div class="settle-exp-ref">${refText}</div>
+            </div>
+            <span class="settle-already-badge">✅ قبلاً تسویه شده</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSettlementExpensesSection() {
+      if (!settlementDraft) return;
+      const expWrap = document.getElementById('settleExpensesList');
+      const showPaidBtn = document.getElementById('settleShowPaidBtn');
+      const showPaidLabel = document.getElementById('settleShowPaidLabel');
+      const hintEl = document.getElementById('settleExpSectionHint');
+
+      let paidCount = 0;
+      settlementDraft.paidExpenseGroups.forEach(g => {
+        paidCount += g.type === 'single' ? 1 : g.items.length;
+      });
+
+      if (showPaidBtn) {
+        showPaidBtn.classList.toggle('hidden', paidCount === 0);
+        showPaidBtn.classList.toggle('active', !!settlementDraft.showPaid);
+        showPaidBtn.setAttribute('aria-pressed', settlementDraft.showPaid ? 'true' : 'false');
+      }
+      if (showPaidLabel) {
+        showPaidLabel.textContent = `نمایش خرج‌های قبلاً تسویه‌شده (${toPersianDigits(paidCount)} مورد)`;
+      }
+      if (hintEl) {
+        hintEl.textContent = settlementDraft.showPaid ? 'همه موارد (با تسویه‌شده‌ها)' : 'فقط پرداخت‌نشده‌ها';
+      }
+
+      if (!expWrap) return;
+
+      let html = '';
+      if (settlementDraft.expenseGroups.length === 0) {
+        html += `<div class="settle-empty-box">🎉 همه خرج‌های این ماه تسویه شدن!<br/>مورد پرداخت‌نشده‌ای باقی نمونده.</div>`;
+      } else {
+        html += settlementDraft.expenseGroups.map(grp => {
+          if (grp.type === 'single') {
+            return buildSettlementExpRowHtml(grp, true);
+          }
+          return `
+            <div class="settle-cat-group">
+              <div class="settle-cat-group-head">
+                <span class="settle-cat-group-name"><span>${grp.catEmoji}</span><span>${escapeHtml(grp.catName)}</span></span>
+                <span class="settle-cat-group-count">${toPersianDigits(grp.items.length)} مورد مانده</span>
+              </div>
+              ${grp.items.map(it => buildSettlementExpRowHtml(it, false)).join('')}
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (settlementDraft.showPaid && settlementDraft.paidExpenseGroups.length > 0) {
+        html += settlementDraft.paidExpenseGroups.map(grp => {
+          if (grp.type === 'single') {
+            return buildSettlementPaidRowHtml(grp.catName, grp.actual, grp.planned, grp.catEmoji);
+          }
+          return `
+            <div class="settle-cat-group" style="opacity:0.86;">
+              <div class="settle-cat-group-head">
+                <span class="settle-cat-group-name"><span>${grp.catEmoji}</span><span>${escapeHtml(grp.catName)}</span></span>
+                <span class="settle-already-badge">${toPersianDigits(grp.items.length)} مورد تسویه‌شده</span>
+              </div>
+              ${grp.items.map(it => buildSettlementPaidRowHtml(it.name, it.actual, it.planned)).join('')}
+            </div>
+          `;
+        }).join('');
+      }
+
+      expWrap.innerHTML = html;
     }
 
     function renderSettlementBody() {
@@ -6791,7 +7457,7 @@
                   <div class="collapsible-inner">
                     <div class="settle-inc-input-box">
                       <label class="settle-input-label" for="settleIncInput_${inc.id}">مبلغی که واقعاً رسیده (تومان):</label>
-                      <input type="text" inputmode="numeric" id="settleIncInput_${inc.id}" class="settle-money-input" data-settle-inc-input="${inc.id}" value="${valStr}" placeholder="۰" />
+                      <input type="text" inputmode="text" id="settleIncInput_${inc.id}" class="settle-money-input" data-settle-inc-input="${inc.id}" value="${valStr}" placeholder="۰" />
                       <div class="settle-live-preview" data-settle-inc-preview="${inc.id}">${previewStr}</div>
                     </div>
                   </div>
@@ -6803,31 +7469,10 @@
       }
 
       renderSettlementNewIncomes();
-
-      // بخش ۲: خرج‌های پرداخت‌نشده ماه (بدون پس‌انداز)
-      const expWrap = document.getElementById('settleExpensesList');
-      if (expWrap) {
-        if (settlementDraft.expenseGroups.length === 0) {
-          expWrap.innerHTML = `<div class="settle-empty-box">🎉 همه خرج‌های این ماه تسویه شدن!<br/>مورد پرداخت‌نشده‌ای باقی نمونده.</div>`;
-        } else {
-          expWrap.innerHTML = settlementDraft.expenseGroups.map(grp => {
-            if (grp.type === 'single') {
-              return buildSettlementExpRowHtml(grp, true);
-            }
-            return `
-              <div class="settle-cat-group">
-                <div class="settle-cat-group-head">
-                  <span class="settle-cat-group-name"><span>${grp.catEmoji}</span><span>${escapeHtml(grp.catName)}</span></span>
-                  <span class="settle-cat-group-count">${toPersianDigits(grp.items.length)} مورد مانده</span>
-                </div>
-                ${grp.items.map(it => buildSettlementExpRowHtml(it, false)).join('')}
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
+      renderSettlementPriorList();
+      renderSettlementExpensesSection();
       updateSettlementBalance();
+      hydrateCalcNotes(document.getElementById('settlementOverlay'));
     }
 
     function openSettlementMode() {
@@ -6913,6 +7558,9 @@
     function commitSettlementDraft() {
       if (!settlementDraft) return;
       const mData = ensureMonthExists(settlementDraft.year, settlementDraft.month);
+      if (!Array.isArray(mData.settlements)) mData.settlements = [];
+
+      let sessionIncomeTotal = 0;
 
       // ۱. اعمال درآمدهای موجود انتخاب‌شده
       for (const entry of settlementDraft.existingIncomes) {
@@ -6920,6 +7568,7 @@
         const target = (mData.incomes || []).find(i => i.id === entry.id);
         if (!target) continue;
         const amt = Math.max(0, Number(entry.amount) || 0);
+        sessionIncomeTotal += amt;
         if (target.planned > 0 && amt === target.planned) {
           target.status = 'received';
           target.actual = target.planned;
@@ -6932,6 +7581,7 @@
       // ۲. افزودن پول‌های جدید خارج از برنامه با وضعیت وصول‌شده (received)
       for (const ni of settlementDraft.newIncomes) {
         const amt = Math.max(0, Number(ni.amount) || 0);
+        sessionIncomeTotal += amt;
         mData.incomes.push({
           id: makeId(),
           title: ni.title,
@@ -6942,15 +7592,22 @@
         });
       }
 
-      // ۳. اعمال تسویه خرج‌ها و تغییرات اولویت
+      // ۳. اعمال تسویه خرج‌ها و تغییرات اولویت + ثبت ریز لاگ تسویه
+      const settledLogItems = [];
       for (const grp of settlementDraft.expenseGroups) {
         const cat = (mData.categories || []).find(c => c.id === grp.catId);
         if (!cat) continue;
         if (grp.type === 'single') {
           cat.priority = !!grp.priority;
           if (grp.settled) {
+            const amt = Math.max(0, Number(grp.amount) || 0);
             cat.done = true;
-            cat.actual = Math.max(0, Number(grp.amount) || 0);
+            cat.actual = amt;
+            settledLogItems.push({
+              key: grp.key,
+              name: grp.catName,
+              amount: amt
+            });
           }
         } else {
           for (const itDraft of grp.items) {
@@ -6958,8 +7615,14 @@
             if (!sub) continue;
             sub.priority = !!itDraft.priority;
             if (itDraft.settled) {
+              const amt = Math.max(0, Number(itDraft.amount) || 0);
               sub.done = true;
-              sub.actual = Math.max(0, Number(itDraft.amount) || 0);
+              sub.actual = amt;
+              settledLogItems.push({
+                key: itDraft.key,
+                name: `${grp.catName} • ${itDraft.name}`,
+                amount: amt
+              });
             }
           }
           if (Array.isArray(cat.items) && cat.items.length > 0) {
@@ -6968,10 +7631,103 @@
         }
       }
 
+      // ۴. ذخیره رکورد در لاگ تسویه‌های ماه (در صورت تسویه حداقل یک خرج)
+      if (settledLogItems.length > 0) {
+        const maxSeq = mData.settlements.reduce((mx, s) => Math.max(mx, Number(s.seq) || 0), 0);
+        const totalExpenses = settledLogItems.reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
+        const nowIso = new Date().toISOString();
+        mData.settlements.push({
+          id: makeId(),
+          seq: maxSeq + 1,
+          createdAt: nowIso,
+          timeLabel: formatSettlementTimeLabel(nowIso),
+          totalExpenses,
+          totalIncomes: sessionIncomeTotal,
+          items: settledLogItems
+        });
+      }
+
       saveState();
       closeSettlementMode();
       renderAll();
       showToast('تسویه با موفقیت ذخیره و اعمال شد ✓');
+    }
+
+    // =====================================================================
+    // مدیریت یادداشت ریز ماشین‌حساب زیر کادرهای قیمت (v18)
+    // =====================================================================
+    function getCalcNoteKey(inputEl) {
+      if (!inputEl) return null;
+      const catCard = inputEl.closest('.expense-card');
+      const subRow = inputEl.closest('.subitem-row');
+      if (subRow && catCard && inputEl.dataset.subField) {
+        return `sub:${catCard.dataset.catId}:${subRow.dataset.subId}:${inputEl.dataset.subField}`;
+      }
+      if (catCard && inputEl.dataset.field) {
+        return `cat:${catCard.dataset.catId}:${inputEl.dataset.field}`;
+      }
+      const incCard = inputEl.closest('.income-item');
+      if (incCard && inputEl.dataset.incField) {
+        return `inc:${incCard.dataset.incomeId}:${inputEl.dataset.incField}`;
+      }
+      if (inputEl.dataset.settleExpInput) {
+        return `settleExp:${inputEl.dataset.settleExpInput}`;
+      }
+      if (inputEl.dataset.settleIncInput) {
+        return `settleInc:${inputEl.dataset.settleIncInput}`;
+      }
+      return null;
+    }
+
+    function getCalcNoteAnchor(inputEl) {
+      const wrap = inputEl.closest('.money-input-wrap');
+      return wrap || inputEl;
+    }
+
+    function renderCalcNoteForInput(inputEl, prettyExpr, liveResult = null) {
+      if (!inputEl) return;
+      const anchor = getCalcNoteAnchor(inputEl);
+      const parent = anchor.parentElement;
+      if (!parent) return;
+      let noteEl = anchor.nextElementSibling;
+      if (!noteEl || !noteEl.classList.contains('calc-expr-note')) {
+        noteEl = null;
+      }
+      if (!prettyExpr) {
+        if (noteEl) noteEl.remove();
+        return;
+      }
+      if (!noteEl) {
+        noteEl = document.createElement('button');
+        noteEl.type = 'button';
+        noteEl.className = 'calc-expr-note';
+        noteEl.title = 'برای ویرایش دوباره این محاسبه کلیک کن';
+        anchor.insertAdjacentElement('afterend', noteEl);
+      }
+      const textHtml = liveResult !== null
+        ? `<span>🧮</span><span class="calc-expr-math">${escapeHtml(prettyExpr)} = ${formatMoney(liveResult)}</span>`
+        : `<span>🧮</span><span class="calc-expr-math">${escapeHtml(prettyExpr)}</span>`;
+      noteEl.innerHTML = textHtml;
+      noteEl.dataset.calcPretty = prettyExpr;
+    }
+
+    function hydrateCalcNotes(rootEl) {
+      if (!rootEl || !state.calcNotes) return;
+      const inputs = rootEl.querySelectorAll('.money-input, .settle-money-input, .settle-exp-amount-input');
+      inputs.forEach(inp => {
+        const key = getCalcNoteKey(inp);
+        if (!key) return;
+        const savedPretty = state.calcNotes[key];
+        if (savedPretty && parseMoney(inp.value) > 0) {
+          renderCalcNoteForInput(inp, savedPretty, null);
+        }
+      });
+    }
+
+    function closeAllSubMenus() {
+      document.querySelectorAll('.sub-more-menu.open').forEach(m => m.classList.remove('open'));
+      document.querySelectorAll('.sub-more-btn[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      document.querySelectorAll('.collapsible-wrap.menu-open').forEach(c => c.classList.remove('menu-open'));
     }
 
     function bindEvents() {
@@ -7731,7 +8487,21 @@
           const hlTagEl = card.querySelector('[data-role="cat-headline-tag"]');
           if (hlNumEl) hlNumEl.textContent = formatMoney(hl.num);
           if (hlTagEl) hlTagEl.textContent = hl.tag;
-        } else if (action === 'send-sub-next-month') {
+        } else if (action === 'toggle-sub-menu') {
+          const wrap = btn.closest('.sub-more-wrap');
+          const menu = wrap && wrap.querySelector('.sub-more-menu');
+          if (!menu) return;
+          const willOpen = !menu.classList.contains('open');
+          closeAllSubMenus();
+          if (willOpen) {
+            menu.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+            const colWrap = btn.closest('.collapsible-wrap');
+            if (colWrap) colWrap.classList.add('menu-open');
+          }
+          return;
+        } else if (action === 'send-sub-next-month' || action === 'send-sub-prev-month') {
+          closeAllSubMenus();
           const subRow = e.target.closest('.subitem-row');
           if (!subRow) return;
           const subId = subRow.dataset.subId;
@@ -7741,19 +8511,24 @@
           const sub = (cat.items || []).find(it => it.id === subId);
           if (!sub) return;
 
-          let nextYear = origYear;
-          let nextMonth = origMonth + 1;
-          if (nextMonth > 11) {
-            nextMonth = 0;
-            nextYear += 1;
+          const isPrev = action === 'send-sub-prev-month';
+          let targetYear = origYear;
+          let targetMonth = origMonth + (isPrev ? -1 : 1);
+          if (targetMonth > 11) {
+            targetMonth = 0;
+            targetYear += 1;
+          } else if (targetMonth < 0) {
+            targetMonth = 11;
+            targetYear -= 1;
           }
-          const nextMonthLabel = `${PERSIAN_MONTHS[nextMonth]} ${toPersianDigits(nextYear)}`;
+          const targetMonthLabel = `${PERSIAN_MONTHS[targetMonth]} ${toPersianDigits(targetYear)}`;
           const plannedText = sub.planned > 0 ? ` با مبلغ ${formatMoney(sub.planned)} تومان` : '';
           const prioText = sub.priority ? ' (به‌صورت اولویت‌دار 🔥)' : '';
+          const dirIcon = isPrev ? '⏮️' : '⏭️';
 
           askConfirm(
-            `انتقال به ${nextMonthLabel}`,
-            `می‌خوای «${sub.name}»${plannedText}${prioText} از این ماه منتقل بشه به هزینه‌های ${nextMonthLabel} در دسته‌ی «${cat.name}»؟`,
+            `انتقال به ${targetMonthLabel}`,
+            `می‌خوای «${sub.name}»${plannedText}${prioText} از این ماه منتقل بشه به هزینه‌های ${targetMonthLabel} در دسته‌ی «${cat.name}»؟`,
             () => {
               animateRowExit(subRow, 'exit-defer', () => {
                 const srcData = ensureMonthExists(origYear, origMonth);
@@ -7763,9 +8538,9 @@
                 if (curIdx === -1) return;
                 const movedSub = srcCat.items.splice(curIdx, 1)[0];
 
-                const nextData = ensureMonthExists(nextYear, nextMonth);
+                const destData = ensureMonthExists(targetYear, targetMonth);
                 const targetName = String(srcCat.name || '').trim();
-                let targetCat = (nextData.categories || []).find(
+                let targetCat = (destData.categories || []).find(
                   c => !c.isSavings && String(c.name || '').trim() === targetName
                 );
                 let createdCatId = null;
@@ -7777,8 +8552,8 @@
                     fromWishlist: false
                   });
                   createdCatId = targetCat.id;
-                  nextData.categories.push(targetCat);
-                  nextData.categories = keepSavingsLast(nextData.categories);
+                  destData.categories.push(targetCat);
+                  destData.categories = keepSavingsLast(destData.categories);
                 }
                 const targetCatId = targetCat.id;
                 const targetCatName = targetCat.name;
@@ -7806,14 +8581,14 @@
                   if (subCountTag) subCountTag.textContent = `${toPersianDigits(stNow.doneSubCount)} از ${toPersianDigits(stNow.totalSubCount)} مورد`;
                 }
 
-                showToast(`«${movedSub.name}» به دسته‌ی «${targetCatName}» در ${nextMonthLabel} منتقل شد ⏭️`, () => {
-                  // ۱. حذف از ماه بعد (و حذف دسته‌ی خودکار ساخته‌شده در صورت نیاز)
-                  const nData = ensureMonthExists(nextYear, nextMonth);
+                showToast(`«${movedSub.name}» به دسته‌ی «${targetCatName}» در ${targetMonthLabel} منتقل شد ${dirIcon}`, () => {
+                  // ۱. حذف از ماه مقصد (و حذف دسته‌ی خودکار ساخته‌شده در صورت نیاز)
+                  const dData = ensureMonthExists(targetYear, targetMonth);
                   if (createdCatId) {
-                    const cIdx = (nData.categories || []).findIndex(c => c.id === createdCatId);
-                    if (cIdx !== -1) nData.categories.splice(cIdx, 1);
+                    const cIdx = (dData.categories || []).findIndex(c => c.id === createdCatId);
+                    if (cIdx !== -1) dData.categories.splice(cIdx, 1);
                   } else {
-                    const tCat = (nData.categories || []).find(c => c.id === targetCatId);
+                    const tCat = (dData.categories || []).find(c => c.id === targetCatId);
                     if (tCat && Array.isArray(tCat.items)) {
                       const sIdx = tCat.items.findIndex(it => it.id === clonedSub.id);
                       if (sIdx !== -1) tCat.items.splice(sIdx, 1);
@@ -7836,6 +8611,7 @@
             }
           );
         } else if (action === 'defer-sub') {
+          closeAllSubMenus();
           const subRow = e.target.closest('.subitem-row');
           if (!subRow) return;
           const subId = subRow.dataset.subId;
@@ -7963,14 +8739,14 @@
                     <div class="field-group">
                       <label class="field-label">برنامه‌ریزی‌شده</label>
                       <div class="money-input-wrap">
-                        <input type="text" inputmode="numeric" class="money-input compact" data-sub-field="planned" value="${newSub.planned > 0 ? formatMoney(newSub.planned) : ''}" placeholder="۰" autocomplete="off" />
+                        <input type="text" inputmode="text" class="money-input compact" data-sub-field="planned" value="${newSub.planned > 0 ? formatMoney(newSub.planned) : ''}" placeholder="۰" autocomplete="off" />
                         <span class="input-unit">تومان</span>
                       </div>
                     </div>
                     <div class="field-group">
                       <label class="field-label">مبلغ واقعی</label>
                       <div class="money-input-wrap">
-                        <input type="text" inputmode="numeric" class="money-input compact" data-sub-field="actual" value="" placeholder="۰" autocomplete="off" />
+                        <input type="text" inputmode="text" class="money-input compact" data-sub-field="actual" value="" placeholder="۰" autocomplete="off" />
                         <span class="input-unit">تومان</span>
                       </div>
                     </div>
@@ -8681,6 +9457,60 @@
             return;
           }
 
+          if (action === 'toggle-prior') {
+            const id = actionEl.dataset.id;
+            const pr = settlementDraft.priorSettlements.find(p => p.id === id);
+            if (!pr) return;
+            pr.selected = !pr.selected;
+            const card = settleOverlay.querySelector(`[data-settle-prior-id="${id}"]`);
+            if (card) {
+              card.classList.toggle('selected', pr.selected);
+              const chk = card.querySelector('.settle-check-btn');
+              if (chk) {
+                chk.classList.toggle('checked', pr.selected);
+                chk.setAttribute('aria-pressed', pr.selected ? 'true' : 'false');
+              }
+            }
+            updateSettlementBalance();
+            return;
+          }
+
+          if (action === 'toggle-prior-detail') {
+            const id = actionEl.dataset.id;
+            const pr = settlementDraft.priorSettlements.find(p => p.id === id);
+            if (!pr) return;
+            pr.expanded = !pr.expanded;
+            const card = settleOverlay.querySelector(`[data-settle-prior-id="${id}"]`);
+            if (card) {
+              const col = card.querySelector(`[data-settle-prior-collapse="${id}"]`);
+              if (col) col.classList.toggle('open', pr.expanded);
+              actionEl.textContent = pr.expanded ? 'بستن جزئیات ▲' : 'مشاهده جزئیات ▼';
+            }
+            return;
+          }
+
+          if (action === 'delete-prior-log') {
+            const id = actionEl.dataset.id;
+            const pr = settlementDraft.priorSettlements.find(p => p.id === id && !p.isManualGroup);
+            if (!pr) return;
+            askConfirm(
+              `حذف «${pr.title}» از لاگ؟`,
+              'فقط این گزارش از تاریخچه‌ی تسویه‌ها حذف می‌شه و تیک‌ها یا مبالغ بودجه‌ات دست‌نخورده می‌مونن.',
+              () => {
+                const mData = ensureMonthExists(settlementDraft.year, settlementDraft.month);
+                if (Array.isArray(mData.settlements)) {
+                  mData.settlements = mData.settlements.filter(s => s.id !== id);
+                  saveState();
+                }
+                settlementDraft.priorSettlements = settlementDraft.priorSettlements.filter(p => p.id !== id);
+                renderSettlementPriorList();
+                updateSettlementBalance();
+                showToast('از لاگ تسویه‌ها حذف شد.');
+              }
+            );
+            return;
+          }
+
           if (action === 'toggle-prio') {
             const key = actionEl.dataset.key;
             const entry = findSettlementExpenseEntry(key);
@@ -8740,9 +9570,175 @@
         });
       }
 
-      // کلید Escape: بستن مودال تأیید یا درخواست انصراف امن از حالت تسویه
+      const settleShowPaidBtn = document.getElementById('settleShowPaidBtn');
+      if (settleShowPaidBtn) {
+        settleShowPaidBtn.addEventListener('click', () => {
+          if (!settlementDraft) return;
+          settlementDraft.showPaid = !settlementDraft.showPaid;
+          renderSettlementExpensesSection();
+        });
+      }
+
+      // بستن منوی سه‌نقطه زیرمورد با کلیک بیرون
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.sub-more-wrap')) {
+          closeAllSubMenus();
+        }
+      });
+
+      // دوبار لمس / دابل‌کلیک روی نام کارت یا زیرمورد برای ویرایش سریع (سازگار با موبایل و دسکتاپ)
+      let lastTitleTapTime = 0;
+      let lastTitleTapEl = null;
+      function triggerTitleEditFromEl(targetEl) {
+        if (!targetEl) return;
+        const mode = targetEl.dataset.dblEdit;
+        const card = targetEl.closest('.expense-card');
+        if (!card) return;
+        const catId = card.dataset.catId;
+        if (mode === 'cat') {
+          openCategoryModal(catId);
+        } else if (mode === 'sub') {
+          const subRow = targetEl.closest('.subitem-row');
+          if (!subRow) return;
+          const subId = subRow.dataset.subId;
+          const mData = getCurrentMonthData();
+          const cat = (mData.categories || []).find(c => c.id === catId);
+          const sub = cat && (cat.items || []).find(it => it.id === subId);
+          if (!cat || !sub) return;
+          editingSubKey = `${cat.id}:${subId}`;
+          const headEl = subRow.querySelector('.subitem-head');
+          if (headEl) {
+            headEl.innerHTML = buildSubitemHeadHtml(cat, sub, true);
+            const inp = headEl.querySelector('[data-role="edit-sub-name"]');
+            if (inp) {
+              inp.focus();
+              inp.select();
+            }
+          }
+        }
+      }
+
+      const expListElForDbl = document.getElementById('expenseList');
+      if (expListElForDbl) {
+        expListElForDbl.addEventListener('dblclick', e => {
+          const el = e.target.closest('[data-dbl-edit]');
+          if (el) {
+            e.preventDefault();
+            triggerTitleEditFromEl(el);
+          }
+        });
+        expListElForDbl.addEventListener('touchend', e => {
+          const el = e.target.closest('[data-dbl-edit]');
+          if (!el) return;
+          const now = Date.now();
+          if (lastTitleTapEl === el && (now - lastTitleTapTime) < 340) {
+            e.preventDefault();
+            lastTitleTapTime = 0;
+            lastTitleTapEl = null;
+            triggerTitleEditFromEl(el);
+          } else {
+            lastTitleTapEl = el;
+            lastTitleTapTime = now;
+          }
+        }, { passive: false });
+      }
+
+      // ===================================================================
+      // ماشین‌حساب هوشمند روی تمام کادرهای قیمت + یادداشت ریز فرمول (v18)
+      // ===================================================================
+      const CALC_INPUT_SELECTOR = '.money-input, .settle-money-input, .settle-exp-amount-input';
+
+      document.addEventListener('input', e => {
+        const inp = e.target;
+        if (!inp || !inp.matches || !inp.matches(CALC_INPUT_SELECTOR)) return;
+        const res = evalMoneyExpression(inp.value);
+        if (res.isExpr) {
+          inp.dataset.lastCalcPretty = res.pretty;
+          inp.dataset.lastCalcRaw = res.rawNorm;
+          renderCalcNoteForInput(inp, res.pretty, res.value);
+        } else {
+          inp.dataset.lastCalcPretty = '';
+          inp.dataset.lastCalcRaw = '';
+          renderCalcNoteForInput(inp, '', null);
+          const key = getCalcNoteKey(inp);
+          if (key && state.calcNotes && state.calcNotes[key]) {
+            delete state.calcNotes[key];
+            saveState();
+          }
+        }
+      }, true);
+
+      document.addEventListener('focusout', e => {
+        const inp = e.target;
+        if (!inp || !inp.matches || !inp.matches(CALC_INPUT_SELECTOR)) return;
+        const pretty = inp.dataset.lastCalcPretty || '';
+        const key = getCalcNoteKey(inp);
+        if (pretty) {
+          const val = parseMoney(inp.value);
+          inp.value = val > 0 ? formatMoney(val) : '';
+          renderCalcNoteForInput(inp, val > 0 ? pretty : '', null);
+          if (key) {
+            if (!state.calcNotes) state.calcNotes = {};
+            if (val > 0) state.calcNotes[key] = pretty;
+            else delete state.calcNotes[key];
+            saveState();
+          }
+          inp.dataset.lastCalcPretty = '';
+          inp.dataset.lastCalcRaw = '';
+        } else if (key && state.calcNotes && state.calcNotes[key] && parseMoney(inp.value) === 0) {
+          delete state.calcNotes[key];
+          renderCalcNoteForInput(inp, '', null);
+          saveState();
+        }
+      }, true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        const inp = e.target;
+        if (!inp || !inp.matches || !inp.matches(CALC_INPUT_SELECTOR)) return;
+        const res = evalMoneyExpression(inp.value);
+        if (res.isExpr) {
+          inp.dataset.lastCalcPretty = res.pretty;
+          inp.value = res.value > 0 ? formatMoney(res.value) : '';
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          inp.dataset.lastCalcPretty = res.pretty;
+          renderCalcNoteForInput(inp, res.value > 0 ? res.pretty : '', null);
+          const key = getCalcNoteKey(inp);
+          if (key) {
+            if (!state.calcNotes) state.calcNotes = {};
+            if (res.value > 0) state.calcNotes[key] = res.pretty;
+            else delete state.calcNotes[key];
+            saveState();
+          }
+        }
+      });
+
+      // کلیک روی یادداشت ریز فرمول: برگرداندن عبارت داخل کادر برای ویرایش سریع
+      document.addEventListener('click', e => {
+        const noteBtn = e.target.closest('.calc-expr-note');
+        if (!noteBtn) return;
+        const pretty = noteBtn.dataset.calcPretty || '';
+        const prev = noteBtn.previousElementSibling;
+        const inp = prev && (prev.matches(CALC_INPUT_SELECTOR) ? prev : prev.querySelector(CALC_INPUT_SELECTOR));
+        if (!inp || !pretty) return;
+        const editable = toEnglishDigits(pretty)
+          .replace(/×/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/−/g, '-')
+          .replace(/[,٬\s]/g, '');
+        inp.value = editable;
+        inp.focus();
+        inp.setSelectionRange(editable.length, editable.length);
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+
+      // کلید Escape: بستن منوی سه‌نقطه، مودال تأیید یا درخواست انصراف امن از حالت تسویه
       document.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
+        if (document.querySelector('.sub-more-menu.open')) {
+          closeAllSubMenus();
+          return;
+        }
         const confirmEl = document.getElementById('confirmModal');
         if (confirmEl && confirmEl.classList.contains('open')) {
           closeModal('confirmModal');
