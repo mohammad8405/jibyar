@@ -1790,6 +1790,11 @@
       animation: prioPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
+    .mini-icon-btn.next-month-btn:hover {
+      background: var(--sky-soft);
+      border-color: var(--sky);
+    }
+
     /* =====================================================================
        سیستم انیمیشن نرم سراسری (Sliding Pill + Enter/Exit + Tab/Year Motion)
        ===================================================================== */
@@ -3961,7 +3966,7 @@
     }
 
     let state = {
-      version: 13,
+      version: 14,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -4856,6 +4861,7 @@
         </div>
         <div class="card-mini-actions">
           <button type="button" class="mini-icon-btn" data-action="edit-sub-name" title="ویرایش عنوان زیرمورد">✏️</button>
+          <button type="button" class="mini-icon-btn next-month-btn" data-action="send-sub-next-month" title="ارسال این زیرمورد به ماه بعد">⏭️</button>
           <button type="button" class="mini-icon-btn defer-btn" data-action="defer-sub" title="موکول به بعداً (سبد دلخواه)">↪️</button>
           <button type="button" class="mini-icon-btn danger" data-action="delete-sub" title="حذف زیرمورد">✕</button>
         </div>
@@ -5644,7 +5650,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 13,
+        version: 14,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -6495,6 +6501,77 @@
           const hlTagEl = card.querySelector('[data-role="cat-headline-tag"]');
           if (hlNumEl) hlNumEl.textContent = formatMoney(hl.num);
           if (hlTagEl) hlTagEl.textContent = hl.tag;
+        } else if (action === 'send-sub-next-month') {
+          const subRow = e.target.closest('.subitem-row');
+          if (!subRow) return;
+          const sub = (cat.items || []).find(it => it.id === subRow.dataset.subId);
+          if (!sub) return;
+
+          let nextYear = state.currentYear;
+          let nextMonth = state.currentMonth + 1;
+          if (nextMonth > 11) {
+            nextMonth = 0;
+            nextYear += 1;
+          }
+          const nextMonthLabel = `${PERSIAN_MONTHS[nextMonth]} ${toPersianDigits(nextYear)}`;
+          const plannedText = sub.planned > 0 ? ` با مبلغ ${formatMoney(sub.planned)} تومان` : '';
+          const prioText = sub.priority ? ' (به‌صورت اولویت‌دار 🔥)' : '';
+
+          askConfirm(
+            `ارسال به ${nextMonthLabel}`,
+            `می‌خوای «${sub.name}»${plannedText}${prioText} رو به هزینه‌های ${nextMonthLabel} در دسته‌ی «${cat.name}» بفرستی؟ (در ماه جاری هم حفظ می‌شه)`,
+            () => {
+              const nextData = ensureMonthExists(nextYear, nextMonth);
+              const targetName = String(cat.name || '').trim();
+              let targetCat = (nextData.categories || []).find(
+                c => !c.isSavings && String(c.name || '').trim() === targetName
+              );
+              let createdCatId = null;
+              if (!targetCat) {
+                targetCat = createCategoryObj({
+                  name: targetName || 'بدون نام',
+                  emoji: cat.emoji || '🛍️',
+                  isSavings: false,
+                  fromWishlist: false
+                });
+                createdCatId = targetCat.id;
+                nextData.categories.push(targetCat);
+                nextData.categories = keepSavingsLast(nextData.categories);
+              }
+              if (!Array.isArray(targetCat.items)) targetCat.items = [];
+              const clonedSub = {
+                id: makeId(),
+                name: sub.name,
+                planned: Number(sub.planned) || 0,
+                actual: 0,
+                done: false,
+                priority: !!sub.priority
+              };
+              targetCat.items.push(clonedSub);
+              saveState();
+              renderDateStrip();
+              actionBtn.classList.remove('prio-pop');
+              void actionBtn.offsetWidth;
+              actionBtn.classList.add('prio-pop');
+              setTimeout(() => actionBtn.classList.remove('prio-pop'), 320);
+
+              showToast(`«${sub.name}» به دسته‌ی «${targetCat.name}» در ${nextMonthLabel} فرستاده شد ⏭️`, () => {
+                const nData = ensureMonthExists(nextYear, nextMonth);
+                if (createdCatId) {
+                  const cIdx = (nData.categories || []).findIndex(c => c.id === createdCatId);
+                  if (cIdx !== -1) nData.categories.splice(cIdx, 1);
+                } else {
+                  const tCat = (nData.categories || []).find(c => c.id === targetCat.id);
+                  if (tCat && Array.isArray(tCat.items)) {
+                    const sIdx = tCat.items.findIndex(it => it.id === clonedSub.id);
+                    if (sIdx !== -1) tCat.items.splice(sIdx, 1);
+                  }
+                }
+                saveState();
+                renderDateStrip();
+              });
+            }
+          );
         } else if (action === 'defer-sub') {
           const subRow = e.target.closest('.subitem-row');
           if (!subRow) return;
