@@ -2123,15 +2123,22 @@
       text-overflow: ellipsis;
     }
 
+    .cat-name-line {
+      display: block;
+      line-height: 1.5;
+    }
+
     .cat-name {
       font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
       display: inline;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
       background-image: linear-gradient(currentColor, currentColor);
-      background-position: right 54%;
+      background-position: right 56%;
       background-repeat: no-repeat;
-      background-size: 0% 2px;
+      background-size: 0% 1.8px;
       transition: background-size 0.42s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease 0.16s, opacity 0.35s ease 0.16s;
     }
 
@@ -2392,16 +2399,24 @@
       flex: 1;
     }
 
+    .subitem-name-wrap {
+      display: block;
+      min-width: 0;
+      line-height: 1.55;
+    }
+
     .subitem-name {
       font-size: 13px;
       font-weight: 700;
       color: var(--text);
       word-break: break-word;
       display: inline;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
       background-image: linear-gradient(currentColor, currentColor);
-      background-position: right 54%;
+      background-position: right 56%;
       background-repeat: no-repeat;
-      background-size: 0% 2px;
+      background-size: 0% 1.8px;
       transition: background-size 0.42s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease 0.16s, opacity 0.35s ease 0.16s;
     }
 
@@ -2511,7 +2526,12 @@
       background: #F59E0B;
     }
 
-    .savings-toggle-bar.active .savings-toggle-switch::after {
+    .settle-show-paid-bar.active .savings-toggle-switch {
+      background: var(--green);
+    }
+
+    .savings-toggle-bar.active .savings-toggle-switch::after,
+    .settle-show-paid-bar.active .savings-toggle-switch::after {
       transform: translateX(-16px);
     }
 
@@ -3797,44 +3817,29 @@
     }
 
     .settle-exp-title-line {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      display: block;
+      line-height: 1.55;
     }
 
-    /* انیمیشن خط‌خوردن نرم ذهن‌یار در حالت تسویه */
+    /* انیمیشن خط‌خوردن نرم چندخطی ذهن‌یار در حالت تسویه */
     .settle-exp-title {
-      position: relative;
-      display: inline-block;
+      display: inline;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
       font-size: 13.5px;
       font-weight: 800;
       color: var(--text);
-      transition: color 0.24s ease, opacity 0.24s ease;
+      background-image: linear-gradient(var(--green-text), var(--green-text));
+      background-position: right 56%;
+      background-repeat: no-repeat;
+      background-size: 0% 1.8px;
+      transition: background-size 0.36s cubic-bezier(0.22, 1, 0.36, 1), color 0.26s ease 0.1s, opacity 0.26s ease 0.1s;
       cursor: pointer;
-    }
-
-    .settle-exp-title::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: 52%;
-      width: 100%;
-      height: 2px;
-      background: var(--green-text);
-      border-radius: 2px;
-      transform: scaleX(0);
-      transform-origin: right center;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
     }
 
     .settle-exp-row.is-settled .settle-exp-title {
       color: var(--text-muted);
-    }
-
-    .settle-exp-row.is-settled .settle-exp-title::after {
-      transform: scaleX(1);
+      background-size: 100% 1.8px;
     }
 
     .settle-exp-ref {
@@ -4238,6 +4243,63 @@
       flex-basis: 100%;
       width: fit-content;
       margin-top: 2px;
+    }
+
+    /* لیست بازشو (آکاردئون) تسویه‌های قبلی در حالت تسویه (v19) */
+    .settle-prior-accordion-btn {
+      width: 100%;
+      padding: 4px 2px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .settle-prior-acc-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .settle-prior-summary-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--red-text);
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .settle-prior-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease;
+    }
+
+    .settle-prior-accordion-btn.open .settle-prior-chevron {
+      transform: rotate(180deg);
+      background: var(--sky-soft);
+      color: var(--sky-strong);
+      border-color: transparent;
+    }
+
+    .settle-prior-collapse-body {
+      padding-top: 11px;
     }
 
     .hidden { display: none !important; }
@@ -4786,13 +4848,22 @@
         </div>
       </section>
 
-      <!-- بخش ۲: تسویه‌های قبلی این ماه (در صورت وجود) -->
+      <!-- بخش ۲: تسویه‌های قبلی این ماه (لیست بازشو، پیش‌فرض بسته) -->
       <section class="settlement-section hidden" id="settlePriorSection" aria-label="تسویه‌های قبلی این ماه">
-        <div class="settlement-section-head">
+        <button type="button" class="settle-prior-accordion-btn" id="settlePriorToggleBtn" aria-expanded="false">
           <h3 class="settlement-section-title"><span>📜</span> تسویه‌های قبلی این ماه</h3>
-          <span class="settlement-section-hint">تیک بزن تا از موجودی کم بشه</span>
+          <div class="settle-prior-acc-left">
+            <span class="settle-prior-summary-pill" id="settlePriorSummaryPill"></span>
+            <span class="settle-prior-chevron" aria-hidden="true">▼</span>
+          </div>
+        </button>
+        <div class="collapsible-wrap" id="settlePriorCollapseWrap">
+          <div class="collapsible-inner">
+            <div class="settle-prior-collapse-body">
+              <div class="settlement-list" id="settlePriorList"></div>
+            </div>
+          </div>
         </div>
-        <div class="settlement-list" id="settlePriorList"></div>
       </section>
 
       <!-- بخش ۳: خرج‌هایی که الان تسویه می‌کنی -->
@@ -5192,7 +5263,7 @@
     }
 
     let state = {
-      version: 18,
+      version: 19,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -6097,7 +6168,7 @@
       return `
         <div class="subitem-title-group">
           <button type="button" class="done-check small ${it.done ? 'checked' : ''}" data-action="toggle-sub-done" aria-label="تیک انجام شد برای ${escapeHtml(it.name)}">✓</button>
-          <span class="subitem-name" data-dbl-edit="sub" title="برای ویرایش نام، دوبار لمس کن">${escapeHtml(it.name)}</span>
+          <span class="subitem-name-wrap"><span class="subitem-name" data-dbl-edit="sub" title="برای ویرایش نام، دوبار لمس کن">${escapeHtml(it.name)}</span></span>
           <button type="button" class="sub-prio-pill ${it.priority ? 'active' : ''}" data-action="toggle-sub-priority" title="${it.priority ? 'برداشتن اولویت' : 'اولویت‌دار کردن'}">${it.priority ? '🔥 اولویت‌دار' : '🔥'}</button>
         </div>
         <div class="card-mini-actions">
@@ -6862,15 +6933,12 @@
       };
 
       const currentData = getCurrentMonthData();
-      if (monthHasMeaningfulData(currentData, state.currentYear, state.currentMonth)) {
-        askConfirm(
-          'کپی از ماه قبل',
-          `تمام دسته‌ها، زیرموردها و مبالغ برنامه‌ریزی‌شده از ${PERSIAN_MONTHS[prevMonth]} ${toPersianDigits(prevYear)} جایگزین لیست فعلی می‌شن (تیک‌ها و مبالغ واقعی صفر می‌مونن). ادامه بدم؟`,
-          doCopy
-        );
-      } else {
-        doCopy();
-      }
+      const prevLabel = `${PERSIAN_MONTHS[prevMonth]} ${toPersianDigits(prevYear)}`;
+      const hasDataNow = monthHasMeaningfulData(currentData, state.currentYear, state.currentMonth);
+      const confirmMsg = hasDataNow
+        ? `تمام دسته‌ها، زیرموردها و مبالغ برنامه‌ریزی‌شده از ${prevLabel} جایگزین لیست فعلی می‌شن (تیک‌ها و مبالغ واقعی صفر می‌مونن). مطمئنی ادامه بدم؟`
+        : `می‌خوای تمام دسته‌ها، زیرموردها و مبالغ برنامه‌ریزی‌شده از ${prevLabel} به این ماه کپی بشن؟`;
+      askConfirm('کپی از ماه قبل', confirmMsg, doCopy);
     }
 
     /* =====================================================================
@@ -6895,7 +6963,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 18,
+        version: 19,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -7170,6 +7238,7 @@
         existingIncomes,
         newIncomes: [],
         priorSettlements,
+        priorSectionOpen: false,
         expenseGroups,
         paidExpenseGroups,
         showPaid: false
@@ -7233,6 +7302,11 @@
       if (inEl) inEl.textContent = `${formatMoney(totalIn)} تومان`;
       if (priorEl) priorEl.textContent = `${formatMoney(totalPrior)} تومان`;
       if (outEl) outEl.textContent = `${formatMoney(totalOut)} تومان`;
+      const priorPill = document.getElementById('settlePriorSummaryPill');
+      if (priorPill) {
+        const activeCnt = settlementDraft.priorSettlements.filter(p => p.selected).length;
+        priorPill.textContent = `${toPersianDigits(activeCnt)} مورد • ${formatMoney(totalPrior)} ت`;
+      }
     }
 
     function renderSettlementPriorList() {
@@ -7245,6 +7319,15 @@
         return;
       }
       sec.classList.remove('hidden');
+      const toggleBtn = document.getElementById('settlePriorToggleBtn');
+      const collapseWrap = document.getElementById('settlePriorCollapseWrap');
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('open', !!settlementDraft.priorSectionOpen);
+        toggleBtn.setAttribute('aria-expanded', settlementDraft.priorSectionOpen ? 'true' : 'false');
+      }
+      if (collapseWrap) {
+        collapseWrap.classList.toggle('open', !!settlementDraft.priorSectionOpen);
+      }
       list.innerHTML = settlementDraft.priorSettlements.map(pr => {
         const countLabel = `${toPersianDigits(pr.items.length)} مورد`;
         const subMeta = pr.timeLabel ? `${countLabel} • ${pr.timeLabel}` : countLabel;
@@ -8488,15 +8571,16 @@
           if (hlNumEl) hlNumEl.textContent = formatMoney(hl.num);
           if (hlTagEl) hlTagEl.textContent = hl.tag;
         } else if (action === 'toggle-sub-menu') {
-          const wrap = btn.closest('.sub-more-wrap');
+          e.stopPropagation();
+          const wrap = actionBtn.closest('.sub-more-wrap');
           const menu = wrap && wrap.querySelector('.sub-more-menu');
           if (!menu) return;
           const willOpen = !menu.classList.contains('open');
           closeAllSubMenus();
           if (willOpen) {
             menu.classList.add('open');
-            btn.setAttribute('aria-expanded', 'true');
-            const colWrap = btn.closest('.collapsible-wrap');
+            actionBtn.setAttribute('aria-expanded', 'true');
+            const colWrap = actionBtn.closest('.collapsible-wrap');
             if (colWrap) colWrap.classList.add('menu-open');
           }
           return;
@@ -9567,6 +9651,18 @@
             const val = parseMoney(e.target.value);
             e.target.value = val > 0 ? formatMoney(val) : '';
           }
+        });
+      }
+
+      const settlePriorToggleBtn = document.getElementById('settlePriorToggleBtn');
+      if (settlePriorToggleBtn) {
+        settlePriorToggleBtn.addEventListener('click', () => {
+          if (!settlementDraft) return;
+          settlementDraft.priorSectionOpen = !settlementDraft.priorSectionOpen;
+          settlePriorToggleBtn.classList.toggle('open', settlementDraft.priorSectionOpen);
+          settlePriorToggleBtn.setAttribute('aria-expanded', settlementDraft.priorSectionOpen ? 'true' : 'false');
+          const collapseWrap = document.getElementById('settlePriorCollapseWrap');
+          if (collapseWrap) collapseWrap.classList.toggle('open', settlementDraft.priorSectionOpen);
         });
       }
 
