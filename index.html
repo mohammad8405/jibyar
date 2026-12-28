@@ -5263,7 +5263,7 @@
     }
 
     let state = {
-      version: 19,
+      version: 20,
       currentYear: 1405,
       currentMonth: 9,
       activeTab: 'budget',
@@ -5646,36 +5646,79 @@
       let totalActual = 0;
       let priorityPlanned = 0;
       let priorityCount = 0;
+      let paidExpenses = 0;
+      let paidCount = 0;
+      let unpaidAll = 0;
+      let unpaidCount = 0;
+      let unpaidPriority = 0;
+      let unpaidPriorityCount = 0;
       let doneCount = 0;
 
       for (const c of cats) {
         const st = getCategoryStats(c);
-        // همه کارت‌های بودجه (از جمله موارد منتقل‌شده از سبد دلخواه) طبق مبلغ برنامه‌ریزی‌شده حساب می‌شوند
         totalPlanned += st.planned;
         totalActual += st.actual;
         if (st.done) doneCount += 1;
 
-        // محاسبه‌ی جداگانه‌ی هزینه‌های اولویت‌دار (زیرموردهای اولویت‌دار + دسته‌های مستقل اولویت‌دار شامل موارد سبد دلخواه)
-        if (!c.isSavings) {
-          if (st.hasItems) {
-            for (const it of (c.items || [])) {
+        if (c.isSavings) {
+          const cost = st.actual > 0 ? st.actual : st.planned;
+          if (c.done) {
+            paidExpenses += cost;
+            if (cost > 0) paidCount += 1;
+          } else {
+            unpaidAll += cost;
+            if (cost > 0) unpaidCount += 1;
+          }
+        } else if (st.hasItems) {
+          for (const it of (c.items || [])) {
+            const p = Number(it.planned) || 0;
+            const a = Number(it.actual) || 0;
+            const cost = a > 0 ? a : p;
+            if (it.priority) {
+              priorityPlanned += p;
+              priorityCount += 1;
+            }
+            if (it.done) {
+              // هر موردی که واقعاً پرداخت و تیک خورده، از پول نقد کم می‌شود (چه اولویت‌دار چه عادی)
+              paidExpenses += cost;
+              paidCount += 1;
+            } else {
+              unpaidAll += cost;
+              unpaidCount += 1;
               if (it.priority) {
-                priorityPlanned += Number(it.planned) || 0;
-                priorityCount += 1;
+                unpaidPriority += cost;
+                unpaidPriorityCount += 1;
               }
             }
-          } else if (c.priority) {
+          }
+        } else {
+          const cost = st.actual > 0 ? st.actual : st.planned;
+          if (c.priority) {
             priorityPlanned += st.planned;
             priorityCount += 1;
+          }
+          if (c.done) {
+            paidExpenses += cost;
+            paidCount += 1;
+          } else {
+            unpaidAll += cost;
+            unpaidCount += 1;
+            if (c.priority) {
+              unpaidPriority += cost;
+              unpaidPriorityCount += 1;
+            }
           }
         }
       }
 
       const nonPriorityPlanned = Math.max(0, totalPlanned - priorityPlanned);
-      // پول آزاد (بانک من) = درآمد مؤثر منهای مجموع هزینه‌ها (تیک انجام شد تأثیری روی آن ندارد)
-      const freeMoney = effectiveIncome - totalPlanned;
-      // مانده بعد از کسر فقط هزینه‌های اولویت‌دار
-      const freeAfterPriority = effectiveIncome - priorityPlanned;
+      // پول نقدِ الان = درآمد مؤثر منهای همه‌ی پرداخت‌های واقعی انجام‌شده (همگام ۱۰۰٪ با حالت تسویه)
+      const cashNow = effectiveIncome - paidExpenses;
+      // پول آزاد (بانک من — حالت کل هزینه‌ها) = پول نقدِ الان منهای مانده‌ی پرداخت‌نشده‌ها
+      // (در ماه‌های برنامه‌ریزی که paidExpenses = 0 است، دقیقاً برابر effectiveIncome - totalPlanned می‌شود)
+      const freeMoney = cashNow - unpaidAll;
+      // پول آزاد بعد از اولویت‌دارها = پول نقدِ الان منهای اولویت‌دارهای هنوز پرداخت‌نشده
+      const freeAfterPriority = cashNow - unpaidPriority;
       const actualRemaining = effectiveIncome - totalActual;
 
       return {
@@ -5692,6 +5735,13 @@
         priorityPlanned,
         nonPriorityPlanned,
         priorityCount,
+        paidExpenses,
+        paidCount,
+        unpaidAll,
+        unpaidCount,
+        unpaidPriority,
+        unpaidPriorityCount,
+        cashNow,
         freeMoney,
         freeAfterPriority,
         actualRemaining,
@@ -5881,9 +5931,15 @@
       miniEl.textContent = `${formatMoney(activeFree)} تومان`;
 
       if (m.effectiveIncome > 0) {
-        document.getElementById('bankHint').textContent = isPrioMode
-          ? `درآمد مؤثر (${formatMoney(m.effectiveIncome)} تومان) منهای ${toPersianDigits(m.priorityCount)} مورد اولویت‌دار`
-          : `بر اساس سبد درآمد (${formatMoney(m.baseIncome)} تومان)${m.withdrawnToman > 0 ? ' + برداشت پس‌انداز' : ''} منهای کل هزینه‌ها`;
+        if (m.paidExpenses > 0) {
+          document.getElementById('bankHint').textContent = isPrioMode
+            ? `پول نقدِ الان (${formatMoney(m.cashNow)} تومان) منهای ${toPersianDigits(m.unpaidPriorityCount)} اولویت‌دارِ پرداخت‌نشده`
+            : `پول نقدِ الان (${formatMoney(m.cashNow)} تومان) منهای خرج‌های پرداخت‌نشده`;
+        } else {
+          document.getElementById('bankHint').textContent = isPrioMode
+            ? `درآمد مؤثر (${formatMoney(m.effectiveIncome)} تومان) منهای ${toPersianDigits(m.priorityCount)} مورد اولویت‌دار`
+            : `بر اساس سبد درآمد (${formatMoney(m.baseIncome)} تومان)${m.withdrawnToman > 0 ? ' + برداشت پس‌انداز' : ''} منهای کل هزینه‌ها`;
+        }
       } else {
         document.getElementById('bankHint').textContent = 'منابع درآمد این ماه را اضافه کن تا پول آزاد محاسبه شود';
       }
@@ -5891,24 +5947,54 @@
       document.getElementById('doneCountBadge').textContent =
         `${toPersianDigits(m.doneCount)} از ${toPersianDigits(m.totalCount)} انجام شد`;
 
-      const actRemEl = document.getElementById('actualRemainingVal');
-      actRemEl.classList.remove('green', 'red');
-      if (isPrioMode) {
+      const chip1El = document.getElementById('totalPlannedVal');
+      const chip2El = document.getElementById('totalActualVal');
+      const chip3El = document.getElementById('actualRemainingVal');
+      [chip1El, chip2El, chip3El].forEach(el => el.classList.remove('sky', 'orange', 'green', 'red'));
+
+      if (m.paidExpenses > 0) {
+        document.getElementById('sumLabel1').textContent = 'پرداخت‌شده';
+        chip1El.textContent = formatMoney(m.paidExpenses);
+        chip1El.classList.add('orange');
+
+        document.getElementById('sumLabel2').textContent = 'پول نقدِ الان';
+        chip2El.textContent = formatMoney(m.cashNow);
+        chip2El.classList.add(m.cashNow > 0 ? 'green' : (m.cashNow < 0 ? 'red' : 'sky'));
+
+        if (isPrioMode) {
+          document.getElementById('sumLabel3').textContent = 'اولویت‌دارِ مانده';
+          chip3El.textContent = formatMoney(m.unpaidPriority);
+          chip3El.classList.add(m.unpaidPriority > 0 ? 'red' : 'sky');
+        } else {
+          document.getElementById('sumLabel3').textContent = 'مانده‌ی کل';
+          chip3El.textContent = formatMoney(m.unpaidAll);
+          chip3El.classList.add('sky');
+        }
+      } else if (isPrioMode) {
         document.getElementById('sumLabel1').textContent = 'اولویت‌دارها';
+        chip1El.textContent = formatMoney(m.priorityPlanned);
+        chip1El.classList.add('red');
+
         document.getElementById('sumLabel2').textContent = 'غیراولویت‌دارها';
+        chip2El.textContent = formatMoney(m.nonPriorityPlanned);
+        chip2El.classList.add('orange');
+
         document.getElementById('sumLabel3').textContent = 'کل هزینه‌ها';
-        document.getElementById('totalPlannedVal').textContent = formatMoney(m.priorityPlanned);
-        document.getElementById('totalActualVal').textContent = formatMoney(m.nonPriorityPlanned);
-        actRemEl.textContent = formatMoney(m.totalPlanned);
+        chip3El.textContent = formatMoney(m.totalPlanned);
+        chip3El.classList.add('sky');
       } else {
         document.getElementById('sumLabel1').textContent = 'برنامه‌ریزی‌شده';
-        document.getElementById('sumLabel2').textContent = 'خرج واقعی';
-        document.getElementById('sumLabel3').textContent = 'مانده واقعی';
-        document.getElementById('totalPlannedVal').textContent = formatMoney(m.totalPlanned);
-        document.getElementById('totalActualVal').textContent = formatMoney(m.totalActual);
-        actRemEl.textContent = formatMoney(m.actualRemaining);
-        if (m.actualRemaining > 0) actRemEl.classList.add('green');
-        else if (m.actualRemaining < 0) actRemEl.classList.add('red');
+        chip1El.textContent = formatMoney(m.totalPlanned);
+        chip1El.classList.add('sky');
+
+        document.getElementById('sumLabel2').textContent = 'پرداخت‌شده';
+        chip2El.textContent = '۰';
+        chip2El.classList.add('orange');
+
+        document.getElementById('sumLabel3').textContent = 'پول نقدِ الان';
+        chip3El.textContent = formatMoney(m.cashNow);
+        if (m.cashNow > 0) chip3El.classList.add('green');
+        else if (m.cashNow < 0) chip3El.classList.add('red');
       }
 
       document.getElementById('incomeTotalPill').textContent = `${formatMoney(m.baseIncome)} تومان`;
@@ -6963,7 +7049,7 @@
 
       const payload = {
         app: 'jibyar',
-        version: 19,
+        version: 20,
         exportedAt: new Date().toISOString(),
         data: state
       };
@@ -6995,10 +7081,12 @@
           state = {
             ...state,
             ...imported,
+            version: 20,
             years: imported.years,
             wishlist: Array.isArray(imported.wishlist) ? imported.wishlist : [],
             deferredItems: Array.isArray(imported.deferredItems) ? imported.deferredItems : [],
-            savingsWithdrawals: Array.isArray(imported.savingsWithdrawals) ? imported.savingsWithdrawals : []
+            savingsWithdrawals: Array.isArray(imported.savingsWithdrawals) ? imported.savingsWithdrawals : [],
+            calcNotes: imported.calcNotes && typeof imported.calcNotes === 'object' && !Array.isArray(imported.calcNotes) ? imported.calcNotes : {}
           };
           Object.keys(state.years).forEach(yKey => {
             const yr = state.years[yKey];
@@ -7007,6 +7095,7 @@
                 if (yr[mKey]) {
                   yr[mKey].categories = keepSavingsLast(normalizeCategories(yr[mKey].categories));
                   yr[mKey].incomes = normalizeIncomes(yr[mKey]);
+                  if (!Array.isArray(yr[mKey].settlements)) yr[mKey].settlements = [];
                 }
               });
             }
